@@ -1715,13 +1715,13 @@
     "semantic_hash": ""
   },
   "06_Code/scripts/run_control_experiment.py": {
-    "mtime": 1794712977.5409105,
-    "ast_hash": "7d2f244f56b4fa0f07843d62a0ffaed6",
+    "mtime": 1796084070.6109016,
+    "ast_hash": "19b69524faf5f56c2d4af76dd8189a90",
     "semantic_hash": ""
   },
   "controls_results/detailed_results.json": {
-    "mtime": 1795590047.2233572,
-    "ast_hash": "1ff0189f6eb018ce882c05d4c4226618",
+    "mtime": 1796084245.1228898,
+    "ast_hash": "fa93e92996db1070201048f87fe248dd",
     "semantic_hash": ""
   },
   "04_Literature/Papers/2011.09468v4.pdf": {
@@ -1850,8 +1850,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795610220.335537,
-    "ast_hash": "e32e75148cc0fb0b12bba784d50a0fd0",
+    "mtime": 1796083838.1276574,
+    "ast_hash": "f0f8c2723be0ab41f98e2920acaf99dc",
     "semantic_hash": ""
   },
   "IBM_Plex_Serif/OFL.txt": {
@@ -2235,8 +2235,8 @@
     "semantic_hash": ""
   },
   "context_current.md": {
-    "mtime": 1795563266.9822805,
-    "ast_hash": "cb0f20d9616ec658fdd98737547d5701",
+    "mtime": 1796084634.5689788,
+    "ast_hash": "7dcfa48f450186b235507acce1ad77cd",
     "semantic_hash": ""
   },
   "context_split/context_part1_of_3.md": {
