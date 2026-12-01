@@ -1,5 +1,5 @@
 {
-  "description": "17 synthetic Superiority Index signals: 7 validity-gate failures + 10 passing spectrum points.",
+  "description": "11 non-circular synthetic Superiority Index signals: 7 validity-gate failures + 4 independent ordered passing tiers.",
   "tolerance": 0.0001,
   "gate": {
     "lead_thresh": 0.8,
@@ -13,7 +13,7 @@
     "noise": 0.5
   },
   "formula": "SI = 0 if gate fails; else mean( (L-0.8)/0.2, (rho-0.9)/0.1, (noise-0.05)/0.45 )",
-  "n_signals": 17,
+  "n_signals": 11,
   "signals": [
     {
       "id": 1,
@@ -22,14 +22,12 @@
       "rho": 0.95,
       "noise_margin": 0.5,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "lead"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 2,
@@ -38,14 +36,12 @@
       "rho": 0.7,
       "noise_margin": 0.5,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "corr"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 3,
@@ -54,14 +50,12 @@
       "rho": 0.95,
       "noise_margin": 0.01,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "noise"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 4,
@@ -70,15 +64,13 @@
       "rho": 0.7,
       "noise_margin": 0.5,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "lead",
         "corr"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 5,
@@ -87,15 +79,13 @@
       "rho": 0.95,
       "noise_margin": 0.01,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "lead",
         "noise"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 6,
@@ -104,15 +94,13 @@
       "rho": 0.7,
       "noise_margin": 0.01,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "corr",
         "noise"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 7,
@@ -121,157 +109,64 @@
       "rho": 0.7,
       "noise_margin": 0.01,
       "gate_pass": false,
+      "expected_gate_pass": false,
       "superiority_index": 0.0,
-      "expected_si": 0.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
       "failure_modes": [
         "lead",
         "corr",
         "noise"
-      ],
-      "target_fraction": null
+      ]
     },
     {
       "id": 8,
-      "name": "pass_si_0.10",
-      "lead_frac": 0.8200000000000001,
+      "name": "pass_barely",
+      "lead_frac": 0.8,
       "rho": 0.91,
-      "noise_margin": 0.095,
+      "noise_margin": 0.06,
       "gate_pass": true,
-      "superiority_index": 0.10000000000000007,
-      "expected_si": 0.1,
-      "abs_error": 6.938893903907228e-17,
+      "expected_gate_pass": true,
+      "superiority_index": 0.04074074074074078,
       "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.1
+      "failure_modes": []
     },
     {
       "id": 9,
-      "name": "pass_si_0.20",
-      "lead_frac": 0.8400000000000001,
-      "rho": 0.92,
-      "noise_margin": 0.14,
+      "name": "pass_moderate",
+      "lead_frac": 0.9,
+      "rho": 0.94,
+      "noise_margin": 0.2,
       "gate_pass": true,
-      "superiority_index": 0.20000000000000018,
-      "expected_si": 0.2,
-      "abs_error": 1.6653345369377348e-16,
+      "expected_gate_pass": true,
+      "superiority_index": 0.4111111111111109,
       "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.2
+      "failure_modes": []
     },
     {
       "id": 10,
-      "name": "pass_si_0.30",
-      "lead_frac": 0.86,
-      "rho": 0.93,
-      "noise_margin": 0.185,
+      "name": "pass_strong",
+      "lead_frac": 1.0,
+      "rho": 0.97,
+      "noise_margin": 0.35,
       "gate_pass": true,
-      "superiority_index": 0.30000000000000004,
-      "expected_si": 0.3,
-      "abs_error": 5.551115123125783e-17,
+      "expected_gate_pass": true,
+      "superiority_index": 0.7888888888888888,
       "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.3
+      "failure_modes": []
     },
     {
       "id": 11,
-      "name": "pass_si_0.40",
-      "lead_frac": 0.88,
-      "rho": 0.9400000000000001,
-      "noise_margin": 0.23000000000000004,
-      "gate_pass": true,
-      "superiority_index": 0.40000000000000013,
-      "expected_si": 0.4,
-      "abs_error": 1.1102230246251565e-16,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.4
-    },
-    {
-      "id": 12,
-      "name": "pass_si_0.50",
-      "lead_frac": 0.9,
-      "rho": 0.95,
-      "noise_margin": 0.275,
-      "gate_pass": true,
-      "superiority_index": 0.49999999999999983,
-      "expected_si": 0.5,
-      "abs_error": 1.6653345369377348e-16,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.5
-    },
-    {
-      "id": 13,
-      "name": "pass_si_0.60",
-      "lead_frac": 0.92,
-      "rho": 0.96,
-      "noise_margin": 0.32,
-      "gate_pass": true,
-      "superiority_index": 0.6,
-      "expected_si": 0.6,
-      "abs_error": 0.0,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.6
-    },
-    {
-      "id": 14,
-      "name": "pass_si_0.70",
-      "lead_frac": 0.94,
-      "rho": 0.97,
-      "noise_margin": 0.365,
-      "gate_pass": true,
-      "superiority_index": 0.6999999999999997,
-      "expected_si": 0.7,
-      "abs_error": 2.220446049250313e-16,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.7
-    },
-    {
-      "id": 15,
-      "name": "pass_si_0.80",
-      "lead_frac": 0.96,
-      "rho": 0.98,
-      "noise_margin": 0.41000000000000003,
-      "gate_pass": true,
-      "superiority_index": 0.7999999999999998,
-      "expected_si": 0.8,
-      "abs_error": 2.220446049250313e-16,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.8
-    },
-    {
-      "id": 16,
-      "name": "pass_si_0.90",
-      "lead_frac": 0.98,
-      "rho": 0.99,
-      "noise_margin": 0.455,
-      "gate_pass": true,
-      "superiority_index": 0.8999999999999999,
-      "expected_si": 0.9,
-      "abs_error": 1.1102230246251565e-16,
-      "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 0.9
-    },
-    {
-      "id": 17,
-      "name": "pass_si_1.00",
+      "name": "pass_ideal_oracle",
       "lead_frac": 1.0,
       "rho": 1.0,
       "noise_margin": 0.5,
       "gate_pass": true,
+      "expected_gate_pass": true,
       "superiority_index": 1.0,
-      "expected_si": 1.0,
-      "abs_error": 0.0,
       "assertion_ok": true,
-      "failure_modes": [],
-      "target_fraction": 1.0
+      "failure_modes": []
     }
   ],
+  "ranking_order_ok": true,
   "all_assertions_passed": true
 }

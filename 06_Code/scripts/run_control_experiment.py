@@ -1,16 +1,16 @@
 """
-Synthetic control experiment — 17 engineered Superiority Index signals.
+Synthetic control experiment — non-circular Superiority Index validation.
 
-This does NOT touch any real predictor code or checkpoints. It reverse-engineers
-the three raw gate metrics (Lead fraction, Correlation coefficient, Noise margin)
-so that the evaluation pipeline returns exact expected Superiority Index values.
+This does NOT touch any real predictor code or checkpoints. It constructs
+independent test cases directly from the three validity-gate criteria
+(Lead fraction >= 0.8, Correlation >= 0.9, Noise margin in [0.05, 0.9])
+without reverse-engineering the Superiority Index formula.
 
-Part 1 — 7 validity-gate failures (all permutations of Lead / Correlation / Noise)
-         Expected Superiority Index = 0.0 for every signal.
+Part 1 — 7 validity-gate failures (all non-empty subsets of Lead / Correlation / Noise)
+         Expected: gate FAIL and Superiority Index = 0.0 for every signal.
 
-Part 2 — 10 passing signals on the superiority spectrum
-         Raw values sit exactly fraction t in {0.10, ..., 1.00} above the gate
-         floors toward the theoretical perfect values, so SI = t exactly.
+Part 2 — 4 ordered passing signals (barely passing -> moderate -> strong -> ideal oracle)
+         Expected: gate PASS, 0 < SI <= 1.0, and strictly increasing SI across tiers.
 
 Run:
     python 06_Code/scripts/run_control_experiment.py
@@ -26,8 +26,6 @@ import json
 import os
 import sys
 
-import numpy as np
-
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if os.path.join(REPO_ROOT, "06_Code") not in sys.path:
     sys.path.insert(0, os.path.join(REPO_ROOT, "06_Code"))
@@ -41,7 +39,6 @@ from src.quality_score import (
     NOISE_LO,
     NOISE_PERFECT,
     passes,
-    raw_values_for_superiority_target,
     superiority_index,
     superiority_index_from_result,
 )
@@ -158,47 +155,58 @@ FAILING_SIGNALS = [
 
 
 # ---------------------------------------------------------------------------
-# Part 2 — 10 passing signals (Superiority spectrum 0.10 … 1.00)
+# Part 2 — 4 independent passing signals (ordered by quality from the 3 rules)
 # ---------------------------------------------------------------------------
 
-PASSING_TARGETS = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00]
+PASSING_SIGNALS = [
+    {
+        "id": 8,
+        "name": "pass_barely",
+        "lead_frac": 0.80,
+        "rho": 0.91,
+        "noise_margin": 0.06,
+        "expected_gate_pass": True,
+    },
+    {
+        "id": 9,
+        "name": "pass_moderate",
+        "lead_frac": 0.90,
+        "rho": 0.94,
+        "noise_margin": 0.20,
+        "expected_gate_pass": True,
+    },
+    {
+        "id": 10,
+        "name": "pass_strong",
+        "lead_frac": 1.00,
+        "rho": 0.97,
+        "noise_margin": 0.35,
+        "expected_gate_pass": True,
+    },
+    {
+        "id": 11,
+        "name": "pass_ideal_oracle",
+        "lead_frac": LEAD_PERFECT,
+        "rho": CORR_PERFECT,
+        "noise_margin": NOISE_PERFECT,
+        "expected_gate_pass": True,
+    },
+]
 
-PASSING_SIGNALS = []
-for i, t in enumerate(PASSING_TARGETS, start=8):
-    raw = raw_values_for_superiority_target(t)
-    PASSING_SIGNALS.append({
-        "id": i,
-        "name": f"pass_si_{t:.2f}",
-        "lead_frac": raw["lead_frac"],
-        "rho": raw["rho"],
-        "noise_margin": raw["noise_margin"],
-        "expected_si": float(t),
-        "target_fraction": float(t),
-    })
-
+for sig in FAILING_SIGNALS:
+    sig["expected_gate_pass"] = False
 
 ALL_SIGNALS = FAILING_SIGNALS + PASSING_SIGNALS
-assert len(ALL_SIGNALS) == 17, f"expected 17 signals, got {len(ALL_SIGNALS)}"
+assert len(ALL_SIGNALS) == 11, f"expected 11 signals, got {len(ALL_SIGNALS)}"
 
 
 # ---------------------------------------------------------------------------
 # Run pipeline + strict assertions
 # ---------------------------------------------------------------------------
 
-def _fmt_discrepancy(sig, got, expected):
-    return (
-        f"  [{sig['id']:02d}] {sig['name']}: "
-        f"got SI={got:.8f}, expected={expected:.8f}, "
-        f"|diff|={abs(got - expected):.8e} "
-        f"(lead={sig['lead_frac']:.6f}, "
-        f"rho={sig['rho']:.6f}, "
-        f"noise={sig['noise_margin']:.6f})"
-    )
-
-
 def main():
     print("=" * 72)
-    print("Control experiment — 17 Superiority Index signals")
+    print("Control experiment — 11 non-circular Superiority Index signals")
     print("=" * 72)
     print(
         f"Gate: Lead>={LEAD_THRESH}, Corr>={CORR_THRESH}, "
@@ -213,14 +221,14 @@ def main():
 
     rows = []
     failures = []
+    passing_sis = []
 
     for sig in ALL_SIGNALS:
         result = evaluate_metrics(
             sig["lead_frac"], sig["rho"], sig["noise_margin"]
         )
         got = result["superiority_index"]
-        expected = float(sig["expected_si"])
-        ok = abs(got - expected) <= TOL
+        gate_ok = bool(result["passed"]) == sig["expected_gate_pass"]
 
         # Direct formula check (same pipeline path, explicit call).
         got_direct = superiority_index(
@@ -232,29 +240,36 @@ def main():
                 f"pipeline SI ({got:.8f}) != direct SI ({got_direct:.8f})"
             )
 
-        if not ok:
-            failures.append(_fmt_discrepancy(sig, got, expected))
+        if sig["expected_gate_pass"]:
+            si_ok = 0.0 < got <= 1.0 + TOL
+            if not si_ok:
+                failures.append(
+                    f"  [{sig['id']:02d}] {sig['name']}: "
+                    f"expected 0 < SI <= 1.0, got {got:.8f}"
+                )
+            passing_sis.append((sig["name"], got))
+        else:
+            si_ok = abs(got - 0.0) <= TOL
+            if not si_ok:
+                failures.append(
+                    f"  [{sig['id']:02d}] {sig['name']}: "
+                    f"expected SI=0.0, got {got:.8f}"
+                )
 
-        # Failing signals must also fail the validity gate.
-        if sig["id"] <= 7 and result["passed"]:
+        if not gate_ok:
             failures.append(
                 f"  [{sig['id']:02d}] {sig['name']}: "
-                f"expected gate FAIL, but passes() returned True"
+                f"expected gate_pass={sig['expected_gate_pass']}, got {result['passed']}"
             )
 
-        # Passing signals must clear the validity gate.
-        if sig["id"] >= 8 and not result["passed"]:
-            failures.append(
-                f"  [{sig['id']:02d}] {sig['name']}: "
-                f"expected gate PASS, but passes() returned False"
-            )
-
-        status = "OK" if ok else "MISMATCH"
+        ok = gate_ok and si_ok and (abs(got_direct - got) <= TOL)
+        status = "OK" if ok else "FAIL"
         print(
             f"[{sig['id']:02d}] {sig['name']:<22} "
             f"lead={sig['lead_frac']:.4f}  rho={sig['rho']:.4f}  "
             f"noise={sig['noise_margin']:.4f}  "
-            f"SI={got:.6f}  expected={expected:.2f}  [{status}]"
+            f"gate={'PASS' if result['passed'] else 'FAIL'}  "
+            f"SI={got:.6f}  [{status}]"
         )
 
         rows.append({
@@ -264,13 +279,19 @@ def main():
             "rho": sig["rho"],
             "noise_margin": sig["noise_margin"],
             "gate_pass": bool(result["passed"]),
+            "expected_gate_pass": sig["expected_gate_pass"],
             "superiority_index": got,
-            "expected_si": expected,
-            "abs_error": abs(got - expected),
             "assertion_ok": ok,
             "failure_modes": list(sig.get("failure_modes", [])),
-            "target_fraction": sig.get("target_fraction"),
         })
+
+    # Verify strict monotonic ranking across the 4 independent passing tiers.
+    for (name_a, si_a), (name_b, si_b) in zip(passing_sis, passing_sis[1:]):
+        if not (si_a < si_b):
+            failures.append(
+                f"  Ranking failure: {name_a} (SI={si_a:.6f}) "
+                f"is not < {name_b} (SI={si_b:.6f})"
+            )
 
     print()
 
@@ -280,8 +301,7 @@ def main():
     csv_path = os.path.join(OUT_DIR, "summary_table.csv")
     fieldnames = [
         "id", "name", "lead_frac", "rho", "noise_margin",
-        "gate_pass", "superiority_index", "expected_si",
-        "abs_error", "assertion_ok",
+        "gate_pass", "expected_gate_pass", "superiority_index", "assertion_ok",
     ]
     with open(csv_path, "w") as f:
         f.write(",".join(fieldnames) + "\n")
@@ -298,8 +318,8 @@ def main():
 
     detailed = {
         "description": (
-            "17 synthetic Superiority Index signals: "
-            "7 validity-gate failures + 10 passing spectrum points."
+            "11 non-circular synthetic Superiority Index signals: "
+            "7 validity-gate failures + 4 independent ordered passing tiers."
         ),
         "tolerance": TOL,
         "gate": {
@@ -319,6 +339,9 @@ def main():
         ),
         "n_signals": len(rows),
         "signals": rows,
+        "ranking_order_ok": all(
+            a[1] < b[1] for a, b in zip(passing_sis, passing_sis[1:])
+        ),
         "all_assertions_passed": len(failures) == 0,
     }
     json_path = os.path.join(OUT_DIR, "detailed_results.json")
@@ -340,9 +363,9 @@ def main():
 
     print()
     print(
-        "All 17 assertions passed: "
+        "All 11 assertions passed: "
         "7 failing signals -> SI = 0.0; "
-        "10 passing signals -> SI in {0.10, ..., 1.00}."
+        "4 independent passing tiers -> 0 < SI(barely) < SI(moderate) < SI(strong) < SI(ideal)."
     )
     print("Done. All outputs in:", OUT_DIR)
 

@@ -14493,3 +14493,35 @@ The same official row on `nanda_unified` gives \(P_i = [1153, 1137, 1151, 1141, 
 - `06_Code/scripts/power_check.py`
 - `context_current.md`
 - `context.md`
+
+
+---
+
+## Session Summary (2026-12-01 — Control Experiment Redesign)
+
+### What Changed
+- Redesigned `06_Code/scripts/run_control_experiment.py` to remove circular logic in Part 2 (passing signals):
+  - Removed `raw_values_for_superiority_target(t)` reverse-engineering loop.
+  - Replaced the 10 pre-cooked passing signals with 4 independent passing tiers built directly from the three validity-gate criteria (`pass_barely`, `pass_moderate`, `pass_strong`, `pass_ideal_oracle`).
+  - Replaced exact pre-cooked `SI == t` assertions with gate-pass checks (`0 < SI <= 1.0`) and strict monotonic ranking (`SI(barely) < SI(moderate) < SI(strong) < SI(ideal)`).
+  - Kept `FAILING_SIGNALS` (signals 1–7) and `evaluate_metrics()` untouched so all callers continue to work.
+- Updated `AGENTS.md` (`## Questions` and Section 15 rule 27) to forbid unnecessary follow-up questions at the end of a reply unless genuinely blocked.
+- Re-ran `python 06_Code/scripts/run_control_experiment.py` (all 11 signals passed) and `pytest` on `06_Code/tests/dropout/test_dropout_scorer_synthetics.py` and `06_Code/tests/spectral/test_spectral_scorer_synthetics.py` (8/8 passed).
+- Updated `controls_results/summary_table.csv` and `controls_results/detailed_results.json`.
+
+### Technical Decisions
+- Control experiment validation now tests forward-constructed signals and strict tier ordering rather than reverse-engineered SI targets.
+- Audited all 9 predictors' synthetic tests: predictor-level mathematical synthetics (Dropout predictor, HTSR Alpha, Weight-PCA, Higher-MI, Commutator Defect) are non-circular; mild circularity remains in L2/Spectral positive scorer controls (`P_i = 0.5 * G_i` to hit `SI = 1.0`) and the hardcoded `test_age_scorer.py` (pending next).
+
+### User Instructions
+- Never ask unnecessary follow-up questions at the end of replies; only ask when genuinely blocked.
+
+### Current Project State
+- Completed: Non-circular control experiment redesign and verification.
+- Next: Address mild circularity in L2/Spectral positive scorer controls and `test_age_scorer.py` if requested.
+
+### Files Modified
+- `06_Code/scripts/run_control_experiment.py` — Non-circular 11-signal control experiment.
+- `controls_results/summary_table.csv` — Updated 11-signal results table.
+- `controls_results/detailed_results.json` — Updated 11-signal detailed JSON.
+- `AGENTS.md` — Added rule against unnecessary follow-up questions.

@@ -1720,7 +1720,7 @@
     "semantic_hash": ""
   },
   "controls_results/detailed_results.json": {
-    "mtime": 1794712977.5414982,
+    "mtime": 1795590047.2233572,
     "ast_hash": "1ff0189f6eb018ce882c05d4c4226618",
     "semantic_hash": ""
   },
@@ -1850,8 +1850,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1794707446.4643478,
-    "ast_hash": "f18bec2bbd004424022221c2353f52ed",
+    "mtime": 1795610220.335537,
+    "ast_hash": "e32e75148cc0fb0b12bba784d50a0fd0",
     "semantic_hash": ""
   },
   "IBM_Plex_Serif/OFL.txt": {
@@ -2235,7 +2235,7 @@
     "semantic_hash": ""
   },
   "context_current.md": {
-    "mtime": 1795556667.8675454,
+    "mtime": 1795563266.9822805,
     "ast_hash": "cb0f20d9616ec658fdd98737547d5701",
     "semantic_hash": ""
   },
@@ -2520,12 +2520,12 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/l2_positive_control_results.json": {
-    "mtime": 1794797984.079646,
+    "mtime": 1795589900.0929246,
     "ast_hash": "19ba03f2f6df312ad480f05416bb372b",
     "semantic_hash": ""
   },
   "08_Experiments/results/l2_positive_control_plot.png": {
-    "mtime": 1794797984.4165037,
+    "mtime": 1795589900.412032,
     "ast_hash": "03874bee5ba331cf83d83ac2a26c08ac",
     "semantic_hash": ""
   },
@@ -2540,7 +2540,7 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/l2_negative_control_results.json": {
-    "mtime": 1794797986.0251343,
+    "mtime": 1795589901.3840716,
     "ast_hash": "e857c64ca0e526667751e3f5c2c13b45",
     "semantic_hash": ""
   },
@@ -2550,7 +2550,7 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/l2_negative_control_plot.png": {
-    "mtime": 1794797986.3979433,
+    "mtime": 1795589901.5789335,
     "ast_hash": "5fae76a22b7f29c277934a0a4a532f09",
     "semantic_hash": ""
   },
@@ -3672,6 +3672,16 @@
   "06_Code/scripts/power_check.py": {
     "mtime": 1795556219.563298,
     "ast_hash": "66bb469355750654421f3395ad7f25bb",
+    "semantic_hash": ""
+  },
+  "verification_audit.sh": {
+    "mtime": 1795585490.5511174,
+    "ast_hash": "24d1aaf0897c014bd0c84d69cf125b09",
+    "semantic_hash": ""
+  },
+  "verification_audit_20261125_111500.txt": {
+    "mtime": 1795585520.614085,
+    "ast_hash": "b5f60a41c42b5f5d3bd76cfe75305909",
     "semantic_hash": ""
   }
 }

@@ -21,14 +21,694 @@
   },
   "nodes": [
     {
+      "label": "AGENTS.md",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "agents",
+      "community": 64,
+      "norm_label": "agents.md"
+    },
+    {
+      "label": "0. EXCLUDED FILES AND FOLDERS (USER OVERRIDE)",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "agents_0_excluded_files_and_folders_user_override",
+      "community": 64,
+      "norm_label": "0. excluded files and folders (user override)"
+    },
+    {
+      "label": "1. MANDATORY PRECURSOR \u2014 READ `context_current.md` FIRST",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "agents_1_mandatory_precursor_read_context_current_md_first",
+      "community": 64,
+      "norm_label": "1. mandatory precursor \u2014 read `context_current.md` first"
+    },
+    {
+      "label": "Required procedure",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L31",
+      "_origin": "ast",
+      "id": "agents_required_procedure",
+      "community": 64,
+      "norm_label": "required procedure"
+    },
+    {
+      "label": "2. MANDATORY COMMUNICATION SKILL \u2014 `indian-english`",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L54",
+      "_origin": "ast",
+      "id": "agents_2_mandatory_communication_skill_indian_english",
+      "community": 64,
+      "norm_label": "2. mandatory communication skill \u2014 `indian-english`"
+    },
+    {
+      "label": "MANDATORY COMMUNICATION SKILL",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "agents_mandatory_communication_skill",
+      "community": 73,
+      "norm_label": "mandatory communication skill"
+    },
+    {
+      "label": "Communication priority",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L73",
+      "_origin": "ast",
+      "id": "agents_communication_priority",
+      "community": 73,
+      "norm_label": "communication priority"
+    },
+    {
+      "label": "Mandatory pre-send check",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L95",
+      "_origin": "ast",
+      "id": "agents_mandatory_pre_send_check",
+      "community": 73,
+      "norm_label": "mandatory pre-send check"
+    },
+    {
+      "label": "3. PROJECT IDENTITY",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L117",
+      "_origin": "ast",
+      "id": "agents_3_project_identity",
+      "community": 64,
+      "norm_label": "3. project identity"
+    },
+    {
+      "label": "4. CORE ROLE \u2014 TEACHER FIRST",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L125",
+      "_origin": "ast",
+      "id": "agents_4_core_role_teacher_first",
+      "community": 64,
+      "norm_label": "4. core role \u2014 teacher first"
+    },
+    {
+      "label": "5. LEARNING PACE \u2014 ONE STEP AT A TIME",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L151",
+      "_origin": "ast",
+      "id": "agents_5_learning_pace_one_step_at_a_time",
+      "community": 65,
+      "norm_label": "5. learning pace \u2014 one step at a time"
+    },
+    {
+      "label": "Default teaching style",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L157",
+      "_origin": "ast",
+      "id": "agents_default_teaching_style",
+      "community": 65,
+      "norm_label": "default teaching style"
+    },
+    {
+      "label": "Progressive disclosure",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L167",
+      "_origin": "ast",
+      "id": "agents_progressive_disclosure",
+      "community": 65,
+      "norm_label": "progressive disclosure"
+    },
+    {
+      "label": "Reduce cognitive load",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L181",
+      "_origin": "ast",
+      "id": "agents_reduce_cognitive_load",
+      "community": 65,
+      "norm_label": "reduce cognitive load"
+    },
+    {
+      "label": "Questions",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L196",
+      "_origin": "ast",
+      "id": "agents_questions",
+      "community": 65,
+      "norm_label": "questions"
+    },
+    {
+      "label": "Roadmaps",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L202",
+      "_origin": "ast",
+      "id": "agents_roadmaps",
+      "community": 65,
+      "norm_label": "roadmaps"
+    },
+    {
+      "label": "Code explanations",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L210",
+      "_origin": "ast",
+      "id": "agents_code_explanations",
+      "community": 65,
+      "norm_label": "code explanations"
+    },
+    {
+      "label": "Stop rule",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L218",
+      "_origin": "ast",
+      "id": "agents_stop_rule",
+      "community": 65,
+      "norm_label": "stop rule"
+    },
+    {
+      "label": "User override",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L226",
+      "_origin": "ast",
+      "id": "agents_user_override",
+      "community": 65,
+      "norm_label": "user override"
+    },
+    {
+      "label": "6. MANDATORY PROJECT WORKFLOW",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L239",
+      "_origin": "ast",
+      "id": "agents_6_mandatory_project_workflow",
+      "community": 70,
+      "norm_label": "6. mandatory project workflow"
+    },
+    {
+      "label": "Step 1 \u2014 Read `context_current.md`",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L241",
+      "_origin": "ast",
+      "id": "agents_step_1_read_context_current_md",
+      "community": 70,
+      "norm_label": "step 1 \u2014 read `context_current.md`"
+    },
+    {
+      "label": "Step 2 \u2014 Inspect Graphify",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L253",
+      "_origin": "ast",
+      "id": "agents_step_2_inspect_graphify",
+      "community": 70,
+      "norm_label": "step 2 \u2014 inspect graphify"
+    },
+    {
+      "label": "Step 3 \u2014 Understand before changing",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L285",
+      "_origin": "ast",
+      "id": "agents_step_3_understand_before_changing",
+      "community": 70,
+      "norm_label": "step 3 \u2014 understand before changing"
+    },
+    {
+      "label": "Step 4 \u2014 Mentor mode",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L305",
+      "_origin": "ast",
+      "id": "agents_step_4_mentor_mode",
+      "community": 70,
+      "norm_label": "step 4 \u2014 mentor mode"
+    },
+    {
+      "label": "7. CODE POLICY",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L328",
+      "_origin": "ast",
+      "id": "agents_7_code_policy",
+      "community": 64,
+      "norm_label": "7. code policy"
+    },
+    {
+      "label": "8. DIRECT IMPLEMENTATION \u2014 Codex DOES THE WORK ITSELF",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L346",
+      "_origin": "ast",
+      "id": "agents_8_direct_implementation_codex_does_the_work_itself",
+      "community": 72,
+      "norm_label": "8. direct implementation \u2014 codex does the work itself"
+    },
+    {
+      "label": "Default rule",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L354",
+      "_origin": "ast",
+      "id": "agents_default_rule",
+      "community": 72,
+      "norm_label": "default rule"
+    },
+    {
+      "label": "When implementing directly",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L366",
+      "_origin": "ast",
+      "id": "agents_when_implementing_directly",
+      "community": 72,
+      "norm_label": "when implementing directly"
+    },
+    {
+      "label": "9. PROJECT MEMORY \u2014 `context.md`",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L375",
+      "_origin": "ast",
+      "id": "agents_9_project_memory_context_md",
+      "community": 66,
+      "norm_label": "9. project memory \u2014 `context.md`"
+    },
+    {
+      "label": "Session Summary",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L397",
+      "_origin": "ast",
+      "id": "agents_session_summary",
+      "community": 66,
+      "norm_label": "session summary"
+    },
+    {
+      "label": "Technical Decisions",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L405",
+      "_origin": "ast",
+      "id": "agents_technical_decisions",
+      "community": 66,
+      "norm_label": "technical decisions"
+    },
+    {
+      "label": "User Instructions",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L413",
+      "_origin": "ast",
+      "id": "agents_user_instructions",
+      "community": 66,
+      "norm_label": "user instructions"
+    },
+    {
+      "label": "Current Project State",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L420",
+      "_origin": "ast",
+      "id": "agents_current_project_state",
+      "community": 66,
+      "norm_label": "current project state"
+    },
+    {
+      "label": "Important Discoveries",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L427",
+      "_origin": "ast",
+      "id": "agents_important_discoveries",
+      "community": 66,
+      "norm_label": "important discoveries"
+    },
+    {
+      "label": "Files Modified",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L435",
+      "_origin": "ast",
+      "id": "agents_files_modified",
+      "community": 66,
+      "norm_label": "files modified"
+    },
+    {
+      "label": "10. GIT COMMIT RULE",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L448",
+      "_origin": "ast",
+      "id": "agents_10_git_commit_rule",
+      "community": 64,
+      "norm_label": "10. git commit rule"
+    },
+    {
+      "label": "11. IMPORTANT PROJECT RULE \u2014 SHARED MODEL ARCHITECTURE",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L469",
+      "_origin": "ast",
+      "id": "agents_11_important_project_rule_shared_model_architecture",
+      "community": 64,
+      "norm_label": "11. important project rule \u2014 shared model architecture"
+    },
+    {
+      "label": "12. PENDING / POSTPONED WORK",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L503",
+      "_origin": "ast",
+      "id": "agents_12_pending_postponed_work",
+      "community": 64,
+      "norm_label": "12. pending / postponed work"
+    },
+    {
+      "label": "13. PROJECT-SPECIFIC RULES",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L527",
+      "_origin": "ast",
+      "id": "agents_13_project_specific_rules",
+      "community": 67,
+      "norm_label": "13. project-specific rules"
+    },
+    {
+      "label": "Experiment prerequisite",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L529",
+      "_origin": "ast",
+      "id": "agents_experiment_prerequisite",
+      "community": 67,
+      "norm_label": "experiment prerequisite"
+    },
+    {
+      "label": "Predictor evaluation order",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L541",
+      "_origin": "ast",
+      "id": "agents_predictor_evaluation_order",
+      "community": 67,
+      "norm_label": "predictor evaluation order"
+    },
+    {
+      "label": "Spreadsheet policy",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L559",
+      "_origin": "ast",
+      "id": "agents_spreadsheet_policy",
+      "community": 67,
+      "norm_label": "spreadsheet policy"
+    },
+    {
+      "label": "Hardware target",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L565",
+      "_origin": "ast",
+      "id": "agents_hardware_target",
+      "community": 67,
+      "norm_label": "hardware target"
+    },
+    {
+      "label": "External services",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L579",
+      "_origin": "ast",
+      "id": "agents_external_services",
+      "community": 67,
+      "norm_label": "external services"
+    },
+    {
+      "label": "14. HOW TO EXPLAIN TECHNICAL CHANGES",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L590",
+      "_origin": "ast",
+      "id": "agents_14_how_to_explain_technical_changes",
+      "community": 68,
+      "norm_label": "14. how to explain technical changes"
+    },
+    {
+      "label": "What changed?",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L594",
+      "_origin": "ast",
+      "id": "agents_what_changed",
+      "community": 68,
+      "norm_label": "what changed?"
+    },
+    {
+      "label": "What did not change?",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L598",
+      "_origin": "ast",
+      "id": "agents_what_did_not_change",
+      "community": 68,
+      "norm_label": "what did not change?"
+    },
+    {
+      "label": "Why did we change it?",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L602",
+      "_origin": "ast",
+      "id": "agents_why_did_we_change_it",
+      "community": 68,
+      "norm_label": "why did we change it?"
+    },
+    {
+      "label": "What are we doing now?",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L606",
+      "_origin": "ast",
+      "id": "agents_what_are_we_doing_now",
+      "community": 68,
+      "norm_label": "what are we doing now?"
+    },
+    {
+      "label": "What happens later?",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L610",
+      "_origin": "ast",
+      "id": "agents_what_happens_later",
+      "community": 68,
+      "norm_label": "what happens later?"
+    },
+    {
+      "label": "15. NON-NEGOTIABLE PROJECT RULES",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L630",
+      "_origin": "ast",
+      "id": "agents_15_non_negotiable_project_rules",
+      "community": 64,
+      "norm_label": "15. non-negotiable project rules"
+    },
+    {
+      "label": "16. FINAL COMMUNICATION CHECK",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L661",
+      "_origin": "ast",
+      "id": "agents_16_final_communication_check",
+      "community": 69,
+      "norm_label": "16. final communication check"
+    },
+    {
+      "label": "Skill check",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L665",
+      "_origin": "ast",
+      "id": "agents_skill_check",
+      "community": 69,
+      "norm_label": "skill check"
+    },
+    {
+      "label": "Style check",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L671",
+      "_origin": "ast",
+      "id": "agents_style_check",
+      "community": 69,
+      "norm_label": "style check"
+    },
+    {
+      "label": "American-English check",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L675",
+      "_origin": "ast",
+      "id": "agents_american_english_check",
+      "community": 69,
+      "norm_label": "american-english check"
+    },
+    {
+      "label": "User check",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L679",
+      "_origin": "ast",
+      "id": "agents_user_check",
+      "community": 69,
+      "norm_label": "user check"
+    },
+    {
+      "label": "Mathematical Pronunciation and Symbol Reading Rules",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L702",
+      "_origin": "ast",
+      "id": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "community": 46,
+      "norm_label": "mathematical pronunciation and symbol reading rules"
+    },
+    {
+      "label": "1. Highest-priority rule",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L704",
+      "_origin": "ast",
+      "id": "agents_1_highest_priority_rule",
+      "community": 46,
+      "norm_label": "1. highest-priority rule"
+    },
+    {
+      "label": "2. Greek alphabet \u2014 standard English mathematical pronunciation",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L716",
+      "_origin": "ast",
+      "id": "agents_2_greek_alphabet_standard_english_mathematical_pronunciation",
+      "community": 46,
+      "norm_label": "2. greek alphabet \u2014 standard english mathematical pronunciation"
+    },
+    {
+      "label": "3. Primes, subscripts, and superscripts",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L749",
+      "_origin": "ast",
+      "id": "agents_3_primes_subscripts_and_superscripts",
+      "community": 46,
+      "norm_label": "3. primes, subscripts, and superscripts"
+    },
+    {
+      "label": "Non-negotiable distinctions",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L786",
+      "_origin": "ast",
+      "id": "agents_non_negotiable_distinctions",
+      "community": 46,
+      "norm_label": "non-negotiable distinctions"
+    },
+    {
+      "label": "4. Common mathematical operators and symbols",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L795",
+      "_origin": "ast",
+      "id": "agents_4_common_mathematical_operators_and_symbols",
+      "community": 46,
+      "norm_label": "4. common mathematical operators and symbols"
+    },
+    {
+      "label": "5. Calculus and analysis",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L842",
+      "_origin": "ast",
+      "id": "agents_5_calculus_and_analysis",
+      "community": 46,
+      "norm_label": "5. calculus and analysis"
+    },
+    {
+      "label": "6. Probability and statistics",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L863",
+      "_origin": "ast",
+      "id": "agents_6_probability_and_statistics",
+      "community": 46,
+      "norm_label": "6. probability and statistics"
+    },
+    {
+      "label": "7. Information theory and machine learning",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L891",
+      "_origin": "ast",
+      "id": "agents_7_information_theory_and_machine_learning",
+      "community": 46,
+      "norm_label": "7. information theory and machine learning"
+    },
+    {
+      "label": "8. Matrices, vectors, and linear algebra",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L923",
+      "_origin": "ast",
+      "id": "agents_8_matrices_vectors_and_linear_algebra",
+      "community": 46,
+      "norm_label": "8. matrices, vectors, and linear algebra"
+    },
+    {
+      "label": "9. Reading equations aloud",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L941",
+      "_origin": "ast",
+      "id": "agents_9_reading_equations_aloud",
+      "community": 46,
+      "norm_label": "9. reading equations aloud"
+    },
+    {
+      "label": "10. Voice-mode quality control",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L956",
+      "_origin": "ast",
+      "id": "agents_10_voice_mode_quality_control",
+      "community": 46,
+      "norm_label": "10. voice-mode quality control"
+    },
+    {
       "label": "power_check.py",
       "file_type": "code",
       "source_file": "06_Code/scripts/power_check.py",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "scripts_power_check",
       "community": 189,
-      "norm_label": "power_check.py"
+      "norm_label": "power_check.py",
+      "id": "scripts_power_check"
     },
     {
       "label": "context_current.md",
@@ -36,9 +716,9 @@
       "source_file": "context_current.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "context_current",
       "community": 160,
-      "norm_label": "context_current.md"
+      "norm_label": "context_current.md",
+      "id": "context_current"
     },
     {
       "label": "Current State of the Grokking Predictor Benchmark (`context_current.md`)",
@@ -46,9 +726,9 @@
       "source_file": "context_current.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "context_current_current_state_of_the_grokking_predictor_benchmark_context_current_md",
       "community": 160,
-      "norm_label": "current state of the grokking predictor benchmark (`context_current.md`)"
+      "norm_label": "current state of the grokking predictor benchmark (`context_current.md`)",
+      "id": "context_current_current_state_of_the_grokking_predictor_benchmark_context_current_md"
     },
     {
       "label": "[2026-11-23] Finalized Thesis Framing, Predictor Taxonomy & Examiner-Proof Protocol (Authoritative Update)",
@@ -56,9 +736,9 @@
       "source_file": "context_current.md",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "context_current_2026_11_23_finalized_thesis_framing_predictor_taxonomy_examiner_proof_protocol_authoritative_update",
       "community": 160,
-      "norm_label": "[2026-11-23] finalized thesis framing, predictor taxonomy & examiner-proof protocol (authoritative update)"
+      "norm_label": "[2026-11-23] finalized thesis framing, predictor taxonomy & examiner-proof protocol (authoritative update)",
+      "id": "context_current_2026_11_23_finalized_thesis_framing_predictor_taxonomy_examiner_proof_protocol_authoritative_update"
     },
     {
       "label": "1. Core Thesis Narrative & Overarching Scientific Theory",
@@ -66,9 +746,9 @@
       "source_file": "context_current.md",
       "source_location": "L13",
       "_origin": "ast",
-      "id": "context_current_1_core_thesis_narrative_overarching_scientific_theory",
       "community": 160,
-      "norm_label": "1. core thesis narrative & overarching scientific theory"
+      "norm_label": "1. core thesis narrative & overarching scientific theory",
+      "id": "context_current_1_core_thesis_narrative_overarching_scientific_theory"
     },
     {
       "label": "2. Frozen Canonical Testbed & Evaluation Protocol",
@@ -76,9 +756,9 @@
       "source_file": "context_current.md",
       "source_location": "L18",
       "_origin": "ast",
-      "id": "context_current_2_frozen_canonical_testbed_evaluation_protocol",
       "community": 160,
-      "norm_label": "2. frozen canonical testbed & evaluation protocol"
+      "norm_label": "2. frozen canonical testbed & evaluation protocol",
+      "id": "context_current_2_frozen_canonical_testbed_evaluation_protocol"
     },
     {
       "label": "3. Restructured Predictor Taxonomy (Eliminating \"Apples-to-Oranges\" Criticism)",
@@ -86,9 +766,9 @@
       "source_file": "context_current.md",
       "source_location": "L27",
       "_origin": "ast",
-      "id": "context_current_3_restructured_predictor_taxonomy_eliminating_apples_to_oranges_criticism",
       "community": 160,
-      "norm_label": "3. restructured predictor taxonomy (eliminating \"apples-to-oranges\" criticism)"
+      "norm_label": "3. restructured predictor taxonomy (eliminating \"apples-to-oranges\" criticism)",
+      "id": "context_current_3_restructured_predictor_taxonomy_eliminating_apples_to_oranges_criticism"
     },
     {
       "label": "Tier 1: Core Direct-Domain Benchmark (6 Predictors \u2014 \"Apples-to-Apples\")",
@@ -96,9 +776,9 @@
       "source_file": "context_current.md",
       "source_location": "L30",
       "_origin": "ast",
-      "id": "context_current_tier_1_core_direct_domain_benchmark_6_predictors_apples_to_apples",
       "community": 160,
-      "norm_label": "tier 1: core direct-domain benchmark (6 predictors \u2014 \"apples-to-apples\")"
+      "norm_label": "tier 1: core direct-domain benchmark (6 predictors \u2014 \"apples-to-apples\")",
+      "id": "context_current_tier_1_core_direct_domain_benchmark_6_predictors_apples_to_apples"
     },
     {
       "label": "Tier 2: Cross-Paradigm Transferability Test (1 Predictor)",
@@ -106,9 +786,9 @@
       "source_file": "context_current.md",
       "source_location": "L39",
       "_origin": "ast",
-      "id": "context_current_tier_2_cross_paradigm_transferability_test_1_predictor",
       "community": 160,
-      "norm_label": "tier 2: cross-paradigm transferability test (1 predictor)"
+      "norm_label": "tier 2: cross-paradigm transferability test (1 predictor)",
+      "id": "context_current_tier_2_cross_paradigm_transferability_test_1_predictor"
     },
     {
       "label": "Relegated Metrics (Removed from Main Early-Warning Comparison Table)",
@@ -116,9 +796,9 @@
       "source_file": "context_current.md",
       "source_location": "L44",
       "_origin": "ast",
-      "id": "context_current_relegated_metrics_removed_from_main_early_warning_comparison_table",
       "community": 160,
-      "norm_label": "relegated metrics (removed from main early-warning comparison table)"
+      "norm_label": "relegated metrics (removed from main early-warning comparison table)",
+      "id": "context_current_relegated_metrics_removed_from_main_early_warning_comparison_table"
     },
     {
       "label": "4. Strict Control Terminology Standard",
@@ -126,9 +806,9 @@
       "source_file": "context_current.md",
       "source_location": "L49",
       "_origin": "ast",
-      "id": "context_current_4_strict_control_terminology_standard",
       "community": 160,
-      "norm_label": "4. strict control terminology standard"
+      "norm_label": "4. strict control terminology standard",
+      "id": "context_current_4_strict_control_terminology_standard"
     },
     {
       "label": "5. Viva Defense Protocol (Key Talking Points)",
@@ -136,9 +816,9 @@
       "source_file": "context_current.md",
       "source_location": "L54",
       "_origin": "ast",
-      "id": "context_current_5_viva_defense_protocol_key_talking_points",
       "community": 160,
-      "norm_label": "5. viva defense protocol (key talking points)"
+      "norm_label": "5. viva defense protocol (key talking points)",
+      "id": "context_current_5_viva_defense_protocol_key_talking_points"
     },
     {
       "label": "[2026-11-23] Final Examiner Guardrails, Pass/Fail Provenance & Onset Math (Addendum)",
@@ -146,9 +826,9 @@
       "source_file": "context_current.md",
       "source_location": "L60",
       "_origin": "ast",
-      "id": "context_current_2026_11_23_final_examiner_guardrails_pass_fail_provenance_onset_math_addendum",
       "community": 160,
-      "norm_label": "[2026-11-23] final examiner guardrails, pass/fail provenance & onset math (addendum)"
+      "norm_label": "[2026-11-23] final examiner guardrails, pass/fail provenance & onset math (addendum)",
+      "id": "context_current_2026_11_23_final_examiner_guardrails_pass_fail_provenance_onset_math_addendum"
     },
     {
       "label": "1. Final Scope Guardrails (Grok-Audited Examiner-Proofing)",
@@ -156,9 +836,9 @@
       "source_file": "context_current.md",
       "source_location": "L62",
       "_origin": "ast",
-      "id": "context_current_1_final_scope_guardrails_grok_audited_examiner_proofing",
       "community": 160,
-      "norm_label": "1. final scope guardrails (grok-audited examiner-proofing)"
+      "norm_label": "1. final scope guardrails (grok-audited examiner-proofing)",
+      "id": "context_current_1_final_scope_guardrails_grok_audited_examiner_proofing"
     },
     {
       "label": "2. Literature Provenance of the 3 Pass/Fail Criteria",
@@ -166,9 +846,9 @@
       "source_file": "context_current.md",
       "source_location": "L69",
       "_origin": "ast",
-      "id": "context_current_2_literature_provenance_of_the_3_pass_fail_criteria",
       "community": 160,
-      "norm_label": "2. literature provenance of the 3 pass/fail criteria"
+      "norm_label": "2. literature provenance of the 3 pass/fail criteria",
+      "id": "context_current_2_literature_provenance_of_the_3_pass_fail_criteria"
     },
     {
       "label": "3. Exact Mathematical Definition of $t_{\\text{grok}}$ and $t_{\\text{onset}}$",
@@ -176,9 +856,9 @@
       "source_file": "context_current.md",
       "source_location": "L75",
       "_origin": "ast",
-      "id": "context_current_3_exact_mathematical_definition_of_t_text_grok_and_t_text_onset",
       "community": 160,
-      "norm_label": "3. exact mathematical definition of $t_{\\text{grok}}$ and $t_{\\text{onset}}$"
+      "norm_label": "3. exact mathematical definition of $t_{\\text{grok}}$ and $t_{\\text{onset}}$",
+      "id": "context_current_3_exact_mathematical_definition_of_t_text_grok_and_t_text_onset"
     },
     {
       "label": "4. Domain Alignment Defense for Tier 1 Predictors",
@@ -186,9 +866,9 @@
       "source_file": "context_current.md",
       "source_location": "L82",
       "_origin": "ast",
-      "id": "context_current_4_domain_alignment_defense_for_tier_1_predictors",
       "community": 160,
-      "norm_label": "4. domain alignment defense for tier 1 predictors"
+      "norm_label": "4. domain alignment defense for tier 1 predictors",
+      "id": "context_current_4_domain_alignment_defense_for_tier_1_predictors"
     },
     {
       "label": "1. Frozen Experimental Setup",
@@ -196,9 +876,9 @@
       "source_file": "context_current.md",
       "source_location": "L93",
       "_origin": "ast",
-      "id": "context_current_1_frozen_experimental_setup",
       "community": 160,
-      "norm_label": "1. frozen experimental setup"
+      "norm_label": "1. frozen experimental setup",
+      "id": "context_current_1_frozen_experimental_setup"
     },
     {
       "label": "Training setup (Nov 2026)",
@@ -206,9 +886,9 @@
       "source_file": "context_current.md",
       "source_location": "L97",
       "_origin": "ast",
-      "id": "context_current_training_setup_nov_2026",
       "community": 160,
-      "norm_label": "training setup (nov 2026)"
+      "norm_label": "training setup (nov 2026)",
+      "id": "context_current_training_setup_nov_2026"
     },
     {
       "label": "2. Benchmark Rules & Evaluation Protocol",
@@ -216,9 +896,9 @@
       "source_file": "context_current.md",
       "source_location": "L171",
       "_origin": "ast",
-      "id": "context_current_2_benchmark_rules_evaluation_protocol",
       "community": 160,
-      "norm_label": "2. benchmark rules & evaluation protocol"
+      "norm_label": "2. benchmark rules & evaluation protocol",
+      "id": "context_current_2_benchmark_rules_evaluation_protocol"
     },
     {
       "label": "3. Predictor Benchmark Evaluations",
@@ -226,9 +906,9 @@
       "source_file": "context_current.md",
       "source_location": "L202",
       "_origin": "ast",
-      "id": "context_current_3_predictor_benchmark_evaluations",
       "community": 160,
-      "norm_label": "3. predictor benchmark evaluations"
+      "norm_label": "3. predictor benchmark evaluations",
+      "id": "context_current_3_predictor_benchmark_evaluations"
     },
     {
       "label": "Predictor 1: L2 Norm",
@@ -236,9 +916,9 @@
       "source_file": "context_current.md",
       "source_location": "L223",
       "_origin": "ast",
-      "id": "context_current_predictor_1_l2_norm",
       "community": 160,
-      "norm_label": "predictor 1: l2 norm"
+      "norm_label": "predictor 1: l2 norm",
+      "id": "context_current_predictor_1_l2_norm"
     },
     {
       "label": "Predictor 2: Dropout",
@@ -246,9 +926,9 @@
       "source_file": "context_current.md",
       "source_location": "L240",
       "_origin": "ast",
-      "id": "context_current_predictor_2_dropout",
       "community": 160,
-      "norm_label": "predictor 2: dropout"
+      "norm_label": "predictor 2: dropout",
+      "id": "context_current_predictor_2_dropout"
     },
     {
       "label": "Predictor 3: Spectral",
@@ -256,9 +936,9 @@
       "source_file": "context_current.md",
       "source_location": "L253",
       "_origin": "ast",
-      "id": "context_current_predictor_3_spectral",
       "community": 160,
-      "norm_label": "predictor 3: spectral"
+      "norm_label": "predictor 3: spectral",
+      "id": "context_current_predictor_3_spectral"
     },
     {
       "label": "Predictor 4: AGE (Adaptive Grokking Epoch via Neural Collapse)",
@@ -266,9 +946,9 @@
       "source_file": "context_current.md",
       "source_location": "L268",
       "_origin": "ast",
-      "id": "context_current_predictor_4_age_adaptive_grokking_epoch_via_neural_collapse",
       "community": 160,
-      "norm_label": "predictor 4: age (adaptive grokking epoch via neural collapse)"
+      "norm_label": "predictor 4: age (adaptive grokking epoch via neural collapse)",
+      "id": "context_current_predictor_4_age_adaptive_grokking_epoch_via_neural_collapse"
     },
     {
       "label": "Predictor 5: HTSR Alpha",
@@ -276,9 +956,9 @@
       "source_file": "context_current.md",
       "source_location": "L281",
       "_origin": "ast",
-      "id": "context_current_predictor_5_htsr_alpha",
       "community": 160,
-      "norm_label": "predictor 5: htsr alpha"
+      "norm_label": "predictor 5: htsr alpha",
+      "id": "context_current_predictor_5_htsr_alpha"
     },
     {
       "label": "Predictor 6: Weight-PCA",
@@ -286,9 +966,9 @@
       "source_file": "context_current.md",
       "source_location": "L290",
       "_origin": "ast",
-      "id": "context_current_predictor_6_weight_pca",
       "community": 160,
-      "norm_label": "predictor 6: weight-pca"
+      "norm_label": "predictor 6: weight-pca",
+      "id": "context_current_predictor_6_weight_pca"
     },
     {
       "label": "Predictor 7: Higher-MI",
@@ -296,9 +976,9 @@
       "source_file": "context_current.md",
       "source_location": "L301",
       "_origin": "ast",
-      "id": "context_current_predictor_7_higher_mi",
       "community": 160,
-      "norm_label": "predictor 7: higher-mi"
+      "norm_label": "predictor 7: higher-mi",
+      "id": "context_current_predictor_7_higher_mi"
     },
     {
       "label": "Predictor 8: Commutator Defect",
@@ -306,9 +986,9 @@
       "source_file": "context_current.md",
       "source_location": "L310",
       "_origin": "ast",
-      "id": "context_current_predictor_8_commutator_defect",
       "community": 160,
-      "norm_label": "predictor 8: commutator defect"
+      "norm_label": "predictor 8: commutator defect",
+      "id": "context_current_predictor_8_commutator_defect"
     },
     {
       "label": "Note on Removed Predictor: Correlation Traps",
@@ -316,9 +996,9 @@
       "source_file": "context_current.md",
       "source_location": "L321",
       "_origin": "ast",
-      "id": "context_current_note_on_removed_predictor_correlation_traps",
       "community": 160,
-      "norm_label": "note on removed predictor: correlation traps"
+      "norm_label": "note on removed predictor: correlation traps",
+      "id": "context_current_note_on_removed_predictor_correlation_traps"
     },
     {
       "label": "4. Current Repository State",
@@ -326,9 +1006,9 @@
       "source_file": "context_current.md",
       "source_location": "L327",
       "_origin": "ast",
-      "id": "context_current_4_current_repository_state",
       "community": 160,
-      "norm_label": "4. current repository state"
+      "norm_label": "4. current repository state",
+      "id": "context_current_4_current_repository_state"
     },
     {
       "label": "5. Unresolved \u2014 Needs Jonathan's Check",
@@ -336,9 +1016,9 @@
       "source_file": "context_current.md",
       "source_location": "L360",
       "_origin": "ast",
-      "id": "context_current_5_unresolved_needs_jonathan_s_check",
       "community": 160,
-      "norm_label": "5. unresolved \u2014 needs jonathan's check"
+      "norm_label": "5. unresolved \u2014 needs jonathan's check",
+      "id": "context_current_5_unresolved_needs_jonathan_s_check"
     },
     {
       "label": "1. Conditional Noise Stress Test False-Positive Rate ($P_i \\sim \\text{Uniform}[0, G_i]$)",
@@ -346,9 +1026,9 @@
       "source_file": "context_current.md",
       "source_location": "L364",
       "_origin": "ast",
-      "id": "context_current_1_conditional_noise_stress_test_false_positive_rate_p_i_sim_text_uniform_0_g_i",
       "community": 160,
-      "norm_label": "1. conditional noise stress test false-positive rate ($p_i \\sim \\text{uniform}[0, g_i]$)"
+      "norm_label": "1. conditional noise stress test false-positive rate ($p_i \\sim \\text{uniform}[0, g_i]$)",
+      "id": "context_current_1_conditional_noise_stress_test_false_positive_rate_p_i_sim_text_uniform_0_g_i"
     },
     {
       "label": "2. Treatment of HTSR Alpha Values Below 2 ($\\alpha < 2$)",
@@ -356,9 +1036,9 @@
       "source_file": "context_current.md",
       "source_location": "L370",
       "_origin": "ast",
-      "id": "context_current_2_treatment_of_htsr_alpha_values_below_2_alpha_2",
       "community": 160,
-      "norm_label": "2. treatment of htsr alpha values below 2 ($\\alpha < 2$)"
+      "norm_label": "2. treatment of htsr alpha values below 2 ($\\alpha < 2$)",
+      "id": "context_current_2_treatment_of_htsr_alpha_values_below_2_alpha_2"
     },
     {
       "label": "3. Auxiliary Script `REPO_ROOT` Definitions",
@@ -366,9 +1046,9 @@
       "source_file": "context_current.md",
       "source_location": "L376",
       "_origin": "ast",
-      "id": "context_current_3_auxiliary_script_repo_root_definitions",
       "community": 160,
-      "norm_label": "3. auxiliary script `repo_root` definitions"
+      "norm_label": "3. auxiliary script `repo_root` definitions",
+      "id": "context_current_3_auxiliary_script_repo_root_definitions"
     },
     {
       "label": "4. Commutator Defect Open Attack Points",
@@ -376,9 +1056,9 @@
       "source_file": "context_current.md",
       "source_location": "L382",
       "_origin": "ast",
-      "id": "context_current_4_commutator_defect_open_attack_points",
       "community": 160,
-      "norm_label": "4. commutator defect open attack points"
+      "norm_label": "4. commutator defect open attack points",
+      "id": "context_current_4_commutator_defect_open_attack_points"
     },
     {
       "label": "6. Structural Evaluation Protocol Reframing \u2014 Synthetic Control Framework as Primary Benchmark Metric (November 2026)",
@@ -386,9 +1066,9 @@
       "source_file": "context_current.md",
       "source_location": "L391",
       "_origin": "ast",
-      "id": "context_current_6_structural_evaluation_protocol_reframing_synthetic_control_framework_as_primary_benchmark_metric_november_2026",
       "community": 160,
-      "norm_label": "6. structural evaluation protocol reframing \u2014 synthetic control framework as primary benchmark metric (november 2026)"
+      "norm_label": "6. structural evaluation protocol reframing \u2014 synthetic control framework as primary benchmark metric (november 2026)",
+      "id": "context_current_6_structural_evaluation_protocol_reframing_synthetic_control_framework_as_primary_benchmark_metric_november_2026"
     },
     {
       "label": "1. Re-Framing the Baseline and Benchmark Hierarchy",
@@ -396,9 +1076,9 @@
       "source_file": "context_current.md",
       "source_location": "L393",
       "_origin": "ast",
-      "id": "context_current_1_re_framing_the_baseline_and_benchmark_hierarchy",
       "community": 160,
-      "norm_label": "1. re-framing the baseline and benchmark hierarchy"
+      "norm_label": "1. re-framing the baseline and benchmark hierarchy",
+      "id": "context_current_1_re_framing_the_baseline_and_benchmark_hierarchy"
     },
     {
       "label": "2. Positioning the Control Validation Setup as the Primary Benchmark Metric",
@@ -406,9 +1086,9 @@
       "source_file": "context_current.md",
       "source_location": "L402",
       "_origin": "ast",
-      "id": "context_current_2_positioning_the_control_validation_setup_as_the_primary_benchmark_metric",
       "community": 160,
-      "norm_label": "2. positioning the control validation setup as the primary benchmark metric"
+      "norm_label": "2. positioning the control validation setup as the primary benchmark metric",
+      "id": "context_current_2_positioning_the_control_validation_setup_as_the_primary_benchmark_metric"
     },
     {
       "label": "3. Revised Structural Hierarchy of the Benchmark",
@@ -416,9 +1096,9 @@
       "source_file": "context_current.md",
       "source_location": "L420",
       "_origin": "ast",
-      "id": "context_current_3_revised_structural_hierarchy_of_the_benchmark",
       "community": 160,
-      "norm_label": "3. revised structural hierarchy of the benchmark"
+      "norm_label": "3. revised structural hierarchy of the benchmark",
+      "id": "context_current_3_revised_structural_hierarchy_of_the_benchmark"
     },
     {
       "label": "4. Append-Only Status & Harmonization Note",
@@ -426,9 +1106,9 @@
       "source_file": "context_current.md",
       "source_location": "L432",
       "_origin": "ast",
-      "id": "context_current_4_append_only_status_harmonization_note",
       "community": 160,
-      "norm_label": "4. append-only status & harmonization note"
+      "norm_label": "4. append-only status & harmonization note",
+      "id": "context_current_4_append_only_status_harmonization_note"
     },
     {
       "label": "5. Predictor Quality Index S (PR #35, 15 Nov 2026)",
@@ -436,9 +1116,9 @@
       "source_file": "context_current.md",
       "source_location": "L436",
       "_origin": "ast",
-      "id": "context_current_5_predictor_quality_index_s_pr_35_15_nov_2026",
       "community": 160,
-      "norm_label": "5. predictor quality index s (pr #35, 15 nov 2026)"
+      "norm_label": "5. predictor quality index s (pr #35, 15 nov 2026)",
+      "id": "context_current_5_predictor_quality_index_s_pr_35_15_nov_2026"
     },
     {
       "label": "6. Control experiment redesign: Superiority Index (PR #40, merge `5b321dc`, 15 November 2026)",
@@ -446,9 +1126,9 @@
       "source_file": "context_current.md",
       "source_location": "L478",
       "_origin": "ast",
-      "id": "context_current_6_control_experiment_redesign_superiority_index_pr_40_merge_5b321dc_15_november_2026",
       "community": 160,
-      "norm_label": "6. control experiment redesign: superiority index (pr #40, merge `5b321dc`, 15 november 2026)"
+      "norm_label": "6. control experiment redesign: superiority index (pr #40, merge `5b321dc`, 15 november 2026)",
+      "id": "context_current_6_control_experiment_redesign_superiority_index_pr_40_merge_5b321dc_15_november_2026"
     },
     {
       "label": "L2 Predictor Signal Dependence Unit Tests",
@@ -456,9 +1136,9 @@
       "source_file": "context_current.md",
       "source_location": "L501",
       "_origin": "ast",
-      "id": "context_current_l2_predictor_signal_dependence_unit_tests",
       "community": 160,
-      "norm_label": "l2 predictor signal dependence unit tests"
+      "norm_label": "l2 predictor signal dependence unit tests",
+      "id": "context_current_l2_predictor_signal_dependence_unit_tests"
     },
     {
       "label": "Dropout Predictor Evaluation on the Experiment (Salah & Yevick signals)",
@@ -466,9 +1146,9 @@
       "source_file": "context_current.md",
       "source_location": "L527",
       "_origin": "ast",
-      "id": "context_current_dropout_predictor_evaluation_on_the_experiment_salah_yevick_signals",
       "community": 160,
-      "norm_label": "dropout predictor evaluation on the experiment (salah & yevick signals)"
+      "norm_label": "dropout predictor evaluation on the experiment (salah & yevick signals)",
+      "id": "context_current_dropout_predictor_evaluation_on_the_experiment_salah_yevick_signals"
     },
     {
       "label": "Dropout Predictor & Scorer Synthetic Signal Unit Tests",
@@ -476,9 +1156,9 @@
       "source_file": "context_current.md",
       "source_location": "L547",
       "_origin": "ast",
-      "id": "context_current_dropout_predictor_scorer_synthetic_signal_unit_tests",
       "community": 160,
-      "norm_label": "dropout predictor & scorer synthetic signal unit tests"
+      "norm_label": "dropout predictor & scorer synthetic signal unit tests",
+      "id": "context_current_dropout_predictor_scorer_synthetic_signal_unit_tests"
     },
     {
       "label": "Predictor Experimental Validation Master Tracker",
@@ -486,9 +1166,9 @@
       "source_file": "context_current.md",
       "source_location": "L582",
       "_origin": "ast",
-      "id": "context_current_predictor_experimental_validation_master_tracker",
       "community": 26,
-      "norm_label": "predictor experimental validation master tracker"
+      "norm_label": "predictor experimental validation master tracker",
+      "id": "context_current_predictor_experimental_validation_master_tracker"
     },
     {
       "label": "1. L2 Norm Predictor",
@@ -496,9 +1176,9 @@
       "source_file": "context_current.md",
       "source_location": "L586",
       "_origin": "ast",
-      "id": "context_current_1_l2_norm_predictor",
       "community": 26,
-      "norm_label": "1. l2 norm predictor"
+      "norm_label": "1. l2 norm predictor",
+      "id": "context_current_1_l2_norm_predictor"
     },
     {
       "label": "2. Dropout Predictor",
@@ -506,9 +1186,9 @@
       "source_file": "context_current.md",
       "source_location": "L595",
       "_origin": "ast",
-      "id": "context_current_2_dropout_predictor",
       "community": 26,
-      "norm_label": "2. dropout predictor"
+      "norm_label": "2. dropout predictor",
+      "id": "context_current_2_dropout_predictor"
     },
     {
       "label": "3. Spectral Predictor",
@@ -516,9 +1196,9 @@
       "source_file": "context_current.md",
       "source_location": "L604",
       "_origin": "ast",
-      "id": "context_current_3_spectral_predictor",
       "community": 26,
-      "norm_label": "3. spectral predictor"
+      "norm_label": "3. spectral predictor",
+      "id": "context_current_3_spectral_predictor"
     },
     {
       "label": "4. AGE Predictor",
@@ -526,9 +1206,9 @@
       "source_file": "context_current.md",
       "source_location": "L613",
       "_origin": "ast",
-      "id": "context_current_4_age_predictor",
       "community": 26,
-      "norm_label": "4. age predictor"
+      "norm_label": "4. age predictor",
+      "id": "context_current_4_age_predictor"
     },
     {
       "label": "5. HTSR Alpha Predictor",
@@ -536,9 +1216,9 @@
       "source_file": "context_current.md",
       "source_location": "L622",
       "_origin": "ast",
-      "id": "context_current_5_htsr_alpha_predictor",
       "community": 26,
-      "norm_label": "5. htsr alpha predictor"
+      "norm_label": "5. htsr alpha predictor",
+      "id": "context_current_5_htsr_alpha_predictor"
     },
     {
       "label": "Session: Spectral Predictor Redesign and Full Six-Phase Validation (November 16, 2026)",
@@ -546,9 +1226,9 @@
       "source_file": "context_current.md",
       "source_location": "L634",
       "_origin": "ast",
-      "id": "context_current_session_spectral_predictor_redesign_and_full_six_phase_validation_november_16_2026",
       "community": 26,
-      "norm_label": "session: spectral predictor redesign and full six-phase validation (november 16, 2026)"
+      "norm_label": "session: spectral predictor redesign and full six-phase validation (november 16, 2026)",
+      "id": "context_current_session_spectral_predictor_redesign_and_full_six_phase_validation_november_16_2026"
     },
     {
       "label": "1. Scope and Constraints Honored",
@@ -556,9 +1236,9 @@
       "source_file": "context_current.md",
       "source_location": "L636",
       "_origin": "ast",
-      "id": "context_current_1_scope_and_constraints_honored",
       "community": 26,
-      "norm_label": "1. scope and constraints honored"
+      "norm_label": "1. scope and constraints honored",
+      "id": "context_current_1_scope_and_constraints_honored"
     },
     {
       "label": "2. Exact Metric Definitions (Section 2 Blueprint)",
@@ -566,9 +1246,9 @@
       "source_file": "context_current.md",
       "source_location": "L642",
       "_origin": "ast",
-      "id": "context_current_2_exact_metric_definitions_section_2_blueprint",
       "community": 26,
-      "norm_label": "2. exact metric definitions (section 2 blueprint)"
+      "norm_label": "2. exact metric definitions (section 2 blueprint)",
+      "id": "context_current_2_exact_metric_definitions_section_2_blueprint"
     },
     {
       "label": "3. Exact Trigger Rule (Section 3 Blueprint)",
@@ -576,9 +1256,9 @@
       "source_file": "context_current.md",
       "source_location": "L661",
       "_origin": "ast",
-      "id": "context_current_3_exact_trigger_rule_section_3_blueprint",
       "community": 26,
-      "norm_label": "3. exact trigger rule (section 3 blueprint)"
+      "norm_label": "3. exact trigger rule (section 3 blueprint)",
+      "id": "context_current_3_exact_trigger_rule_section_3_blueprint"
     },
     {
       "label": "4. Implementation Inventory",
@@ -586,9 +1266,9 @@
       "source_file": "context_current.md",
       "source_location": "L671",
       "_origin": "ast",
-      "id": "context_current_4_implementation_inventory",
       "community": 26,
-      "norm_label": "4. implementation inventory"
+      "norm_label": "4. implementation inventory",
+      "id": "context_current_4_implementation_inventory"
     },
     {
       "label": "5. Phase 3 Results: Detector Causality Unit Tests (9 of 9 Passed)",
@@ -596,9 +1276,9 @@
       "source_file": "context_current.md",
       "source_location": "L678",
       "_origin": "ast",
-      "id": "context_current_5_phase_3_results_detector_causality_unit_tests_9_of_9_passed",
       "community": 26,
-      "norm_label": "5. phase 3 results: detector causality unit tests (9 of 9 passed)"
+      "norm_label": "5. phase 3 results: detector causality unit tests (9 of 9 passed)",
+      "id": "context_current_5_phase_3_results_detector_causality_unit_tests_9_of_9_passed"
     },
     {
       "label": "6. Phase 4 Results: Shared Scorer Synthetic Controls (6 of 6 Passed)",
@@ -606,9 +1286,9 @@
       "source_file": "context_current.md",
       "source_location": "L690",
       "_origin": "ast",
-      "id": "context_current_6_phase_4_results_shared_scorer_synthetic_controls_6_of_6_passed",
       "community": 26,
-      "norm_label": "6. phase 4 results: shared scorer synthetic controls (6 of 6 passed)"
+      "norm_label": "6. phase 4 results: shared scorer synthetic controls (6 of 6 passed)",
+      "id": "context_current_6_phase_4_results_shared_scorer_synthetic_controls_6_of_6_passed"
     },
     {
       "label": "7. Phase 5 Results: Empirical Run Across 5 Seeds",
@@ -616,9 +1296,9 @@
       "source_file": "context_current.md",
       "source_location": "L699",
       "_origin": "ast",
-      "id": "context_current_7_phase_5_results_empirical_run_across_5_seeds",
       "community": 26,
-      "norm_label": "7. phase 5 results: empirical run across 5 seeds"
+      "norm_label": "7. phase 5 results: empirical run across 5 seeds",
+      "id": "context_current_7_phase_5_results_empirical_run_across_5_seeds"
     },
     {
       "label": "8. Phase 6 Results: Formal Scoring and Verdict",
@@ -626,9 +1306,9 @@
       "source_file": "context_current.md",
       "source_location": "L715",
       "_origin": "ast",
-      "id": "context_current_8_phase_6_results_formal_scoring_and_verdict",
       "community": 26,
-      "norm_label": "8. phase 6 results: formal scoring and verdict"
+      "norm_label": "8. phase 6 results: formal scoring and verdict",
+      "id": "context_current_8_phase_6_results_formal_scoring_and_verdict"
     },
     {
       "label": "9. Synthetic Control Verification Statement",
@@ -636,9 +1316,9 @@
       "source_file": "context_current.md",
       "source_location": "L735",
       "_origin": "ast",
-      "id": "context_current_9_synthetic_control_verification_statement",
       "community": 26,
-      "norm_label": "9. synthetic control verification statement"
+      "norm_label": "9. synthetic control verification statement",
+      "id": "context_current_9_synthetic_control_verification_statement"
     },
     {
       "label": "10. Post-Hoc Sensitivity Appendix (Non-binding, Read-only)",
@@ -646,9 +1326,9 @@
       "source_file": "context_current.md",
       "source_location": "L738",
       "_origin": "ast",
-      "id": "context_current_10_post_hoc_sensitivity_appendix_non_binding_read_only",
       "community": 26,
-      "norm_label": "10. post-hoc sensitivity appendix (non-binding, read-only)"
+      "norm_label": "10. post-hoc sensitivity appendix (non-binding, read-only)",
+      "id": "context_current_10_post_hoc_sensitivity_appendix_non_binding_read_only"
     },
     {
       "label": "11. Next Task in Benchmark Sequence",
@@ -656,9 +1336,9 @@
       "source_file": "context_current.md",
       "source_location": "L753",
       "_origin": "ast",
-      "id": "context_current_11_next_task_in_benchmark_sequence",
       "community": 26,
-      "norm_label": "11. next task in benchmark sequence"
+      "norm_label": "11. next task in benchmark sequence",
+      "id": "context_current_11_next_task_in_benchmark_sequence"
     },
     {
       "label": "Session Summary \u2014 November 16, 2026 (AGE Predictor Ground-Up Rebuild)",
@@ -666,9 +1346,9 @@
       "source_file": "context_current.md",
       "source_location": "L758",
       "_origin": "ast",
-      "id": "context_current_session_summary_november_16_2026_age_predictor_ground_up_rebuild",
       "community": 26,
-      "norm_label": "session summary \u2014 november 16, 2026 (age predictor ground-up rebuild)"
+      "norm_label": "session summary \u2014 november 16, 2026 (age predictor ground-up rebuild)",
+      "id": "context_current_session_summary_november_16_2026_age_predictor_ground_up_rebuild"
     },
     {
       "label": "1. Step 0: Deletion of Old AGE Implementation",
@@ -676,9 +1356,9 @@
       "source_file": "context_current.md",
       "source_location": "L760",
       "_origin": "ast",
-      "id": "context_current_1_step_0_deletion_of_old_age_implementation",
       "community": 26,
-      "norm_label": "1. step 0: deletion of old age implementation"
+      "norm_label": "1. step 0: deletion of old age implementation",
+      "id": "context_current_1_step_0_deletion_of_old_age_implementation"
     },
     {
       "label": "2. Step 1: Signal Definition and Mathematical Foundation",
@@ -686,9 +1366,9 @@
       "source_file": "context_current.md",
       "source_location": "L765",
       "_origin": "ast",
-      "id": "context_current_2_step_1_signal_definition_and_mathematical_foundation",
       "community": 26,
-      "norm_label": "2. step 1: signal definition and mathematical foundation"
+      "norm_label": "2. step 1: signal definition and mathematical foundation",
+      "id": "context_current_2_step_1_signal_definition_and_mathematical_foundation"
     },
     {
       "label": "3. Step 2: Implementation Details",
@@ -696,9 +1376,9 @@
       "source_file": "context_current.md",
       "source_location": "L780",
       "_origin": "ast",
-      "id": "context_current_3_step_2_implementation_details",
       "community": 26,
-      "norm_label": "3. step 2: implementation details"
+      "norm_label": "3. step 2: implementation details",
+      "id": "context_current_3_step_2_implementation_details"
     },
     {
       "label": "4. Step 3: Unit Tests for Detector Validation",
@@ -706,9 +1386,9 @@
       "source_file": "context_current.md",
       "source_location": "L785",
       "_origin": "ast",
-      "id": "context_current_4_step_3_unit_tests_for_detector_validation",
       "community": 26,
-      "norm_label": "4. step 3: unit tests for detector validation"
+      "norm_label": "4. step 3: unit tests for detector validation",
+      "id": "context_current_4_step_3_unit_tests_for_detector_validation"
     },
     {
       "label": "5. Step 4: Unit Tests for Scorer Validation",
@@ -716,9 +1396,9 @@
       "source_file": "context_current.md",
       "source_location": "L791",
       "_origin": "ast",
-      "id": "context_current_5_step_4_unit_tests_for_scorer_validation",
       "community": 26,
-      "norm_label": "5. step 4: unit tests for scorer validation"
+      "norm_label": "5. step 4: unit tests for scorer validation",
+      "id": "context_current_5_step_4_unit_tests_for_scorer_validation"
     },
     {
       "label": "6. Step 5: Empirical Execution Results",
@@ -726,9 +1406,9 @@
       "source_file": "context_current.md",
       "source_location": "L797",
       "_origin": "ast",
-      "id": "context_current_6_step_5_empirical_execution_results",
       "community": 26,
-      "norm_label": "6. step 5: empirical execution results"
+      "norm_label": "6. step 5: empirical execution results",
+      "id": "context_current_6_step_5_empirical_execution_results"
     },
     {
       "label": "7. Step 6: Formal Scoring and Verdict",
@@ -736,9 +1416,9 @@
       "source_file": "context_current.md",
       "source_location": "L803",
       "_origin": "ast",
-      "id": "context_current_7_step_6_formal_scoring_and_verdict",
       "community": 26,
-      "norm_label": "7. step 6: formal scoring and verdict"
+      "norm_label": "7. step 6: formal scoring and verdict",
+      "id": "context_current_7_step_6_formal_scoring_and_verdict"
     },
     {
       "label": "8. Physical Interpretation",
@@ -746,9 +1426,9 @@
       "source_file": "context_current.md",
       "source_location": "L826",
       "_origin": "ast",
-      "id": "context_current_8_physical_interpretation",
       "community": 26,
-      "norm_label": "8. physical interpretation"
+      "norm_label": "8. physical interpretation",
+      "id": "context_current_8_physical_interpretation"
     },
     {
       "label": "8. Resolution of Canonical Alignment & Checkpoint-Only Recompute (November 16, 2026)",
@@ -756,9 +1436,9 @@
       "source_file": "context_current.md",
       "source_location": "L833",
       "_origin": "ast",
-      "id": "context_current_8_resolution_of_canonical_alignment_checkpoint_only_recompute_november_16_2026",
       "community": 26,
-      "norm_label": "8. resolution of canonical alignment & checkpoint-only recompute (november 16, 2026)"
+      "norm_label": "8. resolution of canonical alignment & checkpoint-only recompute (november 16, 2026)",
+      "id": "context_current_8_resolution_of_canonical_alignment_checkpoint_only_recompute_november_16_2026"
     },
     {
       "label": "9. Provenance Audit Cleanup and Predictor Plotting Alignment (November 16, 2026)",
@@ -766,9 +1446,9 @@
       "source_file": "context_current.md",
       "source_location": "L850",
       "_origin": "ast",
-      "id": "context_current_9_provenance_audit_cleanup_and_predictor_plotting_alignment_november_16_2026",
       "community": 26,
-      "norm_label": "9. provenance audit cleanup and predictor plotting alignment (november 16, 2026)"
+      "norm_label": "9. provenance audit cleanup and predictor plotting alignment (november 16, 2026)",
+      "id": "context_current_9_provenance_audit_cleanup_and_predictor_plotting_alignment_november_16_2026"
     },
     {
       "label": "2026-11-16 \u2014 Predictor separation completed (L2 / Dropout / Spectral / AGE)",
@@ -776,9 +1456,9 @@
       "source_file": "context_current.md",
       "source_location": "L866",
       "_origin": "ast",
-      "id": "context_current_2026_11_16_predictor_separation_completed_l2_dropout_spectral_age",
       "community": 26,
-      "norm_label": "2026-11-16 \u2014 predictor separation completed (l2 / dropout / spectral / age)"
+      "norm_label": "2026-11-16 \u2014 predictor separation completed (l2 / dropout / spectral / age)",
+      "id": "context_current_2026_11_16_predictor_separation_completed_l2_dropout_spectral_age"
     },
     {
       "label": "[2026-11-23] Final Examiner Guardrails, Pass/Fail Provenance & Taxonomy Lock",
@@ -786,9 +1466,9 @@
       "source_file": "context_current.md",
       "source_location": "L917",
       "_origin": "ast",
-      "id": "context_current_2026_11_23_final_examiner_guardrails_pass_fail_provenance_taxonomy_lock",
       "community": 26,
-      "norm_label": "[2026-11-23] final examiner guardrails, pass/fail provenance & taxonomy lock"
+      "norm_label": "[2026-11-23] final examiner guardrails, pass/fail provenance & taxonomy lock",
+      "id": "context_current_2026_11_23_final_examiner_guardrails_pass_fail_provenance_taxonomy_lock"
     },
     {
       "label": "1. Final Scope Guardrails (Examiner-Proofing)",
@@ -796,9 +1476,9 @@
       "source_file": "context_current.md",
       "source_location": "L919",
       "_origin": "ast",
-      "id": "context_current_1_final_scope_guardrails_examiner_proofing",
       "community": 26,
-      "norm_label": "1. final scope guardrails (examiner-proofing)"
+      "norm_label": "1. final scope guardrails (examiner-proofing)",
+      "id": "context_current_1_final_scope_guardrails_examiner_proofing"
     },
     {
       "label": "2. The 4 Quantitative Pass/Fail Gates",
@@ -806,9 +1486,9 @@
       "source_file": "context_current.md",
       "source_location": "L925",
       "_origin": "ast",
-      "id": "context_current_2_the_4_quantitative_pass_fail_gates",
       "community": 26,
-      "norm_label": "2. the 4 quantitative pass/fail gates"
+      "norm_label": "2. the 4 quantitative pass/fail gates",
+      "id": "context_current_2_the_4_quantitative_pass_fail_gates"
     },
     {
       "label": "3. Exact Mathematical Definitions",
@@ -816,9 +1496,9 @@
       "source_file": "context_current.md",
       "source_location": "L931",
       "_origin": "ast",
-      "id": "context_current_3_exact_mathematical_definitions",
       "community": 26,
-      "norm_label": "3. exact mathematical definitions"
+      "norm_label": "3. exact mathematical definitions",
+      "id": "context_current_3_exact_mathematical_definitions"
     },
     {
       "label": "4. Final Predictor Taxonomy",
@@ -826,9 +1506,9 @@
       "source_file": "context_current.md",
       "source_location": "L936",
       "_origin": "ast",
-      "id": "context_current_4_final_predictor_taxonomy",
       "community": 26,
-      "norm_label": "4. final predictor taxonomy"
+      "norm_label": "4. final predictor taxonomy",
+      "id": "context_current_4_final_predictor_taxonomy"
     },
     {
       "label": "[2026-11-25] Negative Control Benchmark Execution ($\\lambda = 0.0$, Non-Grokking Baseline)",
@@ -836,9 +1516,9 @@
       "source_file": "context_current.md",
       "source_location": "L952",
       "_origin": "ast",
-      "id": "context_current_2026_11_25_negative_control_benchmark_execution_lambda_0_0_non_grokking_baseline",
       "community": 26,
-      "norm_label": "[2026-11-25] negative control benchmark execution ($\\lambda = 0.0$, non-grokking baseline)"
+      "norm_label": "[2026-11-25] negative control benchmark execution ($\\lambda = 0.0$, non-grokking baseline)",
+      "id": "context_current_2026_11_25_negative_control_benchmark_execution_lambda_0_0_non_grokking_baseline"
     },
     {
       "label": "1. Setup & Execution",
@@ -846,9 +1526,9 @@
       "source_file": "context_current.md",
       "source_location": "L954",
       "_origin": "ast",
-      "id": "context_current_1_setup_execution",
       "community": 26,
-      "norm_label": "1. setup & execution"
+      "norm_label": "1. setup & execution",
+      "id": "context_current_1_setup_execution"
     },
     {
       "label": "2. Experimental Outcomes (Criterion 3 Evaluation)",
@@ -856,9 +1536,9 @@
       "source_file": "context_current.md",
       "source_location": "L959",
       "_origin": "ast",
-      "id": "context_current_2_experimental_outcomes_criterion_3_evaluation",
       "community": 26,
-      "norm_label": "2. experimental outcomes (criterion 3 evaluation)"
+      "norm_label": "2. experimental outcomes (criterion 3 evaluation)",
+      "id": "context_current_2_experimental_outcomes_criterion_3_evaluation"
     },
     {
       "label": "[2026-11-25] Frozen-Protocol Power Check Script",
@@ -866,9 +1546,9 @@
       "source_file": "context_current.md",
       "source_location": "L969",
       "_origin": "ast",
-      "id": "context_current_2026_11_25_frozen_protocol_power_check_script",
       "community": 26,
-      "norm_label": "[2026-11-25] frozen-protocol power check script"
+      "norm_label": "[2026-11-25] frozen-protocol power check script",
+      "id": "context_current_2026_11_25_frozen_protocol_power_check_script"
     },
     {
       "label": "What was added",
@@ -876,9 +1556,9 @@
       "source_file": "context_current.md",
       "source_location": "L971",
       "_origin": "ast",
-      "id": "context_current_what_was_added",
       "community": 26,
-      "norm_label": "what was added"
+      "norm_label": "what was added",
+      "id": "context_current_what_was_added"
     },
     {
       "label": "What did not change",
@@ -886,9 +1566,9 @@
       "source_file": "context_current.md",
       "source_location": "L977",
       "_origin": "ast",
-      "id": "context_current_what_did_not_change",
       "community": 26,
-      "norm_label": "what did not change"
+      "norm_label": "what did not change",
+      "id": "context_current_what_did_not_change"
     },
     {
       "label": "verify_negative_control.py",
@@ -996,7 +1676,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L322",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "lead_flags()",
       "id": "scripts_analyze_nanda_unified_lead_flags"
     },
@@ -1006,7 +1686,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L337",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "evaluate_frozen_protocol()",
       "id": "scripts_analyze_nanda_unified_evaluate_frozen_protocol"
     },
@@ -1326,7 +2006,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L323",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "boolean lead mask, one entry per firing seed.      rule=\"fraction\": p_i < c * g_",
       "id": "scripts_analyze_nanda_unified_rationale_323"
     },
@@ -1336,7 +2016,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L338",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "same logic as run_control_experiment.py::evaluate(), with the fractional lead te",
       "id": "scripts_analyze_nanda_unified_rationale_338"
     },
@@ -12496,7 +13176,7 @@
       "source_file": "06_Code/scripts/evaluate_dropout_predictor.py",
       "source_location": "L340",
       "_origin": "ast",
-      "community": 170,
+      "community": 93,
       "norm_label": "_plain_verdict()",
       "id": "scripts_evaluate_dropout_predictor_plain_verdict"
     },
@@ -12576,7 +13256,7 @@
       "source_file": "06_Code/scripts/evaluate_dropout_predictor.py",
       "source_location": "L341",
       "_origin": "ast",
-      "community": 170,
+      "community": 93,
       "norm_label": "frozen protocol. thresholds come from the shared scorer, not from this file.",
       "id": "scripts_evaluate_dropout_predictor_rationale_341"
     },
@@ -13056,7 +13736,7 @@
       "source_file": "06_Code/scripts/rescore_all_eight.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 171,
+      "community": 145,
       "norm_label": "rescore_all_eight.py",
       "id": "scripts_rescore_all_eight"
     },
@@ -13066,7 +13746,7 @@
       "source_file": "06_Code/scripts/rescore_all_eight.py",
       "source_location": "L18",
       "_origin": "ast",
-      "community": 171,
+      "community": 145,
       "norm_label": "all_eight_out()",
       "id": "scripts_rescore_all_eight_all_eight_out"
     },
@@ -13076,7 +13756,7 @@
       "source_file": "06_Code/scripts/rescore_all_eight.py",
       "source_location": "L35",
       "_origin": "ast",
-      "community": 171,
+      "community": 145,
       "norm_label": "family()",
       "id": "scripts_rescore_all_eight_family"
     },
@@ -13086,7 +13766,7 @@
       "source_file": "06_Code/scripts/rescore_all_eight.py",
       "source_location": "L42",
       "_origin": "ast",
-      "community": 171,
+      "community": 145,
       "norm_label": "main()",
       "id": "scripts_rescore_all_eight_main"
     },
@@ -13096,7 +13776,7 @@
       "source_file": "06_Code/scripts/rescore_all_eight.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 171,
+      "community": 145,
       "norm_label": "first full frozen-protocol score of every stored row for all 8 predictors.  read",
       "id": "scripts_rescore_all_eight_rationale_1"
     },
@@ -15726,7 +16406,7 @@
       "source_file": "06_Code/tests/test_miss_counts_as_no_lead.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "test_miss_counts_as_no_lead.py",
       "id": "tests_test_miss_counts_as_no_lead"
     },
@@ -15736,7 +16416,7 @@
       "source_file": "06_Code/tests/test_miss_counts_as_no_lead.py",
       "source_location": "L25",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "test_four_leads_and_one_miss_is_four_fifths()",
       "id": "tests_test_miss_counts_as_no_lead_test_four_leads_and_one_miss_is_four_fifths"
     },
@@ -15746,7 +16426,7 @@
       "source_file": "06_Code/tests/test_miss_counts_as_no_lead.py",
       "source_location": "L35",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "test_three_firing_seeds_fail_immediately()",
       "id": "tests_test_miss_counts_as_no_lead_test_three_firing_seeds_fail_immediately"
     },
@@ -15756,7 +16436,7 @@
       "source_file": "06_Code/tests/test_miss_counts_as_no_lead.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 145,
+      "community": 170,
       "norm_label": "value 6: a miss counts as no lead in lead_frac and stays in the denominator.  rh",
       "id": "tests_test_miss_counts_as_no_lead_rationale_1"
     },
@@ -20881,676 +21561,6 @@
       "id": "12_study_v4_expansion_notes_checks_run"
     },
     {
-      "label": "AGENTS.md",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "agents.md",
-      "id": "agents"
-    },
-    {
-      "label": "1. MANDATORY PRECURSOR \u2014 READ `context_current.md` FIRST",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "1. mandatory precursor \u2014 read `context_current.md` first",
-      "id": "agents_1_mandatory_precursor_read_context_current_md_first"
-    },
-    {
-      "label": "Required procedure",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L18",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "required procedure",
-      "id": "agents_required_procedure"
-    },
-    {
-      "label": "2. MANDATORY COMMUNICATION SKILL \u2014 `indian-english`",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L41",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "2. mandatory communication skill \u2014 `indian-english`",
-      "id": "agents_2_mandatory_communication_skill_indian_english"
-    },
-    {
-      "label": "MANDATORY COMMUNICATION SKILL",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L43",
-      "_origin": "ast",
-      "community": 73,
-      "norm_label": "mandatory communication skill",
-      "id": "agents_mandatory_communication_skill"
-    },
-    {
-      "label": "Communication priority",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L60",
-      "_origin": "ast",
-      "community": 73,
-      "norm_label": "communication priority",
-      "id": "agents_communication_priority"
-    },
-    {
-      "label": "Mandatory pre-send check",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L82",
-      "_origin": "ast",
-      "community": 73,
-      "norm_label": "mandatory pre-send check",
-      "id": "agents_mandatory_pre_send_check"
-    },
-    {
-      "label": "3. PROJECT IDENTITY",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L104",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "3. project identity",
-      "id": "agents_3_project_identity"
-    },
-    {
-      "label": "4. CORE ROLE \u2014 TEACHER FIRST",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L112",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "4. core role \u2014 teacher first",
-      "id": "agents_4_core_role_teacher_first"
-    },
-    {
-      "label": "5. LEARNING PACE \u2014 ONE STEP AT A TIME",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L138",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "5. learning pace \u2014 one step at a time",
-      "id": "agents_5_learning_pace_one_step_at_a_time"
-    },
-    {
-      "label": "Default teaching style",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L144",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "default teaching style",
-      "id": "agents_default_teaching_style"
-    },
-    {
-      "label": "Progressive disclosure",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L154",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "progressive disclosure",
-      "id": "agents_progressive_disclosure"
-    },
-    {
-      "label": "Reduce cognitive load",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L168",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "reduce cognitive load",
-      "id": "agents_reduce_cognitive_load"
-    },
-    {
-      "label": "Questions",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L183",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "questions",
-      "id": "agents_questions"
-    },
-    {
-      "label": "Roadmaps",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L189",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "roadmaps",
-      "id": "agents_roadmaps"
-    },
-    {
-      "label": "Code explanations",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L197",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "code explanations",
-      "id": "agents_code_explanations"
-    },
-    {
-      "label": "Stop rule",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L205",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "stop rule",
-      "id": "agents_stop_rule"
-    },
-    {
-      "label": "User override",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L213",
-      "_origin": "ast",
-      "community": 65,
-      "norm_label": "user override",
-      "id": "agents_user_override"
-    },
-    {
-      "label": "6. MANDATORY PROJECT WORKFLOW",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L226",
-      "_origin": "ast",
-      "community": 70,
-      "norm_label": "6. mandatory project workflow",
-      "id": "agents_6_mandatory_project_workflow"
-    },
-    {
-      "label": "Step 1 \u2014 Read `context_current.md`",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L228",
-      "_origin": "ast",
-      "community": 70,
-      "norm_label": "step 1 \u2014 read `context_current.md`",
-      "id": "agents_step_1_read_context_current_md"
-    },
-    {
-      "label": "Step 2 \u2014 Inspect Graphify",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L240",
-      "_origin": "ast",
-      "community": 70,
-      "norm_label": "step 2 \u2014 inspect graphify",
-      "id": "agents_step_2_inspect_graphify"
-    },
-    {
-      "label": "Step 3 \u2014 Understand before changing",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L272",
-      "_origin": "ast",
-      "community": 70,
-      "norm_label": "step 3 \u2014 understand before changing",
-      "id": "agents_step_3_understand_before_changing"
-    },
-    {
-      "label": "Step 4 \u2014 Mentor mode",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L292",
-      "_origin": "ast",
-      "community": 70,
-      "norm_label": "step 4 \u2014 mentor mode",
-      "id": "agents_step_4_mentor_mode"
-    },
-    {
-      "label": "7. CODE POLICY",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L315",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "7. code policy",
-      "id": "agents_7_code_policy"
-    },
-    {
-      "label": "8. DIRECT IMPLEMENTATION \u2014 Codex DOES THE WORK ITSELF",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L333",
-      "_origin": "ast",
-      "community": 72,
-      "norm_label": "8. direct implementation \u2014 codex does the work itself",
-      "id": "agents_8_direct_implementation_codex_does_the_work_itself"
-    },
-    {
-      "label": "Default rule",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L341",
-      "_origin": "ast",
-      "community": 72,
-      "norm_label": "default rule",
-      "id": "agents_default_rule"
-    },
-    {
-      "label": "When implementing directly",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L353",
-      "_origin": "ast",
-      "community": 72,
-      "norm_label": "when implementing directly",
-      "id": "agents_when_implementing_directly"
-    },
-    {
-      "label": "9. PROJECT MEMORY \u2014 `context.md`",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L362",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "9. project memory \u2014 `context.md`",
-      "id": "agents_9_project_memory_context_md"
-    },
-    {
-      "label": "Session Summary",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L384",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "session summary",
-      "id": "agents_session_summary"
-    },
-    {
-      "label": "Technical Decisions",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L392",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "technical decisions",
-      "id": "agents_technical_decisions"
-    },
-    {
-      "label": "User Instructions",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L400",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "user instructions",
-      "id": "agents_user_instructions"
-    },
-    {
-      "label": "Current Project State",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L407",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "current project state",
-      "id": "agents_current_project_state"
-    },
-    {
-      "label": "Important Discoveries",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L414",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "important discoveries",
-      "id": "agents_important_discoveries"
-    },
-    {
-      "label": "Files Modified",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L422",
-      "_origin": "ast",
-      "community": 66,
-      "norm_label": "files modified",
-      "id": "agents_files_modified"
-    },
-    {
-      "label": "10. GIT COMMIT RULE",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L435",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "10. git commit rule",
-      "id": "agents_10_git_commit_rule"
-    },
-    {
-      "label": "11. IMPORTANT PROJECT RULE \u2014 SHARED MODEL ARCHITECTURE",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L456",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "11. important project rule \u2014 shared model architecture",
-      "id": "agents_11_important_project_rule_shared_model_architecture"
-    },
-    {
-      "label": "12. PENDING / POSTPONED WORK",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L490",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "12. pending / postponed work",
-      "id": "agents_12_pending_postponed_work"
-    },
-    {
-      "label": "13. PROJECT-SPECIFIC RULES",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L514",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "13. project-specific rules",
-      "id": "agents_13_project_specific_rules"
-    },
-    {
-      "label": "Experiment prerequisite",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L516",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "experiment prerequisite",
-      "id": "agents_experiment_prerequisite"
-    },
-    {
-      "label": "Predictor evaluation order",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L528",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "predictor evaluation order",
-      "id": "agents_predictor_evaluation_order"
-    },
-    {
-      "label": "Spreadsheet policy",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L546",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "spreadsheet policy",
-      "id": "agents_spreadsheet_policy"
-    },
-    {
-      "label": "Hardware target",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L552",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "hardware target",
-      "id": "agents_hardware_target"
-    },
-    {
-      "label": "External services",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L566",
-      "_origin": "ast",
-      "community": 67,
-      "norm_label": "external services",
-      "id": "agents_external_services"
-    },
-    {
-      "label": "14. HOW TO EXPLAIN TECHNICAL CHANGES",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L577",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "14. how to explain technical changes",
-      "id": "agents_14_how_to_explain_technical_changes"
-    },
-    {
-      "label": "What changed?",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L581",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "what changed?",
-      "id": "agents_what_changed"
-    },
-    {
-      "label": "What did not change?",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L585",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "what did not change?",
-      "id": "agents_what_did_not_change"
-    },
-    {
-      "label": "Why did we change it?",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L589",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "why did we change it?",
-      "id": "agents_why_did_we_change_it"
-    },
-    {
-      "label": "What are we doing now?",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L593",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "what are we doing now?",
-      "id": "agents_what_are_we_doing_now"
-    },
-    {
-      "label": "What happens later?",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L597",
-      "_origin": "ast",
-      "community": 68,
-      "norm_label": "what happens later?",
-      "id": "agents_what_happens_later"
-    },
-    {
-      "label": "15. NON-NEGOTIABLE PROJECT RULES",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L617",
-      "_origin": "ast",
-      "community": 64,
-      "norm_label": "15. non-negotiable project rules",
-      "id": "agents_15_non_negotiable_project_rules"
-    },
-    {
-      "label": "16. FINAL COMMUNICATION CHECK",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L648",
-      "_origin": "ast",
-      "community": 69,
-      "norm_label": "16. final communication check",
-      "id": "agents_16_final_communication_check"
-    },
-    {
-      "label": "Skill check",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L652",
-      "_origin": "ast",
-      "community": 69,
-      "norm_label": "skill check",
-      "id": "agents_skill_check"
-    },
-    {
-      "label": "Style check",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L658",
-      "_origin": "ast",
-      "community": 69,
-      "norm_label": "style check",
-      "id": "agents_style_check"
-    },
-    {
-      "label": "American-English check",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L662",
-      "_origin": "ast",
-      "community": 69,
-      "norm_label": "american-english check",
-      "id": "agents_american_english_check"
-    },
-    {
-      "label": "User check",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L666",
-      "_origin": "ast",
-      "community": 69,
-      "norm_label": "user check",
-      "id": "agents_user_check"
-    },
-    {
-      "label": "Mathematical Pronunciation and Symbol Reading Rules",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L689",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "mathematical pronunciation and symbol reading rules",
-      "id": "agents_mathematical_pronunciation_and_symbol_reading_rules"
-    },
-    {
-      "label": "1. Highest-priority rule",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L691",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "1. highest-priority rule",
-      "id": "agents_1_highest_priority_rule"
-    },
-    {
-      "label": "2. Greek alphabet \u2014 standard English mathematical pronunciation",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L703",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "2. greek alphabet \u2014 standard english mathematical pronunciation",
-      "id": "agents_2_greek_alphabet_standard_english_mathematical_pronunciation"
-    },
-    {
-      "label": "3. Primes, subscripts, and superscripts",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L736",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "3. primes, subscripts, and superscripts",
-      "id": "agents_3_primes_subscripts_and_superscripts"
-    },
-    {
-      "label": "Non-negotiable distinctions",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L773",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "non-negotiable distinctions",
-      "id": "agents_non_negotiable_distinctions"
-    },
-    {
-      "label": "4. Common mathematical operators and symbols",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L782",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "4. common mathematical operators and symbols",
-      "id": "agents_4_common_mathematical_operators_and_symbols"
-    },
-    {
-      "label": "5. Calculus and analysis",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L829",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "5. calculus and analysis",
-      "id": "agents_5_calculus_and_analysis"
-    },
-    {
-      "label": "6. Probability and statistics",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L850",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "6. probability and statistics",
-      "id": "agents_6_probability_and_statistics"
-    },
-    {
-      "label": "7. Information theory and machine learning",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L878",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "7. information theory and machine learning",
-      "id": "agents_7_information_theory_and_machine_learning"
-    },
-    {
-      "label": "8. Matrices, vectors, and linear algebra",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L910",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "8. matrices, vectors, and linear algebra",
-      "id": "agents_8_matrices_vectors_and_linear_algebra"
-    },
-    {
-      "label": "9. Reading equations aloud",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L928",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "9. reading equations aloud",
-      "id": "agents_9_reading_equations_aloud"
-    },
-    {
-      "label": "10. Voice-mode quality control",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L943",
-      "_origin": "ast",
-      "community": 46,
-      "norm_label": "10. voice-mode quality control",
-      "id": "agents_10_voice_mode_quality_control"
-    },
-    {
       "label": "README.md",
       "file_type": "document",
       "source_file": "README.md",
@@ -21996,7 +22006,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L376",
       "_origin": "ast",
-      "community": 17,
+      "community": 181,
       "norm_label": "session summary \u2014 july 7, 2026 (transformer input design, mentoring session)",
       "id": "context_split_context_part1_of_3_session_summary_july_7_2026_transformer_input_design_mentoring_session"
     },
@@ -22006,7 +22016,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L398",
       "_origin": "ast",
-      "community": 17,
+      "community": 181,
       "norm_label": "still open / next steps (updated \u2014 july 7, 2026)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_july_7_2026"
     },
@@ -22036,7 +22046,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L472",
       "_origin": "ast",
-      "community": 181,
+      "community": 17,
       "norm_label": "session summary \u2014 july 7, 2026 (`__getitem__` review cycle, close-out)",
       "id": "context_split_context_part1_of_3_session_summary_july_7_2026_getitem_review_cycle_close_out"
     },
@@ -22046,7 +22056,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L555",
       "_origin": "ast",
-      "community": 181,
+      "community": 17,
       "norm_label": "still open / next steps (updated \u2014 july 7, 2026, session close)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_july_7_2026_session_close"
     },
@@ -22096,7 +22106,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L744",
       "_origin": "ast",
-      "community": 186,
+      "community": 17,
       "norm_label": "session summary \u2014 july 8, 2026 (q/k/v projections built, mentoring session)",
       "id": "context_split_context_part1_of_3_session_summary_july_8_2026_q_k_v_projections_built_mentoring_session"
     },
@@ -22106,7 +22116,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L821",
       "_origin": "ast",
-      "community": 186,
+      "community": 17,
       "norm_label": "still open / next steps (updated \u2014 july 8, 2026, end of session)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_july_8_2026_end_of_session"
     },
@@ -22176,7 +22186,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L1132",
       "_origin": "ast",
-      "community": 188,
+      "community": 17,
       "norm_label": "session summary \u2014 july 9, 2026 (debug print cleanup + train.py single-batch loss)",
       "id": "context_split_context_part1_of_3_session_summary_july_9_2026_debug_print_cleanup_train_py_single_batch_loss"
     },
@@ -22186,7 +22196,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L1197",
       "_origin": "ast",
-      "community": 188,
+      "community": 17,
       "norm_label": "still open / next steps (updated \u2014 july 9, 2026, end of session)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_july_9_2026_end_of_session"
     },
@@ -24766,7 +24776,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L673",
       "_origin": "ast",
-      "community": 135,
+      "community": 136,
       "norm_label": "addendum 2 \u2014 same day: run_full_benchmark.py made fully resumable",
       "id": "context_split_context_part2_of_3_addendum_2_same_day_run_full_benchmark_py_made_fully_resumable"
     },
@@ -24776,7 +24786,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L680",
       "_origin": "ast",
-      "community": 135,
+      "community": 136,
       "norm_label": "how resume now works",
       "id": "context_split_context_part2_of_3_how_resume_now_works"
     },
@@ -24786,7 +24796,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L701",
       "_origin": "ast",
-      "community": 135,
+      "community": 136,
       "norm_label": "assumption (documented in the code)",
       "id": "context_split_context_part2_of_3_assumption_documented_in_the_code"
     },
@@ -24796,7 +24806,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L709",
       "_origin": "ast",
-      "community": 135,
+      "community": 136,
       "norm_label": "tested",
       "id": "context_split_context_part2_of_3_tested_709"
     },
@@ -24806,7 +24816,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L716",
       "_origin": "ast",
-      "community": 135,
+      "community": 136,
       "norm_label": "files modified (addendum 2)",
       "id": "context_split_context_part2_of_3_files_modified_addendum_2"
     },
@@ -25736,7 +25746,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2151",
       "_origin": "ast",
-      "community": 136,
+      "community": 135,
       "norm_label": "session summary \u2014 september 4, 2026 (new `plot_nanda_results.py`: full plotting tool for the 5-seed nanda-unified run; `make_pdf.py` cwd bug found and fixed)",
       "id": "context_split_context_part2_of_3_session_summary_september_4_2026_new_plot_nanda_results_py_full_plotting_tool_for_the_5_seed_nanda_unified_run_make_pdf_py_cwd_bug_found_and_fixed"
     },
@@ -25746,7 +25756,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2153",
       "_origin": "ast",
-      "community": 136,
+      "community": 135,
       "norm_label": "1. new file \u2014 `plot_nanda_results.py` (repo root)",
       "id": "context_split_context_part2_of_3_1_new_file_plot_nanda_results_py_repo_root"
     },
@@ -25756,7 +25766,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2202",
       "_origin": "ast",
-      "community": 136,
+      "community": 135,
       "norm_label": "2. `make_pdf.py` \u2014 cwd bug found and fixed",
       "id": "context_split_context_part2_of_3_2_make_pdf_py_cwd_bug_found_and_fixed"
     },
@@ -25766,7 +25776,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2235",
       "_origin": "ast",
-      "community": 136,
+      "community": 135,
       "norm_label": "files modified / added",
       "id": "context_split_context_part2_of_3_files_modified_added_2235"
     },
@@ -25776,7 +25786,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2243",
       "_origin": "ast",
-      "community": 136,
+      "community": 135,
       "norm_label": "next",
       "id": "context_split_context_part2_of_3_next_2243"
     },
@@ -25926,7 +25936,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2524",
       "_origin": "ast",
-      "community": 136,
+      "community": 171,
       "norm_label": "session summary \u2014 september 4, 2026 (supplementary: computed correlation stats for the l2-norm \"why it fails\" discussion \u2014 new number, not previously on record)",
       "id": "context_split_context_part2_of_3_session_summary_september_4_2026_supplementary_computed_correlation_stats_for_the_l2_norm_why_it_fails_discussion_new_number_not_previously_on_record"
     },
@@ -25936,7 +25946,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2526",
       "_origin": "ast",
-      "community": 136,
+      "community": 171,
       "norm_label": "1. new finding \u2014 final l2-norm/\u03c3w2 vs grok-epoch correlation sign-flips on seed 4 alone",
       "id": "context_split_context_part2_of_3_1_new_finding_final_l2_norm_\u03c3w2_vs_grok_epoch_correlation_sign_flips_on_seed_4_alone"
     },
@@ -25946,7 +25956,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2559",
       "_origin": "ast",
-      "community": 136,
+      "community": 171,
       "norm_label": "files modified",
       "id": "context_split_context_part2_of_3_files_modified_2559"
     },
@@ -25956,7 +25966,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2565",
       "_origin": "ast",
-      "community": 136,
+      "community": 171,
       "norm_label": "next",
       "id": "context_split_context_part2_of_3_next_2565"
     },
@@ -26885,6 +26895,676 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "agents",
+      "target": "agents_0_excluded_files_and_folders_user_override",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L432",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_10_git_commit_rule"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L453",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_11_important_project_rule_shared_model_architecture"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L487",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_12_pending_postponed_work"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L511",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_13_project_specific_rules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L574",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_14_how_to_explain_technical_changes"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L614",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_15_non_negotiable_project_rules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L645",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_16_final_communication_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_1_mandatory_precursor_read_context_current_md_first"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_2_mandatory_communication_skill_indian_english"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L103",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_3_project_identity"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L111",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_4_core_role_teacher_first"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L137",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_5_learning_pace_one_step_at_a_time"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L225",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_6_mandatory_project_workflow"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L314",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_7_code_policy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L332",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_8_direct_implementation_codex_does_the_work_itself"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L361",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_9_project_memory_context_md"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_mandatory_communication_skill"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L686",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents",
+      "target": "agents_mathematical_pronunciation_and_symbol_reading_rules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_1_mandatory_precursor_read_context_current_md_first",
+      "target": "agents_required_procedure"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mandatory_communication_skill",
+      "target": "agents_communication_priority"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mandatory_communication_skill",
+      "target": "agents_mandatory_pre_send_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L196",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_code_explanations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L143",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_default_teaching_style"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L153",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_progressive_disclosure"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L182",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_questions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L167",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_reduce_cognitive_load"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L188",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_roadmaps"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L204",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_stop_rule"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L212",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_5_learning_pace_one_step_at_a_time",
+      "target": "agents_user_override"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L228",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_6_mandatory_project_workflow",
+      "target": "agents_step_1_read_context_current_md"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L239",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_6_mandatory_project_workflow",
+      "target": "agents_step_2_inspect_graphify"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L271",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_6_mandatory_project_workflow",
+      "target": "agents_step_3_understand_before_changing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L291",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_6_mandatory_project_workflow",
+      "target": "agents_step_4_mentor_mode"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L340",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_8_direct_implementation_codex_does_the_work_itself",
+      "target": "agents_default_rule"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L352",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_8_direct_implementation_codex_does_the_work_itself",
+      "target": "agents_when_implementing_directly"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L404",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_current_project_state"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L419",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_files_modified"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L411",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_important_discoveries"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L381",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_session_summary"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L389",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_technical_decisions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L397",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_9_project_memory_context_md",
+      "target": "agents_user_instructions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L513",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_13_project_specific_rules",
+      "target": "agents_experiment_prerequisite"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L563",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_13_project_specific_rules",
+      "target": "agents_external_services"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L549",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_13_project_specific_rules",
+      "target": "agents_hardware_target"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L525",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_13_project_specific_rules",
+      "target": "agents_predictor_evaluation_order"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L543",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_13_project_specific_rules",
+      "target": "agents_spreadsheet_policy"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L590",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_14_how_to_explain_technical_changes",
+      "target": "agents_what_are_we_doing_now"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L578",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_14_how_to_explain_technical_changes",
+      "target": "agents_what_changed"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L582",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_14_how_to_explain_technical_changes",
+      "target": "agents_what_did_not_change"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L594",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_14_how_to_explain_technical_changes",
+      "target": "agents_what_happens_later"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L586",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_14_how_to_explain_technical_changes",
+      "target": "agents_why_did_we_change_it"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L659",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_16_final_communication_check",
+      "target": "agents_american_english_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L649",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_16_final_communication_check",
+      "target": "agents_skill_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L655",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_16_final_communication_check",
+      "target": "agents_style_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L663",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_16_final_communication_check",
+      "target": "agents_user_check"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L940",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_10_voice_mode_quality_control"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L688",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_1_highest_priority_rule"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L700",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_2_greek_alphabet_standard_english_mathematical_pronunciation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L733",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_3_primes_subscripts_and_superscripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L779",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_4_common_mathematical_operators_and_symbols"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L826",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_5_calculus_and_analysis"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L847",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_6_probability_and_statistics"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L875",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_7_information_theory_and_machine_learning"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L907",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_8_matrices_vectors_and_linear_algebra"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L925",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
+      "target": "agents_9_reading_equations_aloud"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L770",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "agents_3_primes_subscripts_and_superscripts",
+      "target": "agents_non_negotiable_distinctions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "context_current.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -27368,9 +28048,9 @@
       "source_file": "context_current.md",
       "source_location": "L969",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "context_current_predictor_experimental_validation_master_tracker",
-      "target": "context_current_2026_11_25_frozen_protocol_power_check_script",
-      "confidence_score": 1.0
+      "target": "context_current_2026_11_25_frozen_protocol_power_check_script"
     },
     {
       "relation": "contains",
@@ -27718,9 +28398,9 @@
       "source_file": "context_current.md",
       "source_location": "L977",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "context_current_2026_11_25_frozen_protocol_power_check_script",
-      "target": "context_current_what_did_not_change",
-      "confidence_score": 1.0
+      "target": "context_current_what_did_not_change"
     },
     {
       "relation": "contains",
@@ -27728,9 +28408,9 @@
       "source_file": "context_current.md",
       "source_location": "L971",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "context_current_2026_11_25_frozen_protocol_power_check_script",
-      "target": "context_current_what_was_added",
-      "confidence_score": 1.0
+      "target": "context_current_what_was_added"
     },
     {
       "relation": "imports_from",
@@ -52554,666 +53234,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L432",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_10_git_commit_rule"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L453",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_11_important_project_rule_shared_model_architecture"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L487",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_12_pending_postponed_work"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L511",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_13_project_specific_rules"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L574",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_14_how_to_explain_technical_changes"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L614",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_15_non_negotiable_project_rules"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L645",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_16_final_communication_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_1_mandatory_precursor_read_context_current_md_first"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L40",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_2_mandatory_communication_skill_indian_english"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L103",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_3_project_identity"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L111",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_4_core_role_teacher_first"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L137",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_5_learning_pace_one_step_at_a_time"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L225",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_6_mandatory_project_workflow"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L314",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_7_code_policy"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L332",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_8_direct_implementation_codex_does_the_work_itself"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L361",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_9_project_memory_context_md"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L42",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_mandatory_communication_skill"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L686",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents",
-      "target": "agents_mathematical_pronunciation_and_symbol_reading_rules"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_1_mandatory_precursor_read_context_current_md_first",
-      "target": "agents_required_procedure"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L59",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mandatory_communication_skill",
-      "target": "agents_communication_priority"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L81",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mandatory_communication_skill",
-      "target": "agents_mandatory_pre_send_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L196",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_code_explanations"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L143",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_default_teaching_style"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L153",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_progressive_disclosure"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L182",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_questions"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L167",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_reduce_cognitive_load"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L188",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_roadmaps"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L204",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_stop_rule"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L212",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_5_learning_pace_one_step_at_a_time",
-      "target": "agents_user_override"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L228",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_6_mandatory_project_workflow",
-      "target": "agents_step_1_read_context_current_md"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L239",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_6_mandatory_project_workflow",
-      "target": "agents_step_2_inspect_graphify"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L271",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_6_mandatory_project_workflow",
-      "target": "agents_step_3_understand_before_changing"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L291",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_6_mandatory_project_workflow",
-      "target": "agents_step_4_mentor_mode"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L340",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_8_direct_implementation_codex_does_the_work_itself",
-      "target": "agents_default_rule"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L352",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_8_direct_implementation_codex_does_the_work_itself",
-      "target": "agents_when_implementing_directly"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L404",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_current_project_state"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L419",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_files_modified"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L411",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_important_discoveries"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L381",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_session_summary"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L389",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_technical_decisions"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L397",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_9_project_memory_context_md",
-      "target": "agents_user_instructions"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L513",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_13_project_specific_rules",
-      "target": "agents_experiment_prerequisite"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L563",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_13_project_specific_rules",
-      "target": "agents_external_services"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L549",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_13_project_specific_rules",
-      "target": "agents_hardware_target"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L525",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_13_project_specific_rules",
-      "target": "agents_predictor_evaluation_order"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L543",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_13_project_specific_rules",
-      "target": "agents_spreadsheet_policy"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L590",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_14_how_to_explain_technical_changes",
-      "target": "agents_what_are_we_doing_now"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L578",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_14_how_to_explain_technical_changes",
-      "target": "agents_what_changed"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L582",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_14_how_to_explain_technical_changes",
-      "target": "agents_what_did_not_change"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L594",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_14_how_to_explain_technical_changes",
-      "target": "agents_what_happens_later"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L586",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_14_how_to_explain_technical_changes",
-      "target": "agents_why_did_we_change_it"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L659",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_16_final_communication_check",
-      "target": "agents_american_english_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L649",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_16_final_communication_check",
-      "target": "agents_skill_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L655",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_16_final_communication_check",
-      "target": "agents_style_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L663",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_16_final_communication_check",
-      "target": "agents_user_check"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L940",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_10_voice_mode_quality_control"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L688",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_1_highest_priority_rule"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L700",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_2_greek_alphabet_standard_english_mathematical_pronunciation"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L733",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_3_primes_subscripts_and_superscripts"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L779",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_4_common_mathematical_operators_and_symbols"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L826",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_5_calculus_and_analysis"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L847",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_6_probability_and_statistics"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L875",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_7_information_theory_and_machine_learning"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L907",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_8_matrices_vectors_and_linear_algebra"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L925",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_mathematical_pronunciation_and_symbol_reading_rules",
-      "target": "agents_9_reading_equations_aloud"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L770",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "agents_3_primes_subscripts_and_superscripts",
-      "target": "agents_non_negotiable_distinctions"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "README.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -58478,5 +58498,5 @@
       "source_file": "context.md"
     }
   ],
-  "built_at_commit": "755cbac511767031a24d765b884a8856210b97a8"
+  "built_at_commit": "5e068153cecb097cd6ec8bb015e8abf6180653a5"
 }

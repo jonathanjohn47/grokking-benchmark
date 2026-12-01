@@ -1,0 +1,966 @@
+GROKKING BENCHMARK — VERIFICATION AUDIT
+Project: /Users/jonathanjohn/Documents/grokking-benchmark
+Date: Wed Nov 25 11:15:00 IST 2026
+
+
+========== 1. NANDA TRANSFORMER FIDELITY ==========
+06_Code/tests/weight_pca/__init__.py
+06_Code/tests/weight_pca/test_weight_pca_signal_dependence.py
+06_Code/tests/test_results_dir_and_final_checkpoint.py
+06_Code/tests/htsr/__init__.py
+06_Code/tests/htsr/test_htsr_signal_dependence.py
+06_Code/tests/l2/test_l2_confirmed_peak.py
+06_Code/tests/l2/__init__.py
+06_Code/tests/l2/test_l2_signal_dependence.py
+06_Code/tests/commutator_defect/__init__.py
+06_Code/tests/commutator_defect/test_commutator_defect_signal_dependence.py
+06_Code/tests/spectral/__init__.py
+06_Code/tests/spectral/test_spectral_signal_dependence.py
+06_Code/tests/spectral/test_spectral_scorer_synthetics.py
+06_Code/tests/test_frozen_protocol_verdicts.py
+06_Code/tests/higher_mi/test_higher_mi_signal_dependence.py
+06_Code/tests/higher_mi/__init__.py
+06_Code/tests/age/__init__.py
+06_Code/tests/age/test_age_scorer.py
+06_Code/tests/age/test_age_detector.py
+06_Code/tests/test_miss_counts_as_no_lead.py
+06_Code/tests/dropout/__init__.py
+06_Code/tests/dropout/test_dropout_scorer_synthetics.py
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py
+06_Code/configs/dropout_salah_yevick.yaml
+06_Code/configs/nanda_unified.yaml
+06_Code/configs/nanda_unified_lambda0.yaml
+06_Code/scripts/generate_meeting_pdf.py
+06_Code/scripts/rescore_lead_fraction.py
+06_Code/scripts/run_weight_pca_evaluation.py
+06_Code/scripts/sanity_commutator_defect.py
+06_Code/scripts/run_nanda_benchmark.py
+06_Code/scripts/analyze_nanda_unified.py
+06_Code/scripts/htsr_visualize.py
+06_Code/scripts/plot_bespoke_spectral_age.py
+06_Code/scripts/compile_python_files.py
+06_Code/scripts/l2/run_l2_positive_control.py
+06_Code/scripts/l2/run_l2_negative_control.py
+06_Code/scripts/power_check.py
+06_Code/scripts/plot_results_per_nanda_power.py
+06_Code/scripts/rescore_all_eight.py
+06_Code/scripts/inherticance_example.py
+06_Code/scripts/plot_higher_mi_curves.py
+06_Code/scripts/dropout/train_dropout_salah_yevick.py
+06_Code/scripts/dropout/plot_dropout_salah_yevick.py
+06_Code/scripts/dropout/evaluate_dropout_predictor.py
+06_Code/scripts/run_commutator_defect_evaluation.py
+06_Code/scripts/heavy_tail_demo.py
+06_Code/scripts/plot_ideal_omega_schematic.py
+06_Code/scripts/scaffold.py
+06_Code/scripts/plot_commutator_defect_stage6.py
+06_Code/scripts/run_higher_mi_evaluation.py
+06_Code/scripts/collage_images.py
+06_Code/scripts/check_spike_grid.py
+06_Code/scripts/md_to_image.py
+06_Code/scripts/run_control_experiment.py
+06_Code/scripts/run_htsr_evaluation.py
+06_Code/scripts/compile_context_bundle.py
+06_Code/scripts/generate_file.py
+06_Code/scripts/collate_predictor_grid.py
+06_Code/src/plot_results_four_head.py
+06_Code/src/unified_measurements.py
+06_Code/src/predictors/age.py
+06_Code/src/predictors/htsr_alpha.py
+06_Code/src/predictors/weight_pca.py
+06_Code/src/predictors/spectral.py
+06_Code/src/predictors/dropout.py
+06_Code/src/predictors/higher_mi.py
+06_Code/src/predictors/commutator_defect.py
+06_Code/src/predictors/l2_norm.py
+06_Code/src/models/mlp_two_layer.py
+06_Code/src/models/transformer_four_head.py
+06_Code/src/models/model_shadow_with_layernorm.py
+06_Code/src/quality_score.py
+06_Code/src/train_shadow_layernorm.py
+06_Code/src/train_four_head.py
+06_Code/src/data/modular_arithmetic_p53.py
+06_Code/src/data/modular_arithmetic.py
+06_Code/src/plot_shadow_layernorm.py
+06_Code/configs/dropout_salah_yevick.yaml:5:# pipeline. It does not replace nanda_unified.yaml. The Nanda 4-head
+06_Code/configs/dropout_salah_yevick.yaml:6:# Transformer benchmark stays on nanda_unified.yaml and is untouched.
+06_Code/configs/dropout_salah_yevick.yaml:27:  lr: 0.0003                   # 3e-4
+06_Code/configs/dropout_salah_yevick.yaml:28:  weight_decay: 1.0
+06_Code/configs/nanda_unified.yaml:2:# Nanda-Unified — the SINGLE common benchmark protocol.
+06_Code/configs/nanda_unified.yaml:14:#   - It follows Nanda et al. (2023) and Nanda's released training code
+06_Code/configs/nanda_unified.yaml:24:#   - The aligned setup reproduces Nanda Figure 7 (weight norm rises
+06_Code/configs/nanda_unified.yaml:31:  modulus: 113                 # Nanda mainline prime. NOT 97.
+06_Code/configs/nanda_unified.yaml:42:  d_model: 128
+06_Code/configs/nanda_unified.yaml:43:  head_dim: 32                 # d_model / num_heads
+06_Code/configs/nanda_unified.yaml:44:  d_mlp: 512                   # 4 * d_model
+06_Code/configs/nanda_unified.yaml:46:  layernorm: false             # Nanda uses NO LayerNorm (paper Section 3)
+06_Code/configs/nanda_unified.yaml:52:  mlp_bias: true               # Nanda keeps b_in / b_out in the MLP
+06_Code/configs/nanda_unified.yaml:55:  # Nanda's released transformers.py: randn / sqrt(d_model) for every
+06_Code/configs/nanda_unified.yaml:57:  # The old 0.8/sqrt(d_model) scheme is not used.
+06_Code/configs/nanda_unified.yaml:58:  scheme: nanda_randn_over_sqrt
+06_Code/configs/nanda_unified.yaml:59:  d_model_std_formula: "1 / sqrt(d_model)"
+06_Code/configs/nanda_unified.yaml:61:  applies_to_d_model_scale:
+06_Code/configs/nanda_unified.yaml:76:  lr: 0.001
+06_Code/configs/nanda_unified.yaml:77:  weight_decay: 1.0            # decoupled (torch.optim.AdamW)
+06_Code/configs/nanda_unified.yaml:83:  warmup_steps: 10             # LambdaLR: min(step/10, 1), Nanda code; Power Appendix A warms up for 10 updates
+06_Code/configs/nanda_unified.yaml:93:# Evaluation constants read by 06_Code/scripts/run_nanda_benchmark.py.
+06_Code/configs/nanda_unified.yaml:128:# Dropout predictor — LEGACY on this Nanda-Unified yaml.
+06_Code/configs/nanda_unified.yaml:131:# scripts/dropout/train_dropout_salah_yevick.py. run_nanda_benchmark.py no longer
+06_Code/configs/nanda_unified.yaml:146:  # Recorded every epoch. This is Nanda et al. (2023) Figure 7.
+06_Code/configs/nanda_unified_lambda0.yaml:2:# Nanda-Unified — Negative Control (lambda = 0.0, weight_decay = 0.0).
+06_Code/configs/nanda_unified_lambda0.yaml:10:  modulus: 113                 # Nanda mainline prime. NOT 97.
+06_Code/configs/nanda_unified_lambda0.yaml:21:  d_model: 128
+06_Code/configs/nanda_unified_lambda0.yaml:22:  head_dim: 32                 # d_model / num_heads
+06_Code/configs/nanda_unified_lambda0.yaml:23:  d_mlp: 512                   # 4 * d_model
+06_Code/configs/nanda_unified_lambda0.yaml:25:  layernorm: false             # Nanda uses NO LayerNorm (paper Section 3)
+06_Code/configs/nanda_unified_lambda0.yaml:31:  mlp_bias: true               # Nanda keeps b_in / b_out in the MLP
+06_Code/configs/nanda_unified_lambda0.yaml:34:  scheme: nanda_randn_over_sqrt
+06_Code/configs/nanda_unified_lambda0.yaml:35:  d_model_std_formula: "1 / sqrt(d_model)"
+06_Code/configs/nanda_unified_lambda0.yaml:37:  applies_to_d_model_scale:
+06_Code/configs/nanda_unified_lambda0.yaml:52:  lr: 0.001
+06_Code/configs/nanda_unified_lambda0.yaml:53:  weight_decay: 0.0            # decoupled (torch.optim.AdamW) - negative control
+06_Code/configs/nanda_unified_lambda0.yaml:59:  warmup_steps: 10             # LambdaLR: min(step/10, 1), Nanda code; Power Appendix A warms up for 10 updates
+06_Code/src/unified_measurements.py:59:        """Save the per-epoch total sum of squared weights (Nanda et al. 2023, Figure 7)."""
+06_Code/src/unified_measurements.py:175:            layer_alpha : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:176:            layer_xmin  : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:177:            layer_D     : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:178:            layer_lmax  : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:179:            layer_ntail : list[list[int]]    [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:200:        row is empty). For the Nanda-Unified run every row is already
+06_Code/src/unified_measurements.py:223:            layer_eff_rank      : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:224:            layer_norm_eff_rank : list[list[float]]  [n_checkpoints, n_layers]
+06_Code/src/unified_measurements.py:225:            layer_rank          : list[list[int]]    [n_checkpoints, n_layers]
+Binary file 06_Code/src/predictors/__pycache__/weight_pca.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/commutator_defect.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/weight_pca.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/age.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/spectral.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/l2_norm.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/l2_norm.cpython-310.pyc matches
+06_Code/src/predictors/weight_pca.py:34:modular addition (same substrate as this project's Nanda-Unified setup),
+06_Code/src/predictors/weight_pca.py:47:not assumed away here; the evaluation in run_nanda_benchmark.py /
+06_Code/src/predictors/weight_pca.py:48:analyze_nanda_unified.py will show whether it holds for this project's
+06_Code/src/predictors/weight_pca.py:90:        L2 Norm / Dropout / Spectral / AGE in analyze_nanda_unified.py,
+06_Code/src/predictors/weight_pca.py:214:    used elsewhere in analyze_nanda_unified.py (L2 Norm, Dropout,
+06_Code/src/predictors/dropout.py:1:"""Dropout signals measured on a frozen Nanda transformer.
+06_Code/src/predictors/dropout.py:4:``nn.Dropout`` modules, matching Nanda (2023) and Power et al. (2022).
+06_Code/src/predictors/dropout.py:21:are scaled by ``1 / (1 - p)``. That is the scaling Nanda used in the dropout
+06_Code/src/predictors/dropout.py:75:                    "This measurement is for the Nanda transformer "
+06_Code/src/predictors/dropout.py:90:    """Materialise the loader on ``device``. The Nanda test loader is one batch."""
+06_Code/src/predictors/higher_mi.py:5:wired into run_nanda_benchmark.py's CHECKPOINT_PREDICTOR_FUNCS (the
+06_Code/src/predictors/higher_mi.py:8:analyze_nanda_unified.py's build_events() / PRIMARY_SIGNALS -- deliberately
+06_Code/src/predictors/higher_mi.py:175:in analyze_nanda_unified.py needs one epoch per seed to compute
+06_Code/src/predictors/higher_mi.py:194:analyze_nanda_unified.py level, not inside this module.
+06_Code/src/predictors/higher_mi.py:215:run_nanda_benchmark.py) is NOT YET wired into analyze_nanda_unified.py's
+06_Code/src/predictors/higher_mi.py:468:# EXTRACTION"). This is the piece run_nanda_benchmark.py's
+06_Code/src/predictors/commutator_defect.py:38:Because Nanda-Unified training is full-batch, A = B would give D = 0.
+06_Code/src/predictors/commutator_defect.py:52:06_Code/scripts/run_nanda_benchmark.py (logits at sequence index 2,
+06_Code/src/predictors/commutator_defect.py:111:    """Training loss used by run_nanda_benchmark.py, reused here.
+06_Code/src/predictors/l2_norm.py:1:"""L2 Norm predictor: Nanda et al. (2023) Figure 7, plus one own-choice rule.
+06_Code/src/predictors/l2_norm.py:4:Nanda et al. plot that total. They do not split it by layer, and they do
+06_Code/src/predictors/l2_norm.py:16:# 100 epochs is this project's own choice. It equals Nanda et al.'s save_every.
+06_Code/src/predictors/l2_norm.py:21:    """Total sum of squared weights over all parameters (Nanda et al. 2023, Figure 7)."""
+06_Code/src/models/mlp_two_layer.py:12:This file is not the shared Nanda Transformer.
+06_Code/src/models/transformer_four_head.py:6:# Shared model for the Nanda-Unified benchmark (configs/nanda_unified.yaml).
+06_Code/src/models/transformer_four_head.py:10:# Training setup (retrain, Nov 2026), matched to Nanda's released
+06_Code/src/models/transformer_four_head.py:11:# transformers.py (progress-measures-paper) for p = 113, d_model = 128,
+06_Code/src/models/transformer_four_head.py:12:# 4 heads, d_mlp = 512, d_vocab = 114, n_ctx = 3, ReLU, no LayerNorm:
+06_Code/src/models/transformer_four_head.py:17:#     Same formula as Nanda's Attention.forward (tril, then -1e10).
+06_Code/src/models/transformer_four_head.py:19:#     randn / sqrt(d_model). W_U drawn as randn / sqrt(d_vocab).
+06_Code/src/models/transformer_four_head.py:29:    Nanda's comment says float64, but the executed line is
+06_Code/src/models/transformer_four_head.py:39:    def __init__(self, vocab_size, d_model, num_heads=4, n_ctx=3):
+06_Code/src/models/transformer_four_head.py:42:        # and restore it before the Nanda draws, so those defaults do not
+06_Code/src/models/transformer_four_head.py:45:        assert d_model % num_heads == 0, "d_model must be divisible by num_heads"
+06_Code/src/models/transformer_four_head.py:47:        self.head_dim = d_model // num_heads
+06_Code/src/models/transformer_four_head.py:48:        self.d_model = d_model
+06_Code/src/models/transformer_four_head.py:51:        self.token_embedding = nn.Embedding(vocab_size, d_model)
+06_Code/src/models/transformer_four_head.py:52:        self.position_embedding = nn.Embedding(n_ctx, d_model)
+06_Code/src/models/transformer_four_head.py:54:        self.query = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/transformer_four_head.py:55:        self.key = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/transformer_four_head.py:56:        self.value = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/transformer_four_head.py:57:        # W_O. nn.Linear weight is (out, in) = (d_model, d_model), which is
+06_Code/src/models/transformer_four_head.py:58:        # Nanda's W_O shape (d_model, d_head * num_heads).
+06_Code/src/models/transformer_four_head.py:59:        self.attn_out = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/transformer_four_head.py:61:        self.mlp_in = nn.Linear(d_model, 4 * d_model, bias=True)
+06_Code/src/models/transformer_four_head.py:63:        self.mlp_out = nn.Linear(4 * d_model, d_model, bias=True)
+06_Code/src/models/transformer_four_head.py:65:        self.output_head = nn.Linear(d_model, vocab_size, bias=False)
+06_Code/src/models/transformer_four_head.py:71:        """Same draws as Nanda's constructors, in the same order.
+06_Code/src/models/transformer_four_head.py:73:        W_E and W_U are drawn as (d_model, d_vocab) and then transposed
+06_Code/src/models/transformer_four_head.py:75:        W_K, W_Q, W_V are drawn as (heads, d_head, d_model) and reshaped
+06_Code/src/models/transformer_four_head.py:76:        into the Linear weight (d_model, d_model).
+06_Code/src/models/transformer_four_head.py:79:        scale_model = self.d_model ** -0.5
+06_Code/src/models/transformer_four_head.py:82:            w_e = torch.randn(self.d_model, self.vocab_size) * scale_model
+06_Code/src/models/transformer_four_head.py:84:            w_pos = torch.randn(self.position_embedding.num_embeddings, self.d_model) * scale_model
+06_Code/src/models/transformer_four_head.py:87:                drawn = torch.randn(self.num_heads, self.head_dim, self.d_model) * scale_model
+06_Code/src/models/transformer_four_head.py:88:                linear.weight.copy_(drawn.reshape(self.d_model, self.d_model))
+06_Code/src/models/transformer_four_head.py:89:            w_o = torch.randn(self.d_model, self.d_model) * scale_model
+06_Code/src/models/transformer_four_head.py:91:            w_in = torch.randn(self.mlp_in.out_features, self.d_model) * scale_model
+06_Code/src/models/transformer_four_head.py:94:            w_out = torch.randn(self.d_model, self.mlp_out.in_features) * scale_model
+06_Code/src/models/transformer_four_head.py:97:            w_u = torch.randn(self.d_model, self.vocab_size) * scale_vocab
+06_Code/src/models/transformer_four_head.py:101:        batch_size, seq_len, _d_model = x.shape
+06_Code/src/models/transformer_four_head.py:119:        # Scores are unscaled here. Nanda divides by sqrt(d_head) after the mask.
+06_Code/src/models/transformer_four_head.py:137:    model = TransformerFourHead(vocab_size=114, d_model=128, num_heads=4)
+Binary file 06_Code/src/models/__pycache__/transformer_four_head.cpython-310.pyc matches
+Binary file 06_Code/src/models/__pycache__/transformer_four_head.cpython-312.pyc matches
+06_Code/src/models/model_shadow_with_layernorm.py:9:    def __init__(self, vocab_size, d_model):
+06_Code/src/models/model_shadow_with_layernorm.py:11:        self.token_embedding = nn.Embedding(vocab_size, d_model)
+06_Code/src/models/model_shadow_with_layernorm.py:12:        self.position_embedding = nn.Embedding(3, d_model)
+06_Code/src/models/model_shadow_with_layernorm.py:14:        self.query = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:15:        self.key = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:16:        self.value = nn.Linear(d_model, d_model, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:18:        self.mlp_in = nn.Linear(d_model, 4 * d_model, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:20:        self.mlp_out = nn.Linear(4 * d_model, d_model, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:22:        self.output_head = nn.Linear(d_model, vocab_size, bias=False)
+06_Code/src/models/model_shadow_with_layernorm.py:27:        self.ln1 = nn.LayerNorm(d_model)  # SHADOW - LayerNorm added, original had no norm
+06_Code/src/models/model_shadow_with_layernorm.py:28:        self.ln2 = nn.LayerNorm(d_model)  # SHADOW - LayerNorm added, original had no norm
+06_Code/src/models/model_shadow_with_layernorm.py:29:        self.ln_final = nn.LayerNorm(d_model)  # SHADOW - LayerNorm added, original had no norm
+06_Code/src/models/model_shadow_with_layernorm.py:55:    model = Transformer(vocab_size=98, d_model=128)
+Binary file 06_Code/src/__pycache__/quality_score.cpython-312.pyc matches
+Binary file 06_Code/src/__pycache__/unified_measurements.cpython-310.pyc matches
+Binary file 06_Code/src/__pycache__/unified_measurements.cpython-312.pyc matches
+06_Code/src/quality_score.py:26:Still used by analyze_nanda_unified.py for the L2 row. Unchanged formulas:
+06_Code/src/train_shadow_layernorm.py:25:model = Transformer(vocab_size=98, d_model=128).to(device)
+06_Code/src/train_shadow_layernorm.py:26:optimizer = AdamW(model.parameters(), lr=1e-3, weight_decay=1.0)
+06_Code/src/train_four_head.py:18:# 4-HEAD training loop — Nanda-Unified benchmark protocol.
+06_Code/src/train_four_head.py:20:# The substrate is defined ONCE in configs/nanda_unified.yaml and loaded
+06_Code/src/train_four_head.py:80:CONFIG_PATH = os.path.join(project_root, "configs", "nanda_unified.yaml")
+06_Code/src/train_four_head.py:87:D_MODEL = CFG["architecture"]["d_model"]
+06_Code/src/train_four_head.py:90:WEIGHT_DECAY = CFG["optimizer"]["weight_decay"]
+06_Code/src/train_four_head.py:97:assert D_MODEL % NUM_HEADS == 0, "d_model must be divisible by num_heads"
+06_Code/src/train_four_head.py:99:print(f"  p={MODULUS}  vocab={VOCAB_SIZE}  d_model={D_MODEL}  heads={NUM_HEADS}")
+06_Code/src/train_four_head.py:100:print(f"  init=Nanda randn/sqrt  betas={BETAS}  wd={WEIGHT_DECAY}  lr={LR}")
+06_Code/src/train_four_head.py:131:    vocab_size=VOCAB_SIZE, d_model=D_MODEL, num_heads=NUM_HEADS
+06_Code/src/train_four_head.py:133:optimizer = AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY, betas=BETAS)
+06_Code/src/train_four_head.py:139:print("Model: TransformerFourHead (num_heads=4, Nanda-Unified substrate)")
+Binary file 06_Code/src/data/__pycache__/modular_arithmetic.cpython-312.pyc matches
+06_Code/src/data/modular_arithmetic_p53.py:6:modular_arithmetic.py so the Nanda-Unified p=113 substrate stays untouched.
+06_Code/src/data/modular_arithmetic.py:11:    config_path = Path(__file__).resolve().parents[2] / "configs" / "nanda_unified.yaml"
+06_Code/src/data/modular_arithmetic.py:18:    """Nanda gen_train_test.
+06_Code/src/data/modular_arithmetic.py:24:    train_fraction is read from nanda_unified.yaml. Each loader is one
+06_Code/src/data/modular_arithmetic.py:25:    full batch (the whole split), which is Nanda's full-batch step.
+06_Code/scripts/generate_meeting_pdf.py:60:        "<b>Pure Nanda/Power Substrate:</b> All experiments were run on a pristine, unmodified Transformer setup (modular addition p=113, 40,000 epochs, betas=[0.9, 0.98], zero LayerNorm). Provenance is absolute; no legacy or relic data was used.",
+06_Code/scripts/generate_meeting_pdf.py:69:    story.append(Paragraph("Eight prominent literature-proposed predictors were evaluated on the Nanda substrate. The result is a rigorous negative finding: <b>None of the 8 metrics act as true ex-ante leading indicators for grokking.</b> They universally bifurcate into two failure modes:", body_style))
+06_Code/scripts/rescore_lead_fraction.py:5:08_Experiments/results/results_per_nanda_power. Pass
+06_Code/scripts/rescore_lead_fraction.py:6:--results-dir 08_Experiments/results/nanda_unified for the legacy run.
+06_Code/scripts/rescore_lead_fraction.py:27:from analyze_nanda_unified import (
+06_Code/scripts/rescore_lead_fraction.py:37:    REPO, "08_Experiments", "results", "results_per_nanda_power"
+06_Code/scripts/rescore_lead_fraction.py:104:        help="Results folder. Default: 08_Experiments/results/results_per_nanda_power. "
+06_Code/scripts/rescore_lead_fraction.py:105:             "Pass 08_Experiments/results/nanda_unified for the legacy run.",
+06_Code/scripts/run_weight_pca_evaluation.py:17:RESULTS_DIR = os.path.join(REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power")
+06_Code/scripts/run_weight_pca_evaluation.py:19:D_MODEL = 128
+06_Code/scripts/run_weight_pca_evaluation.py:36:        model = TransformerFourHead(vocab_size=MODULUS + 1, d_model=D_MODEL, num_heads=NUM_HEADS).to(device)
+06_Code/scripts/sanity_commutator_defect.py:5:Does NOT touch unified_measurements.py, run_nanda_benchmark.py, or
+06_Code/scripts/sanity_commutator_defect.py:6:analyze_nanda_unified.py. Does NOT commit.
+06_Code/scripts/sanity_commutator_defect.py:54:    REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power"
+06_Code/scripts/sanity_commutator_defect.py:74:D_MODEL = 128
+06_Code/scripts/sanity_commutator_defect.py:76:INIT_STD = None  # the model draws Nanda's randn/sqrt init itself
+06_Code/scripts/sanity_commutator_defect.py:96:def _build_model():
+06_Code/scripts/sanity_commutator_defect.py:99:        d_model=D_MODEL,
+06_Code/scripts/sanity_commutator_defect.py:105:    model = _build_model()
+06_Code/scripts/sanity_commutator_defect.py:445:        help="Results folder. Default: 08_Experiments/results/results_per_nanda_power. "
+06_Code/scripts/sanity_commutator_defect.py:446:             "Pass 08_Experiments/results/nanda_unified for the legacy run.",
+06_Code/scripts/run_nanda_benchmark.py:3:run_nanda_benchmark.py
+06_Code/scripts/run_nanda_benchmark.py:6:Master runner for the Nanda-Unified grokking-predictor benchmark, for the
+06_Code/scripts/run_nanda_benchmark.py:9:Every constant comes from configs/nanda_unified.yaml (the single source of
+06_Code/scripts/run_nanda_benchmark.py:18:  - builds TransformerFourHead with Nanda's randn/sqrt init
+06_Code/scripts/run_nanda_benchmark.py:22:      squared weights (Nanda et al. 2023 Figure 7)
+06_Code/scripts/run_nanda_benchmark.py:34:    python 06_Code/scripts/run_nanda_benchmark.py --seeds 5 --epochs 40000 \
+06_Code/scripts/run_nanda_benchmark.py:35:        --output_dir 08_Experiments/results/results_per_nanda_power --config 06_Code/configs/nanda_unified.yaml
+06_Code/scripts/run_nanda_benchmark.py:38:    python 06_Code/scripts/run_nanda_benchmark.py --seeds 1 --epochs 100 \
+06_Code/scripts/run_nanda_benchmark.py:106:# Science constants live in configs/nanda_unified.yaml (the single source of
+06_Code/scripts/run_nanda_benchmark.py:117:# Dropout measurement has been removed from this Nanda-Unified runner.
+06_Code/scripts/run_nanda_benchmark.py:132:# SAVE EVERY 100: Nanda's Config.save_every = 100. An init checkpoint is
+06_Code/scripts/run_nanda_benchmark.py:147:SAVE_EVERY = 100             # Nanda save_every, not gcd(100, 200, 250)
+06_Code/scripts/run_nanda_benchmark.py:222:    """Read configs/nanda_unified.yaml -> flat dict of the constants used here."""
+06_Code/scripts/run_nanda_benchmark.py:226:    d_model = cfg["architecture"]["d_model"]
+06_Code/scripts/run_nanda_benchmark.py:232:        "d_model": d_model,
+06_Code/scripts/run_nanda_benchmark.py:235:        "weight_decay": float(cfg["optimizer"]["weight_decay"]),
+06_Code/scripts/run_nanda_benchmark.py:248:    assert parsed["d_model"] % parsed["num_heads"] == 0, \
+06_Code/scripts/run_nanda_benchmark.py:249:        "config: d_model must be divisible by num_heads"
+06_Code/scripts/run_nanda_benchmark.py:393:    # Nanda's released code seeds only the split. We keep the seed's
+06_Code/scripts/run_nanda_benchmark.py:400:    # (b) data — Nanda gen_train_test, train_fraction read from the yaml
+06_Code/scripts/run_nanda_benchmark.py:407:    # (c) model — Nanda randn/sqrt init. Seed the torch RNG here so nothing
+06_Code/scripts/run_nanda_benchmark.py:412:        d_model=cfg["d_model"],
+06_Code/scripts/run_nanda_benchmark.py:419:    # LambdaLR warmup matches Nanda: min(step/10, 1). PyTorch calls
+06_Code/scripts/run_nanda_benchmark.py:426:        weight_decay=cfg["weight_decay"],
+06_Code/scripts/run_nanda_benchmark.py:451:        # as in Nanda's do_a_training_step. One full batch each.
+06_Code/scripts/run_nanda_benchmark.py:646:            model.attn_out.weight.data.copy_(torch.eye(model.d_model, device=device))
+06_Code/scripts/run_nanda_benchmark.py:893:    in analyze_nanda_unified.py). steepest_drop_epoch and
+06_Code/scripts/run_nanda_benchmark.py:978:    The split is Nanda's random.shuffle under random.seed(seed), read from
+06_Code/scripts/run_nanda_benchmark.py:1294:        vocab_size=p + 1, d_model=cfg["d_model"], num_heads=cfg["num_heads"],
+06_Code/scripts/run_nanda_benchmark.py:1322:    print(f"NANDA-UNIFIED BENCHMARK - AGGREGATE  "
+06_Code/scripts/run_nanda_benchmark.py:1456:        description="Nanda-Unified benchmark runner (Transformer substrate).",
+06_Code/scripts/run_nanda_benchmark.py:1465:        default="08_Experiments/results/results_per_nanda_power",
+06_Code/scripts/run_nanda_benchmark.py:1467:             "results_per_nanda_power folder. The old run is "
+06_Code/scripts/run_nanda_benchmark.py:1468:             "08_Experiments/results/nanda_unified and is used only when "
+06_Code/scripts/run_nanda_benchmark.py:1472:    parser.add_argument("--config", type=str, default="06_Code/configs/nanda_unified.yaml")
+06_Code/scripts/run_nanda_benchmark.py:1515:    print("NANDA-UNIFIED BENCHMARK RUNNER   (Transformer substrate)")
+06_Code/scripts/run_nanda_benchmark.py:1522:    print(f"model      : 4-head, d_model={cfg['d_model']}, "
+06_Code/scripts/run_nanda_benchmark.py:1523:          f"Nanda randn/sqrt init, W_O, causal mask, warmup {cfg['warmup_steps']}")
+06_Code/scripts/run_nanda_benchmark.py:1525:          f"weight_decay={cfg['weight_decay']}")
+06_Code/scripts/run_nanda_benchmark.py:1530:    print(f"checkpoints: init, then every {SAVE_EVERY} (Nanda save_every), "
+06_Code/scripts/analyze_nanda_unified.py:3:analyze_nanda_unified.py
+06_Code/scripts/analyze_nanda_unified.py:6:Post-hoc analysis + plots for the 5-seed Nanda-Unified run (L2 Norm, Dropout,
+06_Code/scripts/analyze_nanda_unified.py:24:    python 06_Code/scripts/analyze_nanda_unified.py
+06_Code/scripts/analyze_nanda_unified.py:26:The default results folder is 08_Experiments/results/results_per_nanda_power.
+06_Code/scripts/analyze_nanda_unified.py:27:The saved run at 08_Experiments/results/nanda_unified is legacy. Pass
+06_Code/scripts/analyze_nanda_unified.py:28:--results-dir 08_Experiments/results/nanda_unified to read it. There is
+06_Code/scripts/analyze_nanda_unified.py:65:    REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power"
+06_Code/scripts/analyze_nanda_unified.py:73:    None and "" both mean the default. The old nanda_unified folder is
+06_Code/scripts/analyze_nanda_unified.py:238:        # Source 1: the seed's summary.json block (legacy nanda_unified run).
+06_Code/scripts/analyze_nanda_unified.py:240:        # seed_N/<name>/<name>_signal.json file (results_per_nanda_power run).
+06_Code/scripts/analyze_nanda_unified.py:274:    # guarded in run_nanda_benchmark.py regardless). summarise() below
+06_Code/scripts/analyze_nanda_unified.py:315:# configs/nanda_unified.yaml evaluation.lead_fraction_c). The 10 Nov 2026
+06_Code/scripts/analyze_nanda_unified.py:1030:    path = os.path.join(REPO_ROOT, "06_Code", "configs", "nanda_unified.yaml")
+06_Code/scripts/analyze_nanda_unified.py:1047:    results_per_nanda_power run. Pass the old nanda_unified path explicitly
+06_Code/scripts/analyze_nanda_unified.py:1136:    parser = argparse.ArgumentParser(description="Score saved Nanda-unified predictor events.")
+06_Code/scripts/analyze_nanda_unified.py:1144:             "08_Experiments/results/results_per_nanda_power. "
+06_Code/scripts/analyze_nanda_unified.py:1145:             "The old run is 08_Experiments/results/nanda_unified "
+06_Code/scripts/plot_bespoke_spectral_age.py:4:using strictly canonical artifacts under 08_Experiments/results/results_per_nanda_power/.
+06_Code/scripts/plot_bespoke_spectral_age.py:8:- Global grokking epochs: 08_Experiments/results/results_per_nanda_power/aggregate.json ("grok_epochs")
+06_Code/scripts/plot_bespoke_spectral_age.py:11:      Trajectory: 08_Experiments/results/results_per_nanda_power/seed_{i}/age/age_nc1.npy
+06_Code/scripts/plot_bespoke_spectral_age.py:12:      Checkpoints: 08_Experiments/results/results_per_nanda_power/seed_{i}/age/age_checkpoints.npy
+06_Code/scripts/plot_bespoke_spectral_age.py:13:      Metrics: 08_Experiments/results/results_per_nanda_power/seed_{i}/age/age_signal.json ("nc1_min_epoch")
+06_Code/scripts/plot_bespoke_spectral_age.py:15:      Trajectories: 08_Experiments/results/results_per_nanda_power/spectral/seed_{i}/spectral_alignment.npy
+06_Code/scripts/plot_bespoke_spectral_age.py:16:                    08_Experiments/results/results_per_nanda_power/spectral/seed_{i}/spectral_k90.npy
+06_Code/scripts/plot_bespoke_spectral_age.py:17:      Checkpoints:  08_Experiments/results/results_per_nanda_power/spectral/seed_{i}/spectral_checkpoints.npy
+06_Code/scripts/plot_bespoke_spectral_age.py:18:      Metrics:      08_Experiments/results/results_per_nanda_power/spectral/spectral_summary.json
+06_Code/scripts/plot_bespoke_spectral_age.py:20:  08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/
+06_Code/scripts/plot_bespoke_spectral_age.py:32:CANONICAL_BASE_DIR = os.path.join(REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power")
+06_Code/scripts/l2/run_l2_positive_control.py:4:Feeds a designed firing array P_i = int(0.5 * G_i) against the known Nanda-unified
+06_Code/scripts/l2/run_l2_positive_control.py:39:# Known grokking epochs (cut 0.99) from results_per_nanda_power / aggregate.json.
+06_Code/scripts/l2/run_l2_positive_control.py:85:            "Nanda-unified grokking epochs (cut 0.99)."
+
+
+========== 2. PREDICTOR INTEGRATION ==========
+06_Code/src/predictors/age.py
+06_Code/src/predictors/htsr_alpha.py
+06_Code/src/predictors/weight_pca.py
+06_Code/src/predictors/spectral.py
+06_Code/src/predictors/dropout.py
+06_Code/src/predictors/higher_mi.py
+06_Code/src/predictors/commutator_defect.py
+06_Code/src/predictors/l2_norm.py
+06_Code/scripts/generate_meeting_pdf.py
+06_Code/scripts/rescore_lead_fraction.py
+06_Code/scripts/run_weight_pca_evaluation.py
+06_Code/scripts/sanity_commutator_defect.py
+06_Code/scripts/run_nanda_benchmark.py
+06_Code/scripts/analyze_nanda_unified.py
+06_Code/scripts/htsr_visualize.py
+06_Code/scripts/plot_bespoke_spectral_age.py
+06_Code/scripts/compile_python_files.py
+06_Code/scripts/l2/run_l2_positive_control.py
+06_Code/scripts/l2/run_l2_negative_control.py
+06_Code/scripts/power_check.py
+06_Code/scripts/plot_results_per_nanda_power.py
+06_Code/scripts/rescore_all_eight.py
+06_Code/scripts/inherticance_example.py
+06_Code/scripts/plot_higher_mi_curves.py
+06_Code/scripts/dropout/train_dropout_salah_yevick.py
+06_Code/scripts/dropout/plot_dropout_salah_yevick.py
+06_Code/scripts/dropout/evaluate_dropout_predictor.py
+06_Code/scripts/run_commutator_defect_evaluation.py
+06_Code/scripts/heavy_tail_demo.py
+06_Code/scripts/plot_ideal_omega_schematic.py
+06_Code/scripts/scaffold.py
+06_Code/scripts/plot_commutator_defect_stage6.py
+06_Code/scripts/run_higher_mi_evaluation.py
+06_Code/scripts/collage_images.py
+06_Code/scripts/check_spike_grid.py
+06_Code/scripts/md_to_image.py
+06_Code/scripts/run_control_experiment.py
+06_Code/scripts/run_htsr_evaluation.py
+06_Code/scripts/compile_context_bundle.py
+06_Code/scripts/generate_file.py
+06_Code/scripts/collate_predictor_grid.py
+06_Code/src/predictors/age.py:7:def compute_age_metrics_for_checkpoint(model, train_loader, device):
+06_Code/src/predictors/age.py:8:    """Compute NC1 for one frozen checkpoint.
+06_Code/src/predictors/age.py:24:    hook = model.output_head.register_forward_hook(hook_fn)
+06_Code/src/predictors/age.py:26:    model.eval()
+06_Code/src/predictors/age.py:41:    C = model.output_head.out_features - 1  # Dynamically infer number of classes
+Binary file 06_Code/src/predictors/__pycache__/weight_pca.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/commutator_defect.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/weight_pca.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/htsr_alpha.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/htsr_alpha.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/age.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/age.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/spectral.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/spectral.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/dropout.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/dropout.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/l2_norm.cpython-312.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/l2_norm.cpython-310.pyc matches
+06_Code/src/predictors/htsr_alpha.py:50:This file only READS weights of an already-built model. It does not
+06_Code/src/predictors/htsr_alpha.py:104:def compute_htsr_metrics_for_checkpoint(model):
+06_Code/src/predictors/htsr_alpha.py:105:    """HTSR Alpha metrics for ONE frozen model checkpoint.
+06_Code/src/predictors/htsr_alpha.py:137:    compute_age_for_model. One frozen checkpoint in -> one metrics dict."""
+06_Code/src/predictors/htsr_alpha.py:138:    return compute_htsr_metrics_for_checkpoint(model)
+06_Code/src/predictors/weight_pca.py:30:across layers and across checkpoints — exactly as the paper does in its
+06_Code/src/predictors/weight_pca.py:34:modular addition (same substrate as this project's Nanda-Unified setup),
+06_Code/src/predictors/weight_pca.py:47:not assumed away here; the evaluation in run_nanda_benchmark.py /
+06_Code/src/predictors/weight_pca.py:48:analyze_nanda_unified.py will show whether it holds for this project's
+06_Code/src/predictors/weight_pca.py:49:own checkpoints.
+06_Code/src/predictors/weight_pca.py:66:This file only READS weights of an already-built model. It does not
+06_Code/src/predictors/weight_pca.py:86:        in the mean NormEffRank signal between consecutive checkpoints.
+06_Code/src/predictors/weight_pca.py:90:        L2 Norm / Dropout / Spectral / AGE in analyze_nanda_unified.py,
+06_Code/src/predictors/weight_pca.py:143:def compute_weight_pca_metrics_for_checkpoint(model):
+06_Code/src/predictors/weight_pca.py:145:    frozen model checkpoint.
+06_Code/src/predictors/weight_pca.py:174:    compute_age_for_model. One frozen checkpoint in -> one metrics dict."""
+06_Code/src/predictors/weight_pca.py:175:    return compute_weight_pca_metrics_for_checkpoint(model)
+06_Code/src/predictors/weight_pca.py:182:def find_global_minimum_epoch(checkpoints, signal):
+06_Code/src/predictors/weight_pca.py:191:    return int(checkpoints[idx]), float(arr[idx]), idx
+06_Code/src/predictors/weight_pca.py:194:def find_steepest_drop_epoch(checkpoints, signal):
+06_Code/src/predictors/weight_pca.py:197:    checkpoints. Reports the epoch the drop lands ON (checkpoints[i+1]).
+06_Code/src/predictors/weight_pca.py:200:    checkpoints are available. drop_size is positive = a real decrease.
+06_Code/src/predictors/weight_pca.py:207:    return int(checkpoints[idx + 1]), float(diffs[idx])
+06_Code/src/predictors/weight_pca.py:210:def find_threshold_crossing_epoch(checkpoints, signal, drop_pct=90.0):
+06_Code/src/predictors/weight_pca.py:214:    used elsewhere in analyze_nanda_unified.py (L2 Norm, Dropout,
+06_Code/src/predictors/weight_pca.py:220:    fewer than 2 checkpoints are available.
+06_Code/src/predictors/weight_pca.py:240:    return int(checkpoints[idx]), float(threshold_value)
+06_Code/src/predictors/spectral.py:62:    handle = model.output_head.register_forward_hook(_hook)
+06_Code/src/predictors/spectral.py:63:    model.eval()
+06_Code/src/predictors/spectral.py:80:def compute_spectral_metrics_from_checkpoint(model, dataloader_or_batch_source, device, sample_indices=None):
+06_Code/src/predictors/spectral.py:81:    """Compute exact task-model alignment metrics for a single checkpoint (SECTION 2).
+06_Code/src/predictors/spectral.py:107:    if hasattr(model, "output_head") and hasattr(model.output_head, "out_features"):
+06_Code/src/predictors/spectral.py:108:        C = model.output_head.out_features - 1
+06_Code/src/predictors/spectral.py:110:        C = model.vocab_size - 1
+06_Code/src/predictors/spectral.py:229:def compute_spectral_series(checkpoint_paths, epochs, model_factory, data_source, device):
+06_Code/src/predictors/spectral.py:230:    """Compute spectral metric time series across an ordered sequence of checkpoints.
+06_Code/src/predictors/spectral.py:236:    n_ckpts = len(checkpoint_paths)
+06_Code/src/predictors/spectral.py:248:    for p in checkpoint_paths:
+06_Code/src/predictors/spectral.py:250:        model.load_state_dict(state)
+06_Code/src/predictors/spectral.py:251:        m = compute_spectral_metrics_from_checkpoint(
+06_Code/src/predictors/spectral.py:264:    # Determine uniform array widths across checkpoints
+06_Code/src/predictors/spectral.py:298:    # 3.3 Baseline: median of the RAW k(t) values over the first 5 checkpoints of the run (by epoch order)
+06_Code/src/predictors/spectral.py:313:    # 3.1 Burn-in exclusion: discard all checkpoints with e_t < 200 from firing eligibility
+06_Code/src/predictors/spectral.py:314:    # 3.4 Joint condition at checkpoint t (both must hold):
+06_Code/src/predictors/spectral.py:323:    # 3.5 Persistence: joint condition must hold at 3 CONSECUTIVE checkpoints t, t+1, t+2, all with epoch >= 200
+06_Code/src/predictors/spectral.py:326:            # 3.6 Firing epoch: P_i = e_t of the FIRST checkpoint of the first qualifying persistence window
+06_Code/src/predictors/spectral.py:388:compute_spectral_metrics_for_checkpoint = compute_spectral_metrics_from_checkpoint
+06_Code/src/predictors/spectral.py:389:compute_spectral_for_model = compute_spectral_metrics_from_checkpoint
+06_Code/src/predictors/dropout.py:1:"""Dropout signals measured on a frozen Nanda transformer.
+06_Code/src/predictors/dropout.py:4:``nn.Dropout`` modules, matching Nanda (2023) and Power et al. (2022).
+06_Code/src/predictors/dropout.py:21:are scaled by ``1 / (1 - p)``. That is the scaling Nanda used in the dropout
+06_Code/src/predictors/dropout.py:74:                    f"Dropout hooks need model.{name}. "
+06_Code/src/predictors/dropout.py:75:                    "This measurement is for the Nanda transformer "
+06_Code/src/predictors/dropout.py:90:    """Materialise the loader on ``device``. The Nanda test loader is one batch."""
+06_Code/src/predictors/dropout.py:154:    return sum(len(module._forward_hooks) for module in model.modules())
+06_Code/src/predictors/dropout.py:158:    """Mean test accuracy and the per-pass accuracies, then restore the model.
+06_Code/src/predictors/dropout.py:167:    original_device = next(model.parameters()).device
+06_Code/src/predictors/dropout.py:168:    was_training = model.training
+06_Code/src/predictors/dropout.py:171:        model.to(target)
+06_Code/src/predictors/dropout.py:172:    model.eval()
+06_Code/src/predictors/dropout.py:182:        model.train(was_training)
+06_Code/src/predictors/dropout.py:184:            model.to(original_device)
+06_Code/src/predictors/higher_mi.py:5:wired into run_nanda_benchmark.py's CHECKPOINT_PREDICTOR_FUNCS (the
+06_Code/src/predictors/higher_mi.py:6:checkpoint -> per-example logit-triplet extraction wrapper is now
+06_Code/src/predictors/higher_mi.py:7:compute_higher_mi_logit_triplet_for_checkpoint below). NOT yet wired into
+06_Code/src/predictors/higher_mi.py:8:analyze_nanda_unified.py's build_events() / PRIMARY_SIGNALS -- deliberately
+06_Code/src/predictors/higher_mi.py:16:     stride=10) on per-checkpoint MEAN logits, both event rules too.
+06_Code/src/predictors/higher_mi.py:87:This project's version: at a FIXED checkpoint t, (F0, F1, F2) is
+06_Code/src/predictors/higher_mi.py:133:design (W=100 checkpoints, stride=10, Jonathan's confirmed defaults
+06_Code/src/predictors/higher_mi.py:154:Operates on per-checkpoint MEAN logits (correct_mean, runner_up_mean,
+06_Code/src/predictors/higher_mi.py:155:rest_mean_mean -- one scalar per checkpoint), NOT the population's
+06_Code/src/predictors/higher_mi.py:159:KSG" differs (a window of checkpoints here, vs. the test population
+06_Code/src/predictors/higher_mi.py:175:in analyze_nanda_unified.py needs one epoch per seed to compute
+06_Code/src/predictors/higher_mi.py:188:the FULL (non-windowed) trajectory of per-checkpoint MEAN logits (not
+06_Code/src/predictors/higher_mi.py:194:analyze_nanda_unified.py level, not inside this module.
+06_Code/src/predictors/higher_mi.py:196:CHECKPOINT -> LOGIT-TRIPLET EXTRACTION (added 2026-10-03 (later still))
+06_Code/src/predictors/higher_mi.py:198:compute_higher_mi_logit_triplet_for_checkpoint(model, test_loader, device)
+06_Code/src/predictors/higher_mi.py:200:is already done: it evaluates a frozen checkpoint on the full test set
+06_Code/src/predictors/higher_mi.py:208:checkpoint's state_dict loaded (the caller's job, same convention as
+06_Code/src/predictors/higher_mi.py:209:every other compute_*_metrics_for_checkpoint in this project — see
+06_Code/src/predictors/higher_mi.py:214:This module (plus its checkpoint predictor wrapper in
+06_Code/src/predictors/higher_mi.py:215:run_nanda_benchmark.py) is NOT YET wired into analyze_nanda_unified.py's
+06_Code/src/predictors/higher_mi.py:240:# (N ~ 8938 test points per checkpoint): ~19s per checkpoint, ~10.7
+06_Code/src/predictors/higher_mi.py:241:# hours for all 5 seeds x 401 checkpoints. This KD-tree version was
+06_Code/src/predictors/higher_mi.py:242:# benchmarked at ~0.7s per checkpoint, ~22 minutes total for 5 seeds x
+06_Code/src/predictors/higher_mi.py:243:# 401 checkpoints -- verified to give BIT-FOR-BIT IDENTICAL results to
+06_Code/src/predictors/higher_mi.py:307:# docstring). One Omega per checkpoint, computed across the test
+06_Code/src/predictors/higher_mi.py:308:# population at that checkpoint -- no sliding window over training time.
+06_Code/src/predictors/higher_mi.py:311:def compute_population_o_information_signal(checkpoints, correct_logits,
+06_Code/src/predictors/higher_mi.py:314:    """checkpoints: (C,) array of checkpoint epochs.
+06_Code/src/predictors/higher_mi.py:316:    per-checkpoint, per-test-example values (N ~ 8938 in this project).
+06_Code/src/predictors/higher_mi.py:318:    for that checkpoint.
+06_Code/src/predictors/higher_mi.py:321:    entry per checkpoint (NOT one per window -- that was the 10-02
+06_Code/src/predictors/higher_mi.py:323:    checkpoints = np.asarray(checkpoints)
+06_Code/src/predictors/higher_mi.py:327:    C = len(checkpoints)
+06_Code/src/predictors/higher_mi.py:339:    return checkpoints.copy(), means, stds
+06_Code/src/predictors/higher_mi.py:342:def find_global_maximum_epoch(checkpoints, signal):
+06_Code/src/predictors/higher_mi.py:352:    return int(checkpoints[idx]), float(arr[idx]), idx
+06_Code/src/predictors/higher_mi.py:355:def find_zero_crossing_epoch(checkpoints, signal):
+06_Code/src/predictors/higher_mi.py:366:            return int(checkpoints[i])
+06_Code/src/predictors/higher_mi.py:374:# not a PRIMARY candidate. Operates on per-checkpoint MEAN logits.
+06_Code/src/predictors/higher_mi.py:377:def compute_temporal_o_information_signal(checkpoints, correct_mean,
+06_Code/src/predictors/higher_mi.py:381:    CONTROL"). checkpoints: (C,) array of checkpoint epochs.
+06_Code/src/predictors/higher_mi.py:383:    SCALAR PER CHECKPOINT (the per-checkpoint mean logit over the test
+06_Code/src/predictors/higher_mi.py:387:    Slides a window of `window` consecutive checkpoints (stride
+06_Code/src/predictors/higher_mi.py:391:    13-15), just applied to checkpoints, and only over a local window so
+06_Code/src/predictors/higher_mi.py:394:    (2026-10-02): for this project's 401 checkpoints that gives ~31
+06_Code/src/predictors/higher_mi.py:399:    WINDOW of checkpoints, not a single one. window_center_epochs holds
+06_Code/src/predictors/higher_mi.py:400:    the checkpoint epoch at the midpoint of each window, for plotting
+06_Code/src/predictors/higher_mi.py:402:    checkpoints = np.asarray(checkpoints)
+06_Code/src/predictors/higher_mi.py:406:    C = len(checkpoints)
+06_Code/src/predictors/higher_mi.py:415:            f"checkpoints -- cannot form even one window.")
+06_Code/src/predictors/higher_mi.py:425:        centers[i] = checkpoints[start + window // 2]
+06_Code/src/predictors/higher_mi.py:433:# of per-checkpoint MEAN logits (unchanged from the 10-02 draft).
+06_Code/src/predictors/higher_mi.py:440:    scored. source, target: 1-D arrays, one entry per checkpoint
+06_Code/src/predictors/higher_mi.py:441:    (per-checkpoint MEAN logit, not population-based)."""
+06_Code/src/predictors/higher_mi.py:454:    arrays, one entry per checkpoint (per-checkpoint mean over the test
+06_Code/src/predictors/higher_mi.py:466:# Checkpoint -> per-example logit-triplet extraction (added 2026-10-03
+06_Code/src/predictors/higher_mi.py:467:# (later still) -- see module docstring, "CHECKPOINT -> LOGIT-TRIPLET
+06_Code/src/predictors/higher_mi.py:468:# EXTRACTION"). This is the piece run_nanda_benchmark.py's
+06_Code/src/predictors/higher_mi.py:469:# _checkpoint_predictor_higher_mi calls once per checkpoint, same role as
+06_Code/src/predictors/higher_mi.py:470:# predictors/weight_pca.py's compute_weight_pca_metrics_for_checkpoint.
+06_Code/src/predictors/higher_mi.py:473:def compute_higher_mi_logit_triplet_for_checkpoint(model, test_loader, device):
+06_Code/src/predictors/higher_mi.py:474:    """Evaluate a frozen checkpoint on the FULL test_loader (model is
+06_Code/src/predictors/higher_mi.py:475:    already in eval() mode with the checkpoint's state_dict loaded by the
+06_Code/src/predictors/higher_mi.py:476:    caller -- same convention as every other compute_*_metrics_for_checkpoint
+06_Code/src/predictors/higher_mi.py:510:    p = model.output_head.out_features - 1
+06_Code/src/predictors/higher_mi.py:513:            f"compute_higher_mi_logit_triplet_for_checkpoint needs at least "
+06_Code/src/predictors/higher_mi.py:516:    model.eval()
+06_Code/src/predictors/higher_mi.py:521:            logits = model.forward(x)[:, 2, :][:, :p]  # drop the never-trained "=" class
+06_Code/src/predictors/higher_mi.py:579:    # like the real use case (C checkpoints x N test examples).
+06_Code/src/predictors/higher_mi.py:584:    checkpoints = np.arange(C) * 100
+06_Code/src/predictors/higher_mi.py:587:        checkpoints, correct, runner_up, rest_mean)
+06_Code/src/predictors/higher_mi.py:597:    # (N=2000) over its axis collapses almost all the per-checkpoint
+06_Code/src/predictors/higher_mi.py:606:    # trajectory (trend + per-checkpoint noise, redundant construction
+06_Code/src/predictors/higher_mi.py:609:    checkpoints_ctrl = np.arange(C_ctrl) * 25
+06_Code/src/predictors/higher_mi.py:616:        checkpoints_ctrl, correct_mean_traj, runner_up_mean_traj, rest_mean_traj,
+06_Code/src/predictors/higher_mi.py:633:    # a benchmark run shorter than 100 checkpoints.
+06_Code/src/predictors/higher_mi.py:636:            checkpoints_ctrl, correct_mean_traj, runner_up_mean_traj, rest_mean_traj,
+06_Code/src/predictors/higher_mi.py:642:    # compute_higher_mi_logit_triplet_for_checkpoint smoke test -- a tiny
+06_Code/src/predictors/higher_mi.py:683:    triplet = compute_higher_mi_logit_triplet_for_checkpoint(
+06_Code/src/predictors/commutator_defect.py:22:WHAT THIS FILE COMPUTES (one frozen checkpoint)
+06_Code/src/predictors/commutator_defect.py:38:Because Nanda-Unified training is full-batch, A = B would give D = 0.
+06_Code/src/predictors/commutator_defect.py:52:06_Code/scripts/run_nanda_benchmark.py (logits at sequence index 2,
+06_Code/src/predictors/commutator_defect.py:81:    return {name: param for name, param in model.named_parameters()
+06_Code/src/predictors/commutator_defect.py:111:    """Training loss used by run_nanda_benchmark.py, reused here.
+06_Code/src/predictors/commutator_defect.py:114:        logits = model.forward(x)[:, 2, :]
+06_Code/src/predictors/commutator_defect.py:286:    # On a flat-gradient checkpoint (e.g. epoch 6000, ||g|| ~ 7e-6) the
+06_Code/src/predictors/commutator_defect.py:339:        Trained (or checkpoint-loaded) model. A deep copy is taken; the
+06_Code/src/predictors/commutator_defect.py:450:    checkpoints,
+06_Code/src/predictors/commutator_defect.py:457:    Returns the corresponding checkpoint epoch, or None if it never fires
+06_Code/src/predictors/commutator_defect.py:473:            return int(checkpoints[index])
+06_Code/src/predictors/l2_norm.py:1:"""L2 Norm predictor: Nanda et al. (2023) Figure 7, plus one own-choice rule.
+06_Code/src/predictors/l2_norm.py:4:Nanda et al. plot that total. They do not split it by layer, and they do
+06_Code/src/predictors/l2_norm.py:16:# 100 epochs is this project's own choice. It equals Nanda et al.'s save_every.
+06_Code/src/predictors/l2_norm.py:21:    """Total sum of squared weights over all parameters (Nanda et al. 2023, Figure 7)."""
+06_Code/src/predictors/l2_norm.py:23:    for p in model.parameters():
+06_Code/scripts/generate_meeting_pdf.py:60:        "<b>Pure Nanda/Power Substrate:</b> All experiments were run on a pristine, unmodified Transformer setup (modular addition p=113, 40,000 epochs, betas=[0.9, 0.98], zero LayerNorm). Provenance is absolute; no legacy or relic data was used.",
+06_Code/scripts/generate_meeting_pdf.py:69:    story.append(Paragraph("Eight prominent literature-proposed predictors were evaluated on the Nanda substrate. The result is a rigorous negative finding: <b>None of the 8 metrics act as true ex-ante leading indicators for grokking.</b> They universally bifurcate into two failure modes:", body_style))
+06_Code/scripts/rescore_lead_fraction.py:5:08_Experiments/results/results_per_nanda_power. Pass
+06_Code/scripts/rescore_lead_fraction.py:6:--results-dir 08_Experiments/results/nanda_unified for the legacy run.
+06_Code/scripts/rescore_lead_fraction.py:27:from analyze_nanda_unified import (
+06_Code/scripts/rescore_lead_fraction.py:37:    REPO, "08_Experiments", "results", "results_per_nanda_power"
+06_Code/scripts/rescore_lead_fraction.py:104:        help="Results folder. Default: 08_Experiments/results/results_per_nanda_power. "
+06_Code/scripts/rescore_lead_fraction.py:105:             "Pass 08_Experiments/results/nanda_unified for the legacy run.",
+06_Code/scripts/run_weight_pca_evaluation.py:2:"""Runner to compute Weight-PCA metrics across all checkpoints for all 5 seeds."""
+06_Code/scripts/run_weight_pca_evaluation.py:15:from predictors.weight_pca import compute_weight_pca_metrics_for_checkpoint
+06_Code/scripts/run_weight_pca_evaluation.py:17:RESULTS_DIR = os.path.join(REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power")
+06_Code/scripts/run_weight_pca_evaluation.py:21:CHECKPOINT_EPOCHS = list(range(0, 40001, 100))
+06_Code/scripts/run_weight_pca_evaluation.py:28:        ckpt_dir = os.path.join(seed_dir, "checkpoints")
+06_Code/scripts/run_weight_pca_evaluation.py:34:        print(f"[Seed {seed}] Computing Weight-PCA over {len(CHECKPOINT_EPOCHS)} checkpoints...")
+06_Code/scripts/run_weight_pca_evaluation.py:37:        model.eval()
+06_Code/scripts/run_weight_pca_evaluation.py:41:        for epoch in CHECKPOINT_EPOCHS:
+06_Code/scripts/run_weight_pca_evaluation.py:44:            model.load_state_dict(state)
+06_Code/scripts/run_weight_pca_evaluation.py:46:            metrics = compute_weight_pca_metrics_for_checkpoint(model)
+06_Code/scripts/run_weight_pca_evaluation.py:54:        min_epoch = CHECKPOINT_EPOCHS[min_idx]
+06_Code/scripts/run_weight_pca_evaluation.py:60:            "weight_pca_checkpoints": CHECKPOINT_EPOCHS,
+06_Code/scripts/sanity_commutator_defect.py:5:Does NOT touch unified_measurements.py, run_nanda_benchmark.py, or
+06_Code/scripts/sanity_commutator_defect.py:6:analyze_nanda_unified.py. Does NOT commit.
+06_Code/scripts/sanity_commutator_defect.py:13:recompute_from_checkpoints builds an unseeded loader; Spectral/AGE ignore
+06_Code/scripts/sanity_commutator_defect.py:54:    REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power"
+06_Code/scripts/sanity_commutator_defect.py:58:CKPT_DIR = os.path.join(SEED_DIR, "checkpoints")
+06_Code/scripts/sanity_commutator_defect.py:72:    CKPT_DIR = os.path.join(SEED_DIR, "checkpoints")
+06_Code/scripts/sanity_commutator_defect.py:76:INIT_STD = None  # the model draws Nanda's randn/sqrt init itself
+06_Code/scripts/sanity_commutator_defect.py:104:def _load_checkpoint(epoch: int) -> torch.nn.Module:
+06_Code/scripts/sanity_commutator_defect.py:108:    model.load_state_dict(state)
+06_Code/scripts/sanity_commutator_defect.py:109:    model.eval()
+06_Code/scripts/sanity_commutator_defect.py:138:    if next(model.parameters()).device != device:
+06_Code/scripts/sanity_commutator_defect.py:140:    if next(model.parameters()).dtype != dtype:
+06_Code/scripts/sanity_commutator_defect.py:142:    for name, param in model.named_parameters():
+06_Code/scripts/sanity_commutator_defect.py:442:    parser = argparse.ArgumentParser(description="Commutator Defect sanity checks on saved checkpoints.")
+06_Code/scripts/sanity_commutator_defect.py:445:        help="Results folder. Default: 08_Experiments/results/results_per_nanda_power. "
+06_Code/scripts/sanity_commutator_defect.py:446:             "Pass 08_Experiments/results/nanda_unified for the legacy run.",
+06_Code/scripts/sanity_commutator_defect.py:469:    models_by_epoch = {e: _load_checkpoint(e) for e in epochs_used}
+06_Code/scripts/run_nanda_benchmark.py:3:run_nanda_benchmark.py
+06_Code/scripts/run_nanda_benchmark.py:6:Master runner for the Nanda-Unified grokking-predictor benchmark, for the
+06_Code/scripts/run_nanda_benchmark.py:9:Every constant comes from configs/nanda_unified.yaml (the single source of
+06_Code/scripts/run_nanda_benchmark.py:18:  - builds TransformerFourHead with Nanda's randn/sqrt init
+06_Code/scripts/run_nanda_benchmark.py:22:      squared weights (Nanda et al. 2023 Figure 7)
+06_Code/scripts/run_nanda_benchmark.py:34:    python 06_Code/scripts/run_nanda_benchmark.py --seeds 5 --epochs 40000 \
+06_Code/scripts/run_nanda_benchmark.py:35:        --output_dir 08_Experiments/results/results_per_nanda_power --config 06_Code/configs/nanda_unified.yaml
+06_Code/scripts/run_nanda_benchmark.py:38:    python 06_Code/scripts/run_nanda_benchmark.py --seeds 1 --epochs 100 \
+06_Code/scripts/run_nanda_benchmark.py:74:    compute_spectral_metrics_from_checkpoint,
+06_Code/scripts/run_nanda_benchmark.py:75:    compute_spectral_metrics_for_checkpoint,
+06_Code/scripts/run_nanda_benchmark.py:80:from predictors.age import compute_age_metrics_for_checkpoint             # noqa: E402
+06_Code/scripts/run_nanda_benchmark.py:82:    compute_htsr_metrics_for_checkpoint, LAYER_NAMES as HTSR_LAYER_NAMES)
+06_Code/scripts/run_nanda_benchmark.py:84:    compute_weight_pca_metrics_for_checkpoint,
+06_Code/scripts/run_nanda_benchmark.py:88:    compute_higher_mi_logit_triplet_for_checkpoint, o_information_three_way,
+06_Code/scripts/run_nanda_benchmark.py:106:# Science constants live in configs/nanda_unified.yaml (the single source of
+06_Code/scripts/run_nanda_benchmark.py:109:# start of main(), so every helper (including the checkpoint-predictor plugins,
+06_Code/scripts/run_nanda_benchmark.py:117:# Dropout measurement has been removed from this Nanda-Unified runner.
+06_Code/scripts/run_nanda_benchmark.py:124:# Checkpoint schedule: SAVING is decoupled from EVALUATING.
+06_Code/scripts/run_nanda_benchmark.py:132:# SAVE EVERY 100: Nanda's Config.save_every = 100. An init checkpoint is
+06_Code/scripts/run_nanda_benchmark.py:144:# EVAL_EVERY = 0 means "use every saved checkpoint as-is".
+06_Code/scripts/run_nanda_benchmark.py:147:SAVE_EVERY = 100             # Nanda save_every, not gcd(100, 200, 250)
+06_Code/scripts/run_nanda_benchmark.py:168:def save_checkpoint_schedule(total_epochs, save_every=SAVE_EVERY):
+06_Code/scripts/run_nanda_benchmark.py:169:    """Epoch labels at which a model checkpoint is SAVED.
+06_Code/scripts/run_nanda_benchmark.py:176:    (0, 100, ..., 39900, 40000). The init checkpoint is separate and is
+06_Code/scripts/run_nanda_benchmark.py:187:SAVE_CHECKPOINTS = save_checkpoint_schedule(TOTAL_STEPS)
+06_Code/scripts/run_nanda_benchmark.py:191:    """Subsample the evaluation grid from the SAVED checkpoint epochs.
+06_Code/scripts/run_nanda_benchmark.py:205:            f"eval_every={eval_every} needs saved checkpoints at epochs such as "
+06_Code/scripts/run_nanda_benchmark.py:210:            f"all saved checkpoints as they are.")
+06_Code/scripts/run_nanda_benchmark.py:222:    """Read configs/nanda_unified.yaml -> flat dict of the constants used here."""
+06_Code/scripts/run_nanda_benchmark.py:275:def checkpoints_dir_for(output_dir, seed):
+06_Code/scripts/run_nanda_benchmark.py:276:    return os.path.join(seed_dir_for(output_dir, seed), "checkpoints")
+06_Code/scripts/run_nanda_benchmark.py:311:def has_saved_checkpoints(output_dir, seed):
+06_Code/scripts/run_nanda_benchmark.py:312:    ckpt_dir = checkpoints_dir_for(output_dir, seed)
+06_Code/scripts/run_nanda_benchmark.py:373:                    save_checkpoints=True):
+06_Code/scripts/run_nanda_benchmark.py:385:    ckpt_dir = checkpoints_dir_for(args.output_dir, seed)
+06_Code/scripts/run_nanda_benchmark.py:386:    if save_checkpoints:
+06_Code/scripts/run_nanda_benchmark.py:393:    # Nanda's released code seeds only the split. We keep the seed's
+06_Code/scripts/run_nanda_benchmark.py:400:    # (b) data — Nanda gen_train_test, train_fraction read from the yaml
+06_Code/scripts/run_nanda_benchmark.py:407:    # (c) model — Nanda randn/sqrt init. Seed the torch RNG here so nothing
+06_Code/scripts/run_nanda_benchmark.py:415:    if save_checkpoints:
+06_Code/scripts/run_nanda_benchmark.py:416:        torch.save(model.state_dict(), os.path.join(ckpt_dir, "model_init.pt"))
+06_Code/scripts/run_nanda_benchmark.py:419:    # LambdaLR warmup matches Nanda: min(step/10, 1). PyTorch calls
+06_Code/scripts/run_nanda_benchmark.py:423:        model.parameters(),
+06_Code/scripts/run_nanda_benchmark.py:440:    # Checkpoint SAVE grid (every SAVE_EVERY epochs + final epoch).
+06_Code/scripts/run_nanda_benchmark.py:442:    save_checkpoint_set = set(save_checkpoint_schedule(args.epochs))
+06_Code/scripts/run_nanda_benchmark.py:451:        # as in Nanda's do_a_training_step. One full batch each.
+06_Code/scripts/run_nanda_benchmark.py:452:        model.eval()
+06_Code/scripts/run_nanda_benchmark.py:455:        train_logits = model.forward(x)[:, 2, :]
+06_Code/scripts/run_nanda_benchmark.py:463:            test_logits = model.forward(x_t)[:, 2, :]
+06_Code/scripts/run_nanda_benchmark.py:479:        # Model-weight checkpointing (SAVE grid). Predictors such as
+06_Code/scripts/run_nanda_benchmark.py:481:        if save_checkpoints and epoch in save_checkpoint_set:
+06_Code/scripts/run_nanda_benchmark.py:482:            torch.save(model.state_dict(),
+06_Code/scripts/run_nanda_benchmark.py:500:    if save_checkpoints and args.epochs in save_checkpoint_set:
+06_Code/scripts/run_nanda_benchmark.py:501:        torch.save(model.state_dict(),
+06_Code/scripts/run_nanda_benchmark.py:539:    # Spectral is checkpoint-only (see CHECKPOINT_PREDICTOR_FUNCS below) —
+06_Code/scripts/run_nanda_benchmark.py:541:    # whatever recompute_from_checkpoints already wrote for this seed.
+06_Code/scripts/run_nanda_benchmark.py:544:    # AGE is checkpoint-only too (CHECKPOINT_PREDICTOR_FUNCS["age"]) —
+06_Code/scripts/run_nanda_benchmark.py:546:    # whatever recompute_from_checkpoints already wrote for this seed.
+06_Code/scripts/run_nanda_benchmark.py:549:    # HTSR Alpha is checkpoint-only as well (CHECKPOINT_PREDICTOR_FUNCS["htsr"]).
+06_Code/scripts/run_nanda_benchmark.py:552:    # Higher-MI is checkpoint-only too (CHECKPOINT_PREDICTOR_FUNCS["higher_mi"]) --
+06_Code/scripts/run_nanda_benchmark.py:554:    # recompute_from_checkpoints already wrote for this seed.
+06_Code/scripts/run_nanda_benchmark.py:557:    # Commutator Defect is checkpoint-only
+06_Code/scripts/run_nanda_benchmark.py:558:    # (CHECKPOINT_PREDICTOR_FUNCS["commutator_defect"]) — train_one_seed
+06_Code/scripts/run_nanda_benchmark.py:560:    # recompute_from_checkpoints already wrote for this seed.
+06_Code/scripts/run_nanda_benchmark.py:595:def _checkpoint_predictor_spectral(model, test_loader, ckpt_dir, ckpt_epochs,
+06_Code/scripts/run_nanda_benchmark.py:597:    """CHECKPOINT_PREDICTOR_FUNCS["spectral"] — Canatar et al. 2021
+06_Code/scripts/run_nanda_benchmark.py:599:    saved checkpoint into `model` in turn, computes
+06_Code/scripts/run_nanda_benchmark.py:600:    compute_spectral_metrics_from_checkpoint(model, train_loader, device)
+06_Code/scripts/run_nanda_benchmark.py:602:    k_90 / k_95, alignment_score, entropy — collects the per-checkpoint
+06_Code/scripts/run_nanda_benchmark.py:611:    `test_loader` only to match the shared CHECKPOINT_PREDICTOR_FUNCS
+06_Code/scripts/run_nanda_benchmark.py:615:    p = model.output_head.out_features - 1
+06_Code/scripts/run_nanda_benchmark.py:636:    spectral_checkpoints = []
+06_Code/scripts/run_nanda_benchmark.py:646:            model.attn_out.weight.data.copy_(torch.eye(model.d_model, device=device))
+06_Code/scripts/run_nanda_benchmark.py:648:                model.mask.data.copy_(torch.ones_like(model.mask))
+06_Code/scripts/run_nanda_benchmark.py:649:            model.load_state_dict(state, strict=False)
+06_Code/scripts/run_nanda_benchmark.py:651:            model.load_state_dict(state)
+06_Code/scripts/run_nanda_benchmark.py:652:        m = compute_spectral_metrics_from_checkpoint(
+06_Code/scripts/run_nanda_benchmark.py:656:        spectral_checkpoints.append(epoch)
+06_Code/scripts/run_nanda_benchmark.py:666:    P_i = detect_spectral_trigger(spectral_checkpoints, k90, align)
+06_Code/scripts/run_nanda_benchmark.py:670:    eligible_epochs = [e for e in spectral_checkpoints if e >= 200]
+06_Code/scripts/run_nanda_benchmark.py:678:            reason_if_none = "fewer than 3 eligible checkpoints with epoch >= 200"
+06_Code/scripts/run_nanda_benchmark.py:690:        "n_eligible_checkpoints": n_eligible,
+06_Code/scripts/run_nanda_benchmark.py:702:    np.save(os.path.join(spectral_artifact_dir, "spectral_checkpoints.npy"), np.array(spectral_checkpoints, dtype=int))
+06_Code/scripts/run_nanda_benchmark.py:709:    eig_mat = np.zeros((len(spectral_checkpoints), max_r), dtype=np.float64)
+06_Code/scripts/run_nanda_benchmark.py:710:    cum_mat = np.zeros((len(spectral_checkpoints), max_r), dtype=np.float64)
+06_Code/scripts/run_nanda_benchmark.py:711:    for i in range(len(spectral_checkpoints)):
+
+
+========== 3. SCORER AND CONTROL TESTS ==========
+06_Code/tests/weight_pca/test_weight_pca_signal_dependence.py
+06_Code/tests/test_results_dir_and_final_checkpoint.py
+06_Code/tests/htsr/test_htsr_signal_dependence.py
+06_Code/tests/l2/test_l2_confirmed_peak.py
+06_Code/tests/l2/test_l2_signal_dependence.py
+06_Code/tests/commutator_defect/test_commutator_defect_signal_dependence.py
+06_Code/tests/spectral/test_spectral_signal_dependence.py
+06_Code/tests/spectral/test_spectral_scorer_synthetics.py
+06_Code/tests/test_frozen_protocol_verdicts.py
+06_Code/tests/higher_mi/test_higher_mi_signal_dependence.py
+06_Code/tests/age/test_age_scorer.py
+06_Code/tests/age/test_age_detector.py
+06_Code/tests/test_miss_counts_as_no_lead.py
+06_Code/tests/dropout/test_dropout_scorer_synthetics.py
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py
+06_Code/scripts/rescore_lead_fraction.py
+06_Code/scripts/l2/run_l2_positive_control.py
+06_Code/scripts/l2/run_l2_negative_control.py
+06_Code/scripts/rescore_all_eight.py
+06_Code/scripts/run_control_experiment.py
+06_Code/src/quality_score.py
+......................................................                   [100%]
+=============================== warnings summary ===============================
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /Users/jonathanjohn/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /Users/jonathanjohn/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /Users/jonathanjohn/Library/Python/3.9/lib/python/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../../Library/Python/3.9/lib/python/site-packages/matplotlib/_mathtext.py:45
+  /Users/jonathanjohn/Library/Python/3.9/lib/python/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+54 passed, 14 warnings in 18.31s
+
+
+========== 4. SYNTHETIC VALIDATION ==========
+06_Code/tests/htsr/test_htsr_signal_dependence.py:14:    Generate a synthetic power-law distribution with a known alpha=2.0.
+Binary file 06_Code/tests/htsr/__pycache__/test_htsr_signal_dependence.cpython-312-pytest-9.2.0.pyc matches
+06_Code/tests/age/test_age_scorer.py:5:def test_positive_control():
+06_Code/tests/age/test_age_scorer.py:6:    """Test 1: Synthetic NC1 curve that drops 500 epochs before grok should PASS."""
+06_Code/tests/age/test_age_scorer.py:19:def test_negative_control():
+06_Code/tests/age/test_age_scorer.py:20:    """Test 2: Synthetic NC1 curve that drops AFTER grok should FAIL."""
+06_Code/tests/age/test_age_detector.py:54:    """Test 1: Random noise should not trigger false positives."""
+06_Code/tests/age/test_age_detector.py:65:    """Test 2: Synthetic data with perfect class separation should show low NC1."""
+06_Code/tests/dropout/test_dropout_scorer_synthetics.py:115:    Feed the scorer a synthetic Dropout metric array that shows a clear, consistent
+06_Code/tests/dropout/test_dropout_scorer_synthetics.py:128:    # Generate synthetic variance time series for each of the 5 seeds
+06_Code/tests/dropout/test_dropout_scorer_synthetics.py:174:    Feed the scorer a synthetic Dropout metric array generated from pure random noise,
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py:99:    Generate synthetic training and evaluation accuracy curves (across dropout rates
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py:139:    Generate synthetic accuracy curves that are flat, but with a mathematically perfect,
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py:149:    # Build synthetic curves: flat at pre-grok baseline (~0.05), then a sharp step at epoch 2000 to ~1.0
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py:174:    Generate synthetic evaluation accuracy curves where the variance is mathematically
+06_Code/tests/dropout/test_dropout_predictor_synthetics.py:184:    # 1. Direct validation of sample variance computation on linear-variance synthetic curves
+06_Code/scripts/generate_meeting_pdf.py:61:        "<b>Zero-Error Synthetic Controls:</b> A control experiment with 17 engineered signals was created. The scoring engine graded these with 0.000000 absolute error, proving the Superiority Index (SI) metric is flawless.",
+06_Code/scripts/generate_meeting_pdf.py:62:        "<b>Foolproofed Predictors:</b> For all 8 metrics, explicit pytest synthetics were written (Null tests to prove they do not fire on pure noise; Injected tests to prove they fire precisely on mathematical signals)."
+06_Code/scripts/analyze_nanda_unified.py:308:# Frozen, synthetic-control-validated evaluation rule (context.md,
+06_Code/scripts/analyze_nanda_unified.py:334:    raise ValueError(f"unknown lead rule {rule!r}")
+06_Code/scripts/l2/run_l2_positive_control.py:1:"""L2 predictor positive control — synthetic perfect signal through the evaluation pipeline.
+06_Code/scripts/l2/run_l2_positive_control.py:11:    python 06_Code/scripts/l2/run_l2_positive_control.py
+06_Code/scripts/l2/run_l2_positive_control.py:14:    l2_positive_control_results.json
+06_Code/scripts/l2/run_l2_positive_control.py:15:    l2_positive_control_plot.png
+06_Code/scripts/l2/run_l2_positive_control.py:44:JSON_PATH = RESULTS_DIR / "l2_positive_control_results.json"
+06_Code/scripts/l2/run_l2_positive_control.py:45:PLOT_PATH = RESULTS_DIR / "l2_positive_control_plot.png"
+06_Code/scripts/l2/run_l2_positive_control.py:48:def synthetic_firing_epochs(grokking_epochs):
+06_Code/scripts/l2/run_l2_positive_control.py:84:            "L2 positive control: synthetic P_i = int(0.5 * G_i) against "
+06_Code/scripts/l2/run_l2_positive_control.py:88:        "synthetic_firing_epochs": list(firing_epochs),
+06_Code/scripts/l2/run_l2_positive_control.py:110:    """Scatter of synthetic (G_i, P_i) with y=x and y=0.5x reference lines."""
+06_Code/scripts/l2/run_l2_positive_control.py:123:    ax.plot(xs, 0.5 * xs, linestyle="-", color="0.25", label=r"$y = 0.5x$ (synthetic perfect)")
+06_Code/scripts/l2/run_l2_positive_control.py:131:        label="Synthetic $P_i = \\mathrm{int}(0.5\\,G_i)$",
+06_Code/scripts/l2/run_l2_positive_control.py:171:    ax.set_title("L2 Predictor Positive Control: Synthetic Perfect Signal")
+06_Code/scripts/l2/run_l2_positive_control.py:185:    firing_epochs = synthetic_firing_epochs(grokking_epochs)
+06_Code/scripts/l2/run_l2_positive_control.py:204:    print("L2 positive control")
+06_Code/scripts/l2/run_l2_positive_control.py:216:        print("ERROR: positive control failed the Validity Gate.", file=sys.stderr)
+06_Code/scripts/l2/run_l2_negative_control.py:1:"""L2 predictor negative control — constant early firing through the evaluation pipeline.
+06_Code/scripts/l2/run_l2_negative_control.py:15:    python 06_Code/scripts/l2/run_l2_negative_control.py
+06_Code/scripts/l2/run_l2_negative_control.py:18:    l2_negative_control_results.json
+06_Code/scripts/l2/run_l2_negative_control.py:19:    l2_negative_control_plot.png
+06_Code/scripts/l2/run_l2_negative_control.py:51:JSON_PATH = RESULTS_DIR / "l2_negative_control_results.json"
+06_Code/scripts/l2/run_l2_negative_control.py:52:PLOT_PATH = RESULTS_DIR / "l2_negative_control_plot.png"
+06_Code/scripts/l2/run_l2_negative_control.py:112:            "L2 negative control: synthetic constant P_i = [280]*5 against "
+06_Code/scripts/l2/run_l2_negative_control.py:117:        "synthetic_firing_epochs": list(firing_epochs),
+06_Code/scripts/l2/run_l2_negative_control.py:153:    ax.plot(xs, 0.5 * xs, linestyle="-", color="0.25", label=r"$y = 0.5x$ (synthetic perfect)")
+06_Code/scripts/l2/run_l2_negative_control.py:161:        label=r"Synthetic $P_i = 280$ (constant)",
+06_Code/scripts/l2/run_l2_negative_control.py:200:    ax.set_title("L2 Predictor Negative Control: Constant Epoch Signal")
+06_Code/scripts/l2/run_l2_negative_control.py:240:    print("L2 negative control")
+06_Code/scripts/l2/run_l2_negative_control.py:251:    # Negative control success = gate FAIL and SI exactly 0.0 (JSON float, not null).
+06_Code/scripts/l2/run_l2_negative_control.py:253:        print("ERROR: negative control unexpectedly passed the Validity Gate.", file=sys.stderr)
+Binary file 06_Code/scripts/__pycache__/analyze_nanda_unified.cpython-312.pyc matches
+Binary file 06_Code/scripts/__pycache__/run_control_experiment.cpython-312.pyc matches
+06_Code/scripts/run_control_experiment.py:2:Synthetic control experiment — 17 engineered Superiority Index signals.
+06_Code/scripts/run_control_experiment.py:56:# Evaluation pipeline for a synthetic metric signal
+06_Code/scripts/run_control_experiment.py:301:            "17 synthetic Superiority Index signals: "
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-310.pyc matches
+Binary file 06_Code/src/predictors/__pycache__/higher_mi.cpython-312.pyc matches
+06_Code/src/predictors/higher_mi.py:72:  EXACTLY (bit-for-bit) on N=500 synthetic data; the naive inclusive
+06_Code/src/predictors/higher_mi.py:244:# the dense reference implementation on N=500 synthetic data (both the
+06_Code/src/predictors/higher_mi.py:541:# Self-test -- synthetic sanity checks, re-run after switching to the
+06_Code/src/predictors/higher_mi.py:578:    # Population-signal + event-rule smoke test on synthetic data shaped
+06_Code/src/predictors/higher_mi.py:595:    # this needs its OWN synthetic trajectory, not correct.mean(axis=1)
+06_Code/src/predictors/higher_mi.py:602:    # synthetic input, not a bug in the estimator (discovered by
+
+
+========== 5. RRENT EXPERIMENT OUTPUT INVENTORY ==========
+08_Experiments/results/l2_positive_control_results.json
+08_Experiments/results/nanda_unified/analysis/frozen_protocol_verdicts.json
+08_Experiments/results/nanda_unified/analysis/lead_fraction_all_eight_2026-11-10.json
+08_Experiments/results/nanda_unified/analysis/lead_fraction_sweep_2026-11-10.json
+08_Experiments/results/nanda_unified/analysis/predictor_events.json
+08_Experiments/results/nanda_unified/analysis/c_0.7/frozen_protocol_verdicts.json
+08_Experiments/results/nanda_unified/analysis/c_0.7/predictor_events.json
+08_Experiments/results/nanda_unified/analysis/c_0.9/frozen_protocol_verdicts.json
+08_Experiments/results/nanda_unified/analysis/c_0.9/predictor_events.json
+08_Experiments/results/nanda_unified/seed_2/weight_pca/weight_pca_signal.json
+08_Experiments/results/nanda_unified/seed_2/summary.json
+08_Experiments/results/nanda_unified/seed_2/htsr/htsr_signal.json
+08_Experiments/results/nanda_unified/seed_2/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_2/spectral/spectral_signal.json
+08_Experiments/results/nanda_unified/seed_2/higher_mi/higher_mi_signal.json
+08_Experiments/results/nanda_unified/seed_2/commutator_defect_eta1e-4/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_2/dropout/dropout_variance_signal.json
+08_Experiments/results/nanda_unified/seed_2/dropout/dropout_drc_snapshots.json
+08_Experiments/results/nanda_unified/seed_2/dropout/dropout_gap_final.json
+08_Experiments/results/nanda_unified/seed_2/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified/aggregate_commutator_defect.json
+08_Experiments/results/nanda_unified/seed_4/weight_pca/weight_pca_signal.json
+08_Experiments/results/nanda_unified/seed_4/summary.json
+08_Experiments/results/nanda_unified/seed_4/htsr/htsr_signal.json
+08_Experiments/results/nanda_unified/seed_4/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_4/spectral/spectral_signal.json
+08_Experiments/results/nanda_unified/seed_4/higher_mi/higher_mi_signal.json
+08_Experiments/results/nanda_unified/seed_4/commutator_defect_eta1e-4/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_4/dropout/dropout_variance_signal.json
+08_Experiments/results/nanda_unified/seed_4/dropout/dropout_drc_snapshots.json
+08_Experiments/results/nanda_unified/seed_4/dropout/dropout_gap_final.json
+08_Experiments/results/nanda_unified/seed_4/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified/seed_3/weight_pca/weight_pca_signal.json
+08_Experiments/results/nanda_unified/seed_3/summary.json
+08_Experiments/results/nanda_unified/seed_3/htsr/htsr_signal.json
+08_Experiments/results/nanda_unified/seed_3/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_3/spectral/spectral_signal.json
+08_Experiments/results/nanda_unified/seed_3/higher_mi/higher_mi_signal.json
+08_Experiments/results/nanda_unified/seed_3/commutator_defect_eta1e-4/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_3/dropout/dropout_variance_signal.json
+08_Experiments/results/nanda_unified/seed_3/dropout/dropout_drc_snapshots.json
+08_Experiments/results/nanda_unified/seed_3/dropout/dropout_gap_final.json
+08_Experiments/results/nanda_unified/seed_3/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified/aggregate.json
+08_Experiments/results/nanda_unified/aggregate_higher_mi.json
+08_Experiments/results/nanda_unified/seed_1/weight_pca/weight_pca_signal.json
+08_Experiments/results/nanda_unified/seed_1/summary.json
+08_Experiments/results/nanda_unified/seed_1/htsr/htsr_signal.json
+08_Experiments/results/nanda_unified/seed_1/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_1/spectral/spectral_signal.json
+08_Experiments/results/nanda_unified/seed_1/higher_mi/higher_mi_signal.json
+08_Experiments/results/nanda_unified/seed_1/commutator_defect_eta1e-4/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_1/dropout/dropout_variance_signal.json
+08_Experiments/results/nanda_unified/seed_1/dropout/dropout_drc_snapshots.json
+08_Experiments/results/nanda_unified/seed_1/dropout/dropout_gap_final.json
+08_Experiments/results/nanda_unified/seed_1/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified/reports/spike_grid_check.json
+08_Experiments/results/nanda_unified/seed_0/weight_pca/weight_pca_signal.json
+08_Experiments/results/nanda_unified/seed_0/summary.json
+08_Experiments/results/nanda_unified/seed_0/htsr/htsr_signal.json
+08_Experiments/results/nanda_unified/seed_0/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_0/spectral/spectral_signal.json
+08_Experiments/results/nanda_unified/seed_0/higher_mi/higher_mi_signal.json
+08_Experiments/results/nanda_unified/seed_0/commutator_defect_eta1e-4/commutator_defect_signal.json
+08_Experiments/results/nanda_unified/seed_0/dropout/dropout_variance_signal.json
+08_Experiments/results/nanda_unified/seed_0/dropout/dropout_drc_snapshots.json
+08_Experiments/results/nanda_unified/seed_0/dropout/dropout_gap_final.json
+08_Experiments/results/nanda_unified/seed_0/l2_norm/l2_predictor_signals.json
+08_Experiments/results/results_per_nanda_power/analysis/frozen_protocol_verdicts.json
+08_Experiments/results/results_per_nanda_power/analysis/l2_predictor_results.json
+08_Experiments/results/results_per_nanda_power/analysis/predictor_events.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.7/frozen_protocol_verdicts.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.7/predictor_events.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.7/l2_quality_summary.json
+08_Experiments/results/results_per_nanda_power/analysis/l2_quality_summary.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.9/frozen_protocol_verdicts.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.9/predictor_events.json
+08_Experiments/results/results_per_nanda_power/analysis/c_0.9/l2_quality_summary.json
+08_Experiments/results/results_per_nanda_power/analysis/spectral_quality_summary.json
+08_Experiments/results/results_per_nanda_power/dropout_verdict.json
+08_Experiments/results/results_per_nanda_power/seed_2/weight_pca/weight_pca_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/summary.json
+08_Experiments/results/results_per_nanda_power/seed_2/htsr/htsr_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/higher_mi/higher_mi_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/age/age_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/dropout/dropout_signal.json
+08_Experiments/results/results_per_nanda_power/seed_2/dropout/drc_snapshot_epochs.json
+08_Experiments/results/results_per_nanda_power/seed_2/l2_norm/l2_predictor_signals.json
+08_Experiments/results/results_per_nanda_power/seed_4/weight_pca/weight_pca_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/summary.json
+08_Experiments/results/results_per_nanda_power/seed_4/htsr/htsr_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/higher_mi/higher_mi_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/age/age_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/dropout/dropout_signal.json
+08_Experiments/results/results_per_nanda_power/seed_4/dropout/drc_snapshot_epochs.json
+08_Experiments/results/results_per_nanda_power/seed_4/l2_norm/l2_predictor_signals.json
+08_Experiments/results/results_per_nanda_power/seed_3/weight_pca/weight_pca_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/summary.json
+08_Experiments/results/results_per_nanda_power/seed_3/htsr/htsr_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/higher_mi/higher_mi_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/age/age_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/dropout/dropout_signal.json
+08_Experiments/results/results_per_nanda_power/seed_3/dropout/drc_snapshot_epochs.json
+08_Experiments/results/results_per_nanda_power/seed_3/l2_norm/l2_predictor_signals.json
+08_Experiments/results/results_per_nanda_power/spectral/spectral_summary.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_2/spectral_signal.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_2/spectral_trigger.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_2/spectral_reference_learning_curve.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_4/spectral_signal.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_4/spectral_trigger.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_4/spectral_reference_learning_curve.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_3/spectral_signal.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_3/spectral_trigger.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_3/spectral_reference_learning_curve.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_1/spectral_signal.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_1/spectral_trigger.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_1/spectral_reference_learning_curve.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_0/spectral_signal.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_0/spectral_trigger.json
+08_Experiments/results/results_per_nanda_power/spectral/seed_0/spectral_reference_learning_curve.json
+08_Experiments/results/results_per_nanda_power/aggregate.json
+08_Experiments/results/results_per_nanda_power/aggregate_higher_mi.json
+08_Experiments/results/results_per_nanda_power/seed_1/weight_pca/weight_pca_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/summary.json
+08_Experiments/results/results_per_nanda_power/seed_1/htsr/htsr_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/higher_mi/higher_mi_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/age/age_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/dropout/dropout_signal.json
+08_Experiments/results/results_per_nanda_power/seed_1/dropout/drc_snapshot_epochs.json
+08_Experiments/results/results_per_nanda_power/seed_1/l2_norm/l2_predictor_signals.json
+08_Experiments/results/results_per_nanda_power/seed_0/weight_pca/weight_pca_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/summary.json
+08_Experiments/results/results_per_nanda_power/seed_0/htsr/htsr_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/commutator_defect/commutator_defect_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/higher_mi/higher_mi_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/age/age_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/dropout/dropout_signal.json
+08_Experiments/results/results_per_nanda_power/seed_0/dropout/drc_snapshot_epochs.json
+08_Experiments/results/results_per_nanda_power/seed_0/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified_lambda0/seed_2/summary.json
+08_Experiments/results/nanda_unified_lambda0/seed_2/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified_lambda0/seed_4/summary.json
+08_Experiments/results/nanda_unified_lambda0/seed_4/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified_lambda0/seed_3/summary.json
+08_Experiments/results/nanda_unified_lambda0/seed_3/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified_lambda0/aggregate.json
+08_Experiments/results/nanda_unified_lambda0/seed_1/summary.json
+08_Experiments/results/nanda_unified_lambda0/seed_1/l2_norm/l2_predictor_signals.json
+08_Experiments/results/nanda_unified_lambda0/seed_0/summary.json
+08_Experiments/results/nanda_unified_lambda0/seed_0/l2_norm/l2_predictor_signals.json
+08_Experiments/results/l2_negative_control_results.json
+08_Experiments/results/dropout_salah_yevick/aggregate.json
+08_Experiments/results/dropout_salah_yevick/seed_0/summary.json
+08_Experiments/results/dropout_salah_yevick/seed_0/dropout/dropout_signal.json
+
+
+========== 6. REPOSITORY STATUS ==========
+?? verification_audit.sh
+?? verification_audit.sh.save
+?? verification_audit_20261125_111500.txt
+5e80017b9c715173013b482e205ed1b0bd297b1f
