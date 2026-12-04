@@ -3683,5 +3683,35 @@
     "mtime": 1795585520.614085,
     "ast_hash": "b5f60a41c42b5f5d3bd76cfe75305909",
     "semantic_hash": ""
+  },
+  "04_Literature/2405.12755v2.pdf": {
+    "mtime": 1796167305.2997143,
+    "ast_hash": "b79c077856d3de58522e0bbb7d5fbecd",
+    "semantic_hash": ""
+  },
+  "04_Literature/2509.17738.pdf": {
+    "mtime": 1796167547.8367066,
+    "ast_hash": "4e61212a91894f1a24acae8ae7433a58",
+    "semantic_hash": ""
+  },
+  "04_Literature/2602.02859v1.pdf": {
+    "mtime": 1796167335.4515269,
+    "ast_hash": "07bdcc1c34ffa9b5183a8a2f8dbf2aab",
+    "semantic_hash": ""
+  },
+  "04_Literature/2602.16967.pdf": {
+    "mtime": 1796167532.0374372,
+    "ast_hash": "c2422923e2f64a2feb8d208c790ffd36",
+    "semantic_hash": ""
+  },
+  "04_Literature/2604.13123.pdf": {
+    "mtime": 1796167543.414559,
+    "ast_hash": "88e30abddc33445dd129adb6b50792d5",
+    "semantic_hash": ""
+  },
+  "04_Literature/2604.20923.pdf": {
+    "mtime": 1796167534.867905,
+    "ast_hash": "530f7feef7518f96b37f2ea98ac149fd",
+    "semantic_hash": ""
   }
 }
