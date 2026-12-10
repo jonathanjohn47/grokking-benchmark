@@ -1,0 +1,68 @@
+{
+  "n_seeds": 5,
+  "epochs": 3000,
+  "config": "../../.gemini/antigravity/brain/d7dfb058-ed05-4d82-a17e-7632fe1c0a0f/scratch/dropout_salah_yevick_lambda0.yaml",
+  "paper": "Salah & Yevick, arXiv:2507.11645",
+  "seeds": [
+    {
+      "seed": 0,
+      "epochs": 3000,
+      "modulus": 53,
+      "architecture": "mlp_two_layer",
+      "grok_epoch": null,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.0,
+      "dropout_variance_peak_epoch": 1,
+      "dropout_variance_peak_value": 1.2410987702789983e-05,
+      "wall_time_sec": 2176.7
+    },
+    {
+      "seed": 1,
+      "epochs": 3000,
+      "modulus": 53,
+      "architecture": "mlp_two_layer",
+      "grok_epoch": null,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.0,
+      "dropout_variance_peak_epoch": 0,
+      "dropout_variance_peak_value": 9.750383100517977e-06,
+      "wall_time_sec": 2281.0
+    },
+    {
+      "seed": 2,
+      "epochs": 3000,
+      "modulus": 53,
+      "architecture": "mlp_two_layer",
+      "grok_epoch": null,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.0,
+      "dropout_variance_peak_epoch": 0,
+      "dropout_variance_peak_value": 1.2068945428755967e-05,
+      "wall_time_sec": 2111.1
+    },
+    {
+      "seed": 3,
+      "epochs": 3000,
+      "modulus": 53,
+      "architecture": "mlp_two_layer",
+      "grok_epoch": null,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.0,
+      "dropout_variance_peak_epoch": 1,
+      "dropout_variance_peak_value": 1.0359341953622675e-05,
+      "wall_time_sec": 2105.8
+    },
+    {
+      "seed": 4,
+      "epochs": 3000,
+      "modulus": 53,
+      "architecture": "mlp_two_layer",
+      "grok_epoch": null,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.0,
+      "dropout_variance_peak_epoch": 1,
+      "dropout_variance_peak_value": 8.620762148402375e-06,
+      "wall_time_sec": 2149.3
+    }
+  ]
+}

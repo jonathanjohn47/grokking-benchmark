@@ -1,0 +1,287 @@
+========================================================================
+NANDA-UNIFIED BENCHMARK RUNNER   (Transformer substrate)
+========================================================================
+config     : /Users/jonathanjohn/Documents/grokking-benchmark/06_Code/configs/nanda_unified_lambda0.yaml
+output_dir : /Users/jonathanjohn/Documents/grokking-benchmark/08_Experiments/results/lambda0_benchmark
+device     : mps
+task       : (a + b) mod 113   '=' token id 113   vocab 114
+model      : 4-head, d_model=128, Nanda randn/sqrt init, W_O, causal mask, warmup 10
+optimiser  : AdamW lr=0.001 betas=(0.9, 0.98) weight_decay=0.0
+run        : seeds=5  epochs=10000  full-batch=3830
+grok thr.  : [0.99, 0.9, 0.95] (primary 0.99)
+predictors : ['age', 'commutator_defect', 'higher_mi', 'htsr', 'l2', 'spectral', 'weight_pca']
+checkpoints: init, then every 100 (Nanda save_every), plus model_epoch_10000.pt after the final step; evaluate every 100
+note       : Dropout signal is isolated (scripts/dropout/train_dropout_salah_yevick.py); not measured here.
+========================================================================
+[seed 0] epoch      0/10000  train_acc=0.0091  test_acc=0.0087  sum_w2=1783.4  elapsed=     8.595s  d250=   8.595s
+[seed 0] epoch    250/10000  train_acc=1.0000  test_acc=0.0499  sum_w2=4353.6  elapsed=    76.897s  d250=  68.302s
+[seed 0] epoch    500/10000  train_acc=1.0000  test_acc=0.0549  sum_w2=4656.7  elapsed=   140.669s  d250=  63.771s
+[seed 0] epoch    750/10000  train_acc=1.0000  test_acc=0.0578  sum_w2=4892.1  elapsed=   198.077s  d250=  57.408s
+[seed 0] epoch   1000/10000  train_acc=1.0000  test_acc=0.0586  sum_w2=5093.7  elapsed=   253.662s  d250=  55.585s
+[seed 0] epoch   1250/10000  train_acc=1.0000  test_acc=0.0632  sum_w2=5162.0  elapsed=   310.097s  d250=  56.435s
+[seed 0] epoch   1500/10000  train_acc=1.0000  test_acc=0.0547  sum_w2=5522.7  elapsed=   365.453s  d250=  55.356s
+[seed 0] epoch   1750/10000  train_acc=1.0000  test_acc=0.0586  sum_w2=5561.6  elapsed=   420.642s  d250=  55.189s
+[seed 0] epoch   2000/10000  train_acc=1.0000  test_acc=0.0595  sum_w2=5562.9  elapsed=   457.053s  d250=  36.411s
+[seed 0] epoch   2250/10000  train_acc=1.0000  test_acc=0.0602  sum_w2=5564.1  elapsed=   491.045s  d250=  33.992s
+[seed 0] epoch   2500/10000  train_acc=1.0000  test_acc=0.0624  sum_w2=5570.9  elapsed=   524.990s  d250=  33.945s
+[seed 0] epoch   2750/10000  train_acc=1.0000  test_acc=0.0522  sum_w2=5687.6  elapsed=   559.048s  d250=  34.058s
+[seed 0] epoch   3000/10000  train_acc=1.0000  test_acc=0.0605  sum_w2=5696.3  elapsed=   592.633s  d250=  33.586s
+[seed 0] epoch   3250/10000  train_acc=1.0000  test_acc=0.0606  sum_w2=5697.1  elapsed=   626.772s  d250=  34.138s
+[seed 0] epoch   3500/10000  train_acc=1.0000  test_acc=0.0618  sum_w2=5698.3  elapsed=   660.625s  d250=  33.853s
+[seed 0] epoch   3750/10000  train_acc=1.0000  test_acc=0.0631  sum_w2=5696.2  elapsed=   694.558s  d250=  33.933s
+[seed 0] epoch   4000/10000  train_acc=1.0000  test_acc=0.0604  sum_w2=5732.7  elapsed=   728.482s  d250=  33.924s
+[seed 0] epoch   4250/10000  train_acc=1.0000  test_acc=0.0639  sum_w2=5851.9  elapsed=   762.164s  d250=  33.682s
+[seed 0] epoch   4500/10000  train_acc=1.0000  test_acc=0.0639  sum_w2=5852.1  elapsed=   795.581s  d250=  33.417s
+[seed 0] epoch   4750/10000  train_acc=1.0000  test_acc=0.0649  sum_w2=5852.4  elapsed=   829.262s  d250=  33.681s
+[seed 0] epoch   5000/10000  train_acc=1.0000  test_acc=0.0665  sum_w2=5851.4  elapsed=   862.979s  d250=  33.716s
+[seed 0] epoch   5250/10000  train_acc=1.0000  test_acc=0.0634  sum_w2=5862.2  elapsed=   897.178s  d250=  34.200s
+[seed 0] epoch   5500/10000  train_acc=0.9854  test_acc=0.0607  sum_w2=5971.6  elapsed=   930.938s  d250=  33.760s
+[seed 0] epoch   5750/10000  train_acc=1.0000  test_acc=0.0644  sum_w2=5943.2  elapsed=   964.389s  d250=  33.450s
+[seed 0] epoch   6000/10000  train_acc=1.0000  test_acc=0.0658  sum_w2=5943.5  elapsed=   997.986s  d250=  33.597s
+[seed 0] epoch   6250/10000  train_acc=1.0000  test_acc=0.0663  sum_w2=5943.4  elapsed=  1031.768s  d250=  33.783s
+[seed 0] epoch   6500/10000  train_acc=1.0000  test_acc=0.0678  sum_w2=5937.9  elapsed=  1065.757s  d250=  33.988s
+[seed 0] epoch   6750/10000  train_acc=1.0000  test_acc=0.0637  sum_w2=5983.0  elapsed=  1100.618s  d250=  34.861s
+[seed 0] epoch   7000/10000  train_acc=1.0000  test_acc=0.0573  sum_w2=6060.0  elapsed=  1134.633s  d250=  34.014s
+[seed 0] epoch   7250/10000  train_acc=1.0000  test_acc=0.0588  sum_w2=6059.9  elapsed=  1168.047s  d250=  33.414s
+[seed 0] epoch   7500/10000  train_acc=1.0000  test_acc=0.0601  sum_w2=6059.7  elapsed=  1201.535s  d250=  33.489s
+[seed 0] epoch   7750/10000  train_acc=1.0000  test_acc=0.0620  sum_w2=6058.0  elapsed=  1235.176s  d250=  33.640s
+[seed 0] epoch   8000/10000  train_acc=1.0000  test_acc=0.0652  sum_w2=6061.8  elapsed=  1268.811s  d250=  33.635s
+[seed 0] epoch   8250/10000  train_acc=1.0000  test_acc=0.0537  sum_w2=6144.6  elapsed=  1302.516s  d250=  33.706s
+[seed 0] epoch   8500/10000  train_acc=1.0000  test_acc=0.0659  sum_w2=6180.9  elapsed=  1335.661s  d250=  33.144s
+[seed 0] epoch   8750/10000  train_acc=1.0000  test_acc=0.0675  sum_w2=6180.9  elapsed=  1368.969s  d250=  33.309s
+[seed 0] epoch   9000/10000  train_acc=1.0000  test_acc=0.0668  sum_w2=6180.6  elapsed=  1402.380s  d250=  33.411s
+[seed 0] epoch   9250/10000  train_acc=1.0000  test_acc=0.0673  sum_w2=6179.4  elapsed=  1435.989s  d250=  33.609s
+[seed 0] epoch   9500/10000  train_acc=1.0000  test_acc=0.0574  sum_w2=6209.2  elapsed=  1470.000s  d250=  34.011s
+[seed 0] epoch   9750/10000  train_acc=1.0000  test_acc=0.0681  sum_w2=6322.1  elapsed=  1503.230s  d250=  33.229s
+[seed 0] epoch   9999/10000  train_acc=1.0000  test_acc=0.0690  sum_w2=6322.1  elapsed=  1536.090s  d250=  32.860s
+[seed 0] done in 1536.1s  grok_epoch=None  final_test_acc=0.0690
+[seed 0] age, commutator_defect, higher_mi, htsr, spectral, weight_pca recomputed from 101 of 101 saved checkpoints (eval_every=100, no retrain)
+[seed 1] epoch      0/10000  train_acc=0.0104  test_acc=0.0089  sum_w2=1787.1  elapsed=     0.190s  d250=   0.190s
+[seed 1] epoch    250/10000  train_acc=1.0000  test_acc=0.0167  sum_w2=4367.8  elapsed=    34.316s  d250=  34.125s
+[seed 1] epoch    500/10000  train_acc=1.0000  test_acc=0.0172  sum_w2=4673.1  elapsed=    68.456s  d250=  34.140s
+[seed 1] epoch    750/10000  train_acc=1.0000  test_acc=0.0175  sum_w2=4910.7  elapsed=   102.591s  d250=  34.135s
+[seed 1] epoch   1000/10000  train_acc=1.0000  test_acc=0.0176  sum_w2=5115.3  elapsed=   136.783s  d250=  34.193s
+[seed 1] epoch   1250/10000  train_acc=1.0000  test_acc=0.0185  sum_w2=5186.2  elapsed=   170.910s  d250=  34.127s
+[seed 1] epoch   1500/10000  train_acc=1.0000  test_acc=0.0166  sum_w2=5533.7  elapsed=   205.116s  d250=  34.206s
+[seed 1] epoch   1750/10000  train_acc=1.0000  test_acc=0.0210  sum_w2=5548.3  elapsed=   238.911s  d250=  33.795s
+[seed 1] epoch   2000/10000  train_acc=1.0000  test_acc=0.0209  sum_w2=5549.2  elapsed=   273.004s  d250=  34.094s
+[seed 1] epoch   2250/10000  train_acc=1.0000  test_acc=0.0217  sum_w2=5551.2  elapsed=   307.646s  d250=  34.642s
+[seed 1] epoch   2500/10000  train_acc=1.0000  test_acc=0.0215  sum_w2=5552.7  elapsed=   341.837s  d250=  34.191s
+[seed 1] epoch   2750/10000  train_acc=1.0000  test_acc=0.0194  sum_w2=5599.4  elapsed=   376.080s  d250=  34.243s
+[seed 1] epoch   3000/10000  train_acc=1.0000  test_acc=0.0210  sum_w2=5732.2  elapsed=   410.164s  d250=  34.084s
+[seed 1] epoch   3250/10000  train_acc=1.0000  test_acc=0.0210  sum_w2=5732.5  elapsed=   444.123s  d250=  33.959s
+[seed 1] epoch   3500/10000  train_acc=1.0000  test_acc=0.0209  sum_w2=5732.9  elapsed=   478.340s  d250=  34.217s
+[seed 1] epoch   3750/10000  train_acc=1.0000  test_acc=0.0205  sum_w2=5732.1  elapsed=   512.468s  d250=  34.127s
+[seed 1] epoch   4000/10000  train_acc=1.0000  test_acc=0.0206  sum_w2=5747.9  elapsed=   546.730s  d250=  34.262s
+[seed 1] epoch   4250/10000  train_acc=1.0000  test_acc=0.0215  sum_w2=5869.1  elapsed=   580.808s  d250=  34.079s
+[seed 1] epoch   4500/10000  train_acc=1.0000  test_acc=0.0218  sum_w2=5868.9  elapsed=   616.039s  d250=  35.231s
+[seed 1] epoch   4750/10000  train_acc=1.0000  test_acc=0.0213  sum_w2=5869.0  elapsed=   652.551s  d250=  36.512s
+[seed 1] epoch   5000/10000  train_acc=1.0000  test_acc=0.0213  sum_w2=5868.1  elapsed=   687.534s  d250=  34.983s
+[seed 1] epoch   5250/10000  train_acc=1.0000  test_acc=0.0226  sum_w2=5873.9  elapsed=   724.868s  d250=  37.334s
+[seed 1] epoch   5500/10000  train_acc=1.0000  test_acc=0.0171  sum_w2=5968.2  elapsed=   763.387s  d250=  38.519s
+[seed 1] epoch   5750/10000  train_acc=1.0000  test_acc=0.0198  sum_w2=5941.0  elapsed=   798.719s  d250=  35.332s
+[seed 1] epoch   6000/10000  train_acc=1.0000  test_acc=0.0198  sum_w2=5940.9  elapsed=   836.153s  d250=  37.434s
+[seed 1] epoch   6250/10000  train_acc=1.0000  test_acc=0.0199  sum_w2=5940.9  elapsed=   872.417s  d250=  36.264s
+[seed 1] epoch   6500/10000  train_acc=1.0000  test_acc=0.0208  sum_w2=5936.4  elapsed=   911.785s  d250=  39.368s
+[seed 1] epoch   6750/10000  train_acc=1.0000  test_acc=0.0195  sum_w2=5952.4  elapsed=   949.359s  d250=  37.574s
+[seed 1] epoch   7000/10000  train_acc=1.0000  test_acc=0.0206  sum_w2=6101.5  elapsed=   986.931s  d250=  37.572s
+[seed 1] epoch   7250/10000  train_acc=1.0000  test_acc=0.0200  sum_w2=6102.0  elapsed=  1023.262s  d250=  36.331s
+[seed 1] epoch   7500/10000  train_acc=1.0000  test_acc=0.0204  sum_w2=6102.1  elapsed=  1059.871s  d250=  36.609s
+[seed 1] epoch   7750/10000  train_acc=1.0000  test_acc=0.0201  sum_w2=6101.4  elapsed=  1095.793s  d250=  35.922s
+[seed 1] epoch   8000/10000  train_acc=1.0000  test_acc=0.0199  sum_w2=6105.5  elapsed=  1131.938s  d250=  36.144s
+[seed 1] epoch   8250/10000  train_acc=1.0000  test_acc=0.0191  sum_w2=6171.4  elapsed=  1169.841s  d250=  37.904s
+[seed 1] epoch   8500/10000  train_acc=1.0000  test_acc=0.0199  sum_w2=6206.5  elapsed=  1207.893s  d250=  38.051s
+[seed 1] epoch   8750/10000  train_acc=1.0000  test_acc=0.0202  sum_w2=6206.2  elapsed=  1245.291s  d250=  37.399s
+[seed 1] epoch   9000/10000  train_acc=1.0000  test_acc=0.0204  sum_w2=6205.7  elapsed=  1283.049s  d250=  37.758s
+[seed 1] epoch   9250/10000  train_acc=1.0000  test_acc=0.0211  sum_w2=6202.3  elapsed=  1321.010s  d250=  37.961s
+[seed 1] epoch   9500/10000  train_acc=1.0000  test_acc=0.0201  sum_w2=6214.8  elapsed=  1359.847s  d250=  38.837s
+[seed 1] epoch   9750/10000  train_acc=1.0000  test_acc=0.0198  sum_w2=6331.1  elapsed=  1396.427s  d250=  36.580s
+[seed 1] epoch   9999/10000  train_acc=1.0000  test_acc=0.0204  sum_w2=6331.4  elapsed=  1432.467s  d250=  36.040s
+[seed 1] done in 1432.5s  grok_epoch=None  final_test_acc=0.0204
+[seed 1] age, commutator_defect, higher_mi, htsr, spectral, weight_pca recomputed from 101 of 101 saved checkpoints (eval_every=100, no retrain)
+[seed 2] epoch      0/10000  train_acc=0.0057  test_acc=0.0089  sum_w2=1779.1  elapsed=     0.421s  d250=   0.421s
+[seed 2] epoch    250/10000  train_acc=1.0000  test_acc=0.0687  sum_w2=4313.1  elapsed=    37.335s  d250=  36.913s
+[seed 2] epoch    500/10000  train_acc=1.0000  test_acc=0.0732  sum_w2=4606.5  elapsed=    74.660s  d250=  37.325s
+[seed 2] epoch    750/10000  train_acc=1.0000  test_acc=0.0754  sum_w2=4835.5  elapsed=   110.717s  d250=  36.057s
+[seed 2] epoch   1000/10000  train_acc=1.0000  test_acc=0.0775  sum_w2=5033.4  elapsed=   147.340s  d250=  36.622s
+[seed 2] epoch   1250/10000  train_acc=1.0000  test_acc=0.0830  sum_w2=5099.4  elapsed=   185.861s  d250=  38.521s
+[seed 2] epoch   1500/10000  train_acc=0.9817  test_acc=0.0652  sum_w2=5433.3  elapsed=   223.556s  d250=  37.696s
+[seed 2] epoch   1750/10000  train_acc=1.0000  test_acc=0.0732  sum_w2=5430.2  elapsed=   260.158s  d250=  36.602s
+[seed 2] epoch   2000/10000  train_acc=1.0000  test_acc=0.0775  sum_w2=5431.5  elapsed=   295.681s  d250=  35.523s
+[seed 2] epoch   2250/10000  train_acc=1.0000  test_acc=0.0803  sum_w2=5433.3  elapsed=   330.983s  d250=  35.303s
+[seed 2] epoch   2500/10000  train_acc=1.0000  test_acc=0.0805  sum_w2=5441.8  elapsed=   367.111s  d250=  36.128s
+[seed 2] epoch   2750/10000  train_acc=1.0000  test_acc=0.0708  sum_w2=5564.1  elapsed=   402.521s  d250=  35.410s
+[seed 2] epoch   3000/10000  train_acc=1.0000  test_acc=0.0817  sum_w2=5599.9  elapsed=   437.531s  d250=  35.010s
+[seed 2] epoch   3250/10000  train_acc=1.0000  test_acc=0.0831  sum_w2=5600.2  elapsed=   475.479s  d250=  37.948s
+[seed 2] epoch   3500/10000  train_acc=1.0000  test_acc=0.0846  sum_w2=5600.6  elapsed=   511.503s  d250=  36.023s
+[seed 2] epoch   3750/10000  train_acc=1.0000  test_acc=0.0859  sum_w2=5599.7  elapsed=   550.783s  d250=  39.280s
+[seed 2] epoch   4000/10000  train_acc=1.0000  test_acc=0.0801  sum_w2=5636.4  elapsed=   589.779s  d250=  38.996s
+[seed 2] epoch   4250/10000  train_acc=1.0000  test_acc=0.0829  sum_w2=5766.5  elapsed=   624.968s  d250=  35.189s
+[seed 2] epoch   4500/10000  train_acc=1.0000  test_acc=0.0840  sum_w2=5766.7  elapsed=   660.443s  d250=  35.475s
+[seed 2] epoch   4750/10000  train_acc=1.0000  test_acc=0.0841  sum_w2=5767.0  elapsed=   696.712s  d250=  36.269s
+[seed 2] epoch   5000/10000  train_acc=1.0000  test_acc=0.0856  sum_w2=5766.6  elapsed=   733.624s  d250=  36.912s
+[seed 2] epoch   5250/10000  train_acc=1.0000  test_acc=0.0838  sum_w2=5776.3  elapsed=   769.846s  d250=  36.222s
+[seed 2] epoch   5500/10000  train_acc=0.9799  test_acc=0.0772  sum_w2=5892.2  elapsed=   805.638s  d250=  35.792s
+[seed 2] epoch   5750/10000  train_acc=1.0000  test_acc=0.0780  sum_w2=5859.1  elapsed=   840.707s  d250=  35.069s
+[seed 2] epoch   6000/10000  train_acc=1.0000  test_acc=0.0780  sum_w2=5859.1  elapsed=   879.517s  d250=  38.810s
+[seed 2] epoch   6250/10000  train_acc=1.0000  test_acc=0.0797  sum_w2=5859.0  elapsed=   916.662s  d250=  37.145s
+[seed 2] epoch   6500/10000  train_acc=1.0000  test_acc=0.0819  sum_w2=5855.5  elapsed=   955.020s  d250=  38.357s
+[seed 2] epoch   6750/10000  train_acc=1.0000  test_acc=0.0798  sum_w2=5891.7  elapsed=   993.946s  d250=  38.927s
+[seed 2] epoch   7000/10000  train_acc=1.0000  test_acc=0.0794  sum_w2=5960.7  elapsed=  1032.436s  d250=  38.490s
+[seed 2] epoch   7250/10000  train_acc=1.0000  test_acc=0.0798  sum_w2=5961.0  elapsed=  1070.360s  d250=  37.924s
+[seed 2] epoch   7500/10000  train_acc=1.0000  test_acc=0.0801  sum_w2=5961.3  elapsed=  1108.793s  d250=  38.434s
+[seed 2] epoch   7750/10000  train_acc=1.0000  test_acc=0.0828  sum_w2=5960.1  elapsed=  1147.734s  d250=  38.941s
+[seed 2] epoch   8000/10000  train_acc=1.0000  test_acc=0.0820  sum_w2=5970.8  elapsed=  1185.905s  d250=  38.171s
+[seed 2] epoch   8250/10000  train_acc=0.9822  test_acc=0.0879  sum_w2=6069.2  elapsed=  1222.078s  d250=  36.172s
+[seed 2] epoch   8500/10000  train_acc=1.0000  test_acc=0.0798  sum_w2=6053.5  elapsed=  1257.732s  d250=  35.654s
+[seed 2] epoch   8750/10000  train_acc=1.0000  test_acc=0.0807  sum_w2=6053.5  elapsed=  1293.590s  d250=  35.859s
+[seed 2] epoch   9000/10000  train_acc=1.0000  test_acc=0.0826  sum_w2=6053.8  elapsed=  1331.142s  d250=  37.551s
+[seed 2] epoch   9250/10000  train_acc=1.0000  test_acc=0.0826  sum_w2=6047.7  elapsed=  1369.122s  d250=  37.980s
+[seed 2] epoch   9500/10000  train_acc=1.0000  test_acc=0.0786  sum_w2=5992.2  elapsed=  1405.418s  d250=  36.296s
+[seed 2] epoch   9750/10000  train_acc=1.0000  test_acc=0.0830  sum_w2=6014.3  elapsed=  1440.755s  d250=  35.337s
+[seed 2] epoch   9999/10000  train_acc=1.0000  test_acc=0.0866  sum_w2=6114.7  elapsed=  1476.103s  d250=  35.348s
+[seed 2] done in 1476.1s  grok_epoch=None  final_test_acc=0.0866
+[seed 2] age, commutator_defect, higher_mi, htsr, spectral, weight_pca recomputed from 101 of 101 saved checkpoints (eval_every=100, no retrain)
+[seed 3] epoch      0/10000  train_acc=0.0078  test_acc=0.0074  sum_w2=1774.7  elapsed=     0.273s  d250=   0.273s
+[seed 3] epoch    250/10000  train_acc=1.0000  test_acc=0.1911  sum_w2=4320.3  elapsed=    34.565s  d250=  34.292s
+[seed 3] epoch    500/10000  train_acc=1.0000  test_acc=0.2039  sum_w2=4613.2  elapsed=    69.004s  d250=  34.439s
+[seed 3] epoch    750/10000  train_acc=1.0000  test_acc=0.2113  sum_w2=4839.4  elapsed=   103.601s  d250=  34.598s
+[seed 3] epoch   1000/10000  train_acc=1.0000  test_acc=0.2145  sum_w2=5035.0  elapsed=   138.320s  d250=  34.718s
+[seed 3] epoch   1250/10000  train_acc=1.0000  test_acc=0.2254  sum_w2=5108.3  elapsed=   173.059s  d250=  34.739s
+[seed 3] epoch   1500/10000  train_acc=0.9948  test_acc=0.1826  sum_w2=5447.3  elapsed=   207.890s  d250=  34.831s
+[seed 3] epoch   1750/10000  train_acc=1.0000  test_acc=0.2063  sum_w2=5454.4  elapsed=   242.437s  d250=  34.547s
+[seed 3] epoch   2000/10000  train_acc=1.0000  test_acc=0.2114  sum_w2=5454.9  elapsed=   277.150s  d250=  34.713s
+[seed 3] epoch   2250/10000  train_acc=1.0000  test_acc=0.2156  sum_w2=5455.3  elapsed=   311.688s  d250=  34.539s
+[seed 3] epoch   2500/10000  train_acc=1.0000  test_acc=0.2187  sum_w2=5472.6  elapsed=   346.199s  d250=  34.511s
+[seed 3] epoch   2750/10000  train_acc=0.9950  test_acc=0.1820  sum_w2=5592.5  elapsed=   380.609s  d250=  34.409s
+[seed 3] epoch   3000/10000  train_acc=1.0000  test_acc=0.1985  sum_w2=5587.3  elapsed=   414.781s  d250=  34.172s
+[seed 3] epoch   3250/10000  train_acc=1.0000  test_acc=0.2045  sum_w2=5587.7  elapsed=   449.641s  d250=  34.860s
+[seed 3] epoch   3500/10000  train_acc=1.0000  test_acc=0.2115  sum_w2=5587.8  elapsed=   484.135s  d250=  34.494s
+[seed 3] epoch   3750/10000  train_acc=1.0000  test_acc=0.2159  sum_w2=5591.8  elapsed=   518.520s  d250=  34.386s
+[seed 3] epoch   4000/10000  train_acc=1.0000  test_acc=0.1966  sum_w2=5689.1  elapsed=   553.201s  d250=  34.680s
+[seed 3] epoch   4250/10000  train_acc=1.0000  test_acc=0.2087  sum_w2=5739.5  elapsed=   587.292s  d250=  34.092s
+[seed 3] epoch   4500/10000  train_acc=1.0000  test_acc=0.2112  sum_w2=5739.6  elapsed=   621.510s  d250=  34.218s
+[seed 3] epoch   4750/10000  train_acc=1.0000  test_acc=0.2155  sum_w2=5739.4  elapsed=   655.743s  d250=  34.233s
+[seed 3] epoch   5000/10000  train_acc=1.0000  test_acc=0.2187  sum_w2=5738.9  elapsed=   690.031s  d250=  34.287s
+[seed 3] epoch   5250/10000  train_acc=1.0000  test_acc=0.2072  sum_w2=5777.1  elapsed=   724.323s  d250=  34.292s
+[seed 3] epoch   5500/10000  train_acc=1.0000  test_acc=0.2005  sum_w2=5874.4  elapsed=   758.362s  d250=  34.039s
+[seed 3] epoch   5750/10000  train_acc=1.0000  test_acc=0.2040  sum_w2=5874.4  elapsed=   792.341s  d250=  33.980s
+[seed 3] epoch   6000/10000  train_acc=1.0000  test_acc=0.2076  sum_w2=5874.3  elapsed=   826.490s  d250=  34.148s
+[seed 3] epoch   6250/10000  train_acc=1.0000  test_acc=0.2102  sum_w2=5873.0  elapsed=   860.568s  d250=  34.078s
+[seed 3] epoch   6500/10000  train_acc=1.0000  test_acc=0.2109  sum_w2=5886.7  elapsed=   894.816s  d250=  34.248s
+[seed 3] epoch   6750/10000  train_acc=0.9990  test_acc=0.1747  sum_w2=5939.4  elapsed=   928.841s  d250=  34.025s
+[seed 3] epoch   7000/10000  train_acc=1.0000  test_acc=0.1829  sum_w2=5938.1  elapsed=   962.820s  d250=  33.979s
+[seed 3] epoch   7250/10000  train_acc=1.0000  test_acc=0.1875  sum_w2=5938.3  elapsed=   996.961s  d250=  34.141s
+[seed 3] epoch   7500/10000  train_acc=1.0000  test_acc=0.1923  sum_w2=5937.8  elapsed=  1031.786s  d250=  34.824s
+[seed 3] epoch   7750/10000  train_acc=1.0000  test_acc=0.1963  sum_w2=5932.2  elapsed=  1065.974s  d250=  34.188s
+[seed 3] epoch   8000/10000  train_acc=1.0000  test_acc=0.1997  sum_w2=5986.2  elapsed=  1100.294s  d250=  34.320s
+[seed 3] epoch   8250/10000  train_acc=1.0000  test_acc=0.1910  sum_w2=6063.0  elapsed=  1134.128s  d250=  33.833s
+[seed 3] epoch   8500/10000  train_acc=1.0000  test_acc=0.1941  sum_w2=6062.9  elapsed=  1168.201s  d250=  34.073s
+[seed 3] epoch   8750/10000  train_acc=1.0000  test_acc=0.1980  sum_w2=6062.8  elapsed=  1202.269s  d250=  34.068s
+[seed 3] epoch   9000/10000  train_acc=1.0000  test_acc=0.2010  sum_w2=6061.3  elapsed=  1236.359s  d250=  34.090s
+[seed 3] epoch   9250/10000  train_acc=1.0000  test_acc=0.2057  sum_w2=6067.2  elapsed=  1270.478s  d250=  34.119s
+[seed 3] epoch   9500/10000  train_acc=1.0000  test_acc=0.1916  sum_w2=6144.8  elapsed=  1304.549s  d250=  34.071s
+[seed 3] epoch   9750/10000  train_acc=1.0000  test_acc=0.2034  sum_w2=6187.8  elapsed=  1338.088s  d250=  33.539s
+[seed 3] epoch   9999/10000  train_acc=1.0000  test_acc=0.2071  sum_w2=6187.9  elapsed=  1371.692s  d250=  33.605s
+[seed 3] done in 1371.7s  grok_epoch=None  final_test_acc=0.2071
+[seed 3] age, commutator_defect, higher_mi, htsr, spectral, weight_pca recomputed from 101 of 101 saved checkpoints (eval_every=100, no retrain)
+[seed 4] epoch      0/10000  train_acc=0.0120  test_acc=0.0073  sum_w2=1780.5  elapsed=     0.193s  d250=   0.193s
+[seed 4] epoch    250/10000  train_acc=1.0000  test_acc=0.1309  sum_w2=4361.3  elapsed=    34.157s  d250=  33.964s
+[seed 4] epoch    500/10000  train_acc=1.0000  test_acc=0.1417  sum_w2=4653.0  elapsed=    68.162s  d250=  34.005s
+[seed 4] epoch    750/10000  train_acc=1.0000  test_acc=0.1464  sum_w2=4880.7  elapsed=   102.280s  d250=  34.117s
+[seed 4] epoch   1000/10000  train_acc=1.0000  test_acc=0.1490  sum_w2=5077.3  elapsed=   136.572s  d250=  34.292s
+[seed 4] epoch   1250/10000  train_acc=1.0000  test_acc=0.1593  sum_w2=5146.1  elapsed=   170.811s  d250=  34.239s
+[seed 4] epoch   1500/10000  train_acc=1.0000  test_acc=0.1382  sum_w2=5488.3  elapsed=   205.192s  d250=  34.381s
+[seed 4] epoch   1750/10000  train_acc=1.0000  test_acc=0.1485  sum_w2=5522.8  elapsed=   239.248s  d250=  34.056s
+[seed 4] epoch   2000/10000  train_acc=1.0000  test_acc=0.1537  sum_w2=5523.6  elapsed=   273.497s  d250=  34.249s
+[seed 4] epoch   2250/10000  train_acc=1.0000  test_acc=0.1572  sum_w2=5524.8  elapsed=   307.849s  d250=  34.352s
+[seed 4] epoch   2500/10000  train_acc=1.0000  test_acc=0.1625  sum_w2=5525.8  elapsed=   342.228s  d250=  34.379s
+[seed 4] epoch   2750/10000  train_acc=1.0000  test_acc=0.1419  sum_w2=5599.0  elapsed=   376.601s  d250=  34.373s
+[seed 4] epoch   3000/10000  train_acc=1.0000  test_acc=0.1483  sum_w2=5699.2  elapsed=   410.748s  d250=  34.147s
+[seed 4] epoch   3250/10000  train_acc=1.0000  test_acc=0.1524  sum_w2=5699.2  elapsed=   447.338s  d250=  36.590s
+[seed 4] epoch   3500/10000  train_acc=1.0000  test_acc=0.1559  sum_w2=5699.1  elapsed=   482.741s  d250=  35.402s
+[seed 4] epoch   3750/10000  train_acc=1.0000  test_acc=0.1603  sum_w2=5697.7  elapsed=   517.334s  d250=  34.594s
+[seed 4] epoch   4000/10000  train_acc=1.0000  test_acc=0.1457  sum_w2=5728.8  elapsed=   551.916s  d250=  34.582s
+[seed 4] epoch   4250/10000  train_acc=1.0000  test_acc=0.1448  sum_w2=5828.4  elapsed=   586.207s  d250=  34.291s
+[seed 4] epoch   4500/10000  train_acc=1.0000  test_acc=0.1505  sum_w2=5827.9  elapsed=   620.966s  d250=  34.759s
+[seed 4] epoch   4750/10000  train_acc=1.0000  test_acc=0.1533  sum_w2=5827.5  elapsed=   655.492s  d250=  34.526s
+[seed 4] epoch   5000/10000  train_acc=1.0000  test_acc=0.1555  sum_w2=5826.2  elapsed=   690.050s  d250=  34.558s
+[seed 4] epoch   5250/10000  train_acc=1.0000  test_acc=0.1583  sum_w2=5824.5  elapsed=   724.625s  d250=  34.575s
+[seed 4] epoch   5500/10000  train_acc=1.0000  test_acc=0.1373  sum_w2=5889.6  elapsed=   759.327s  d250=  34.702s
+[seed 4] epoch   5750/10000  train_acc=1.0000  test_acc=0.1483  sum_w2=5961.9  elapsed=   793.451s  d250=  34.124s
+[seed 4] epoch   6000/10000  train_acc=1.0000  test_acc=0.1519  sum_w2=5962.0  elapsed=   827.622s  d250=  34.172s
+[seed 4] epoch   6250/10000  train_acc=1.0000  test_acc=0.1556  sum_w2=5961.8  elapsed=   861.973s  d250=  34.351s
+[seed 4] epoch   6500/10000  train_acc=1.0000  test_acc=0.1595  sum_w2=5960.5  elapsed=   896.304s  d250=  34.331s
+[seed 4] epoch   6750/10000  train_acc=1.0000  test_acc=0.1486  sum_w2=5983.3  elapsed=   930.594s  d250=  34.290s
+[seed 4] epoch   7000/10000  train_acc=1.0000  test_acc=0.1524  sum_w2=6100.9  elapsed=   964.822s  d250=  34.228s
+[seed 4] epoch   7250/10000  train_acc=1.0000  test_acc=0.1546  sum_w2=6101.0  elapsed=   998.729s  d250=  33.907s
+[seed 4] epoch   7500/10000  train_acc=1.0000  test_acc=0.1568  sum_w2=6101.0  elapsed=  1032.877s  d250=  34.148s
+[seed 4] epoch   7750/10000  train_acc=1.0000  test_acc=0.1584  sum_w2=6100.5  elapsed=  1067.072s  d250=  34.195s
+[seed 4] epoch   8000/10000  train_acc=1.0000  test_acc=0.1567  sum_w2=6106.5  elapsed=  1101.332s  d250=  34.260s
+[seed 4] epoch   8250/10000  train_acc=1.0000  test_acc=0.1303  sum_w2=6171.3  elapsed=  1135.483s  d250=  34.151s
+[seed 4] epoch   8500/10000  train_acc=1.0000  test_acc=0.1551  sum_w2=6240.2  elapsed=  1169.380s  d250=  33.897s
+[seed 4] epoch   8750/10000  train_acc=1.0000  test_acc=0.1574  sum_w2=6240.1  elapsed=  1203.862s  d250=  34.483s
+[seed 4] epoch   9000/10000  train_acc=1.0000  test_acc=0.1587  sum_w2=6239.9  elapsed=  1237.935s  d250=  34.073s
+[seed 4] epoch   9250/10000  train_acc=1.0000  test_acc=0.1611  sum_w2=6238.9  elapsed=  1272.003s  d250=  34.068s
+[seed 4] epoch   9500/10000  train_acc=1.0000  test_acc=0.1531  sum_w2=6249.7  elapsed=  1306.137s  d250=  34.134s
+[seed 4] epoch   9750/10000  train_acc=0.9689  test_acc=0.1350  sum_w2=6360.0  elapsed=  1340.105s  d250=  33.968s
+[seed 4] epoch   9999/10000  train_acc=1.0000  test_acc=0.1458  sum_w2=6349.8  elapsed=  1373.716s  d250=  33.612s
+[seed 4] done in 1373.8s  grok_epoch=None  final_test_acc=0.1458
+[seed 4] age, commutator_defect, higher_mi, htsr, spectral, weight_pca recomputed from 101 of 101 saved checkpoints (eval_every=100, no retrain)
+
+========================================================================
+NANDA-UNIFIED BENCHMARK - AGGREGATE  (5 seeds x 10000 epochs)
+========================================================================
+Grok epoch: no seed reached the grok threshold
+
+Grok epoch by threshold (first epoch test acc > threshold):
+  > 0.99 : mean=n/a  (0/5 seeds)  per seed=[None, None, None, None, None]
+  > 0.9  : mean=n/a  (0/5 seeds)  per seed=[None, None, None, None, None]
+  > 0.95 : mean=n/a  (0/5 seeds)  per seed=[None, None, None, None, None]
+
+L2-Norm predictor (per seed):
+  seed 0: confirmed peak P_i=1629  global peak epoch=9998  (grok=None)
+  seed 1: confirmed peak P_i=1632  global peak epoch=9999  (grok=None)
+  seed 2: confirmed peak P_i=1605  global peak epoch=9999  (grok=None)
+  seed 3: confirmed peak P_i=2826  global peak epoch=9998  (grok=None)
+  seed 4: confirmed peak P_i=1636  global peak epoch=9752  (grok=None)
+
+Spectral predictor (Canatar task-model alignment, per seed):
+  seed 0: k_90 118->105  k_90_min_epoch=900  alignment 0.2310->0.1971  alignment_max_epoch=1200  (grok=None)
+  seed 1: k_90 118->105  k_90_min_epoch=700  alignment 0.2177->0.1910  alignment_max_epoch=1300  (grok=None)
+  seed 2: k_90 117->104  k_90_min_epoch=9900  alignment 0.2373->0.3272  alignment_max_epoch=1200  (grok=None)
+  seed 3: k_90 118->105  k_90_min_epoch=9300  alignment 0.2198->0.2140  alignment_max_epoch=1200  (grok=None)
+  seed 4: k_90 117->104  k_90_min_epoch=7000  alignment 0.2283->0.3848  alignment_max_epoch=1300  (grok=None)
+
+AGE predictor (NC1 variability collapse, per seed):
+  seed 0: NC1 45.8916->17.1500  nc1_min_epoch=1200  nc1_min/grok=None  (grok=None)
+  seed 1: NC1 45.8764->14.8370  nc1_min_epoch=1200  nc1_min/grok=None  (grok=None)
+  seed 2: NC1 45.7337->13.4509  nc1_min_epoch=1200  nc1_min/grok=None  (grok=None)
+  seed 3: NC1 44.4828->15.1456  nc1_min_epoch=1200  nc1_min/grok=None  (grok=None)
+  seed 4: NC1 44.2541->12.7515  nc1_min_epoch=1200  nc1_min/grok=None  (grok=None)
+
+HTSR Alpha predictor (Martin & Mahoney power-law exponent, per seed):
+  seed 0: alpha 2.703->2.251  alpha_min_epoch=1100  alpha_min/grok=None  (grok=None)
+  seed 1: alpha 2.716->2.334  alpha_min_epoch=5100  alpha_min/grok=None  (grok=None)
+  seed 2: alpha 2.565->2.234  alpha_min_epoch=4100  alpha_min/grok=None  (grok=None)
+  seed 3: alpha 2.869->2.279  alpha_min_epoch=900  alpha_min/grok=None  (grok=None)
+  seed 4: alpha 2.724->2.223  alpha_min_epoch=1200  alpha_min/grok=None  (grok=None)
+
+Commutator Defect predictor (Xu onset, per seed):
+  seed 0: event_epoch=300  event/grok=None  eta=0.001  (grok=None)
+  seed 1: event_epoch=200  event/grok=None  eta=0.001  (grok=None)
+  seed 2: event_epoch=300  event/grok=None  eta=0.001  (grok=None)
+  seed 3: event_epoch=300  event/grok=None  eta=0.001  (grok=None)
+  seed 4: event_epoch=200  event/grok=None  eta=0.001  (grok=None)
+
+Limit-cycle check (post-grok test-acc oscillation):
+  seed 0: n/a (no grok)
+  seed 1: n/a (no grok)
+  seed 2: n/a (no grok)
+  seed 3: n/a (no grok)
+  seed 4: n/a (no grok)
+
+  => 0/5 seeds show a post-grok limit cycle
+
+Wrote /Users/jonathanjohn/Documents/grokking-benchmark/08_Experiments/results/lambda0_benchmark/aggregate.json
+========================================================================

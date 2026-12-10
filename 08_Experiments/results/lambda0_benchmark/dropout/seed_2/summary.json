@@ -1,0 +1,12 @@
+{
+  "seed": 2,
+  "epochs": 3000,
+  "modulus": 53,
+  "architecture": "mlp_two_layer",
+  "grok_epoch": null,
+  "final_train_acc": 1.0,
+  "final_test_acc": 0.0,
+  "dropout_variance_peak_epoch": 0,
+  "dropout_variance_peak_value": 1.2068945428755967e-05,
+  "wall_time_sec": 2111.1
+}
