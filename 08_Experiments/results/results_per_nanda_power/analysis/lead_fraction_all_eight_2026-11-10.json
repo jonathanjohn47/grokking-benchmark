@@ -1,0 +1,1080 @@
+{
+  "date": "2026-11-10",
+  "source": "08_Experiments/results/results_per_nanda_power/analysis/predictor_events.json",
+  "default_c": 0.8,
+  "note": "All stored rows for the eight predictors, scored from saved P_i and G_i. No retraining. Older result files were not overwritten. L2, Dropout, Spectral and AGE did not have a frozen-protocol verdict before this file; these are their first ones. Lead test: P_i < c * G_i, default c = 0.8. Margin-100 is a comparison.",
+  "rows": [
+    {
+      "predictor": "L2",
+      "signal": "L2: confirmed peak of sum w^2 (k=100)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        279.0,
+        280.0,
+        276.0,
+        281.0,
+        281.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": 0.15389675281277312,
+          "mean_rel_lead": 0.9571304170270153,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.15389675281277312,
+          "mean_rel_lead": 0.9571304170270153,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.15389675281277312,
+          "mean_rel_lead": 0.9571304170270153,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.15389675281277312,
+          "mean_rel_lead": 0.9571304170270153,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Dropout",
+      "signal": "Dropout: variance peak (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        22500.0,
+        9100.0,
+        20800.0,
+        39000.0,
+        25400.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": -0.3,
+          "mean_rel_lead": -2.559121756596034,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.3,
+          "mean_rel_lead": -2.559121756596034,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.3,
+          "mean_rel_lead": -2.559121756596034,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.3,
+          "mean_rel_lead": -2.559121756596034,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Dropout",
+      "signal": "Dropout: DRC inflection (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        20200.0,
+        18200.0,
+        12100.0,
+        36800.0,
+        28200.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": 0.09999999999999999,
+          "mean_rel_lead": -2.325474476849846,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.09999999999999999,
+          "mean_rel_lead": -2.325474476849846,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.09999999999999999,
+          "mean_rel_lead": -2.325474476849846,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.09999999999999999,
+          "mean_rel_lead": -2.325474476849846,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: k90 minimum (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        6700.0,
+        24700.0,
+        8700.0,
+        6500.0,
+        35400.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.4,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -1.4233978134723508,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -1.4233978134723508,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -1.4233978134723508,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.4,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -1.4233978134723508,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: alignment maximum (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        1000.0,
+        1200.0,
+        1100.0,
+        1200.0,
+        1100.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": 0.26352313834736496,
+          "mean_rel_lead": 0.8284530091092874,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.26352313834736496,
+          "mean_rel_lead": 0.8284530091092874,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.26352313834736496,
+          "mean_rel_lead": 0.8284530091092874,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.26352313834736496,
+          "mean_rel_lead": 0.8284530091092874,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: Canatar onset (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": NaN,
+          "mean_rel_lead": 0.0,
+          "n_firing": 0,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": NaN,
+          "mean_rel_lead": 0.0,
+          "n_firing": 0,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": NaN,
+          "mean_rel_lead": 0.0,
+          "n_firing": 0,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": NaN,
+          "mean_rel_lead": 0.0,
+          "n_firing": 0,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: alignment 10% of rise",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: alignment 50% of rise",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.0,
+          "mean_rel_lead": 1.0,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Spectral",
+      "signal": "Spectral: k90 50% of fall",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        0.0,
+        17600.0,
+        0.0,
+        0.0,
+        22800.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.6,
+          "rho": 0.11180339887498947,
+          "mean_rel_lead": -0.11356897700401096,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.6,
+          "rho": 0.11180339887498947,
+          "mean_rel_lead": -0.11356897700401096,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.6,
+          "rho": 0.11180339887498947,
+          "mean_rel_lead": -0.11356897700401096,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.6,
+          "rho": 0.11180339887498947,
+          "mean_rel_lead": -0.11356897700401096,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "AGE",
+      "signal": "AGE: NC1 minimum (implemented)",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        13000.0,
+        28100.0,
+        30600.0,
+        35900.0,
+        34400.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": -0.49999999999999994,
+          "mean_rel_lead": -3.4534659306852205,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.49999999999999994,
+          "mean_rel_lead": -3.4534659306852205,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.49999999999999994,
+          "mean_rel_lead": -3.4534659306852205,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.49999999999999994,
+          "mean_rel_lead": -3.4534659306852205,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "AGE",
+      "signal": "AGE: log10 NC1 10% of fall",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        5100.0,
+        3700.0,
+        900.0,
+        5400.0,
+        3700.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": 0.46169025843831935,
+          "mean_rel_lead": 0.4897930871956455,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.46169025843831935,
+          "mean_rel_lead": 0.4897930871956455,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.46169025843831935,
+          "mean_rel_lead": 0.4897930871956455,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": 0.46169025843831935,
+          "mean_rel_lead": 0.4897930871956455,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "AGE",
+      "signal": "AGE: log10 NC1 50% of fall",
+      "first_frozen_protocol_verdict": true,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        7900.0,
+        8100.0,
+        3700.0,
+        8100.0,
+        7700.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.6,
+          "rho": 0.8207826816681233,
+          "mean_rel_lead": -0.012930174018379939,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8207826816681233,
+          "mean_rel_lead": -0.012930174018379939,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8207826816681233,
+          "mean_rel_lead": -0.012930174018379939,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8207826816681233,
+          "mean_rel_lead": -0.012930174018379939,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "HTSR",
+      "signal": "HTSR: mean alpha minimum (implemented)",
+      "first_frozen_protocol_verdict": false,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        31100.0,
+        17300.0,
+        17600.0,
+        16000.0,
+        28700.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -2.327981650307303,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -2.327981650307303,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -2.327981650307303,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": -0.09999999999999999,
+          "mean_rel_lead": -2.327981650307303,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Weight-PCA",
+      "signal": "Weight-PCA: effective-rank minimum (implemented)",
+      "first_frozen_protocol_verdict": false,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        33200.0,
+        40000.0,
+        38400.0,
+        30500.0,
+        23000.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": 0.39999999999999997,
+          "mean_rel_lead": -4.145127067970694,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.39999999999999997,
+          "mean_rel_lead": -4.145127067970694,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.39999999999999997,
+          "mean_rel_lead": -4.145127067970694,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.39999999999999997,
+          "mean_rel_lead": -4.145127067970694,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Higher-MI",
+      "signal": "Higher-MI: population omega maximum (implemented)",
+      "first_frozen_protocol_verdict": false,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        20100.0,
+        27800.0,
+        12000.0,
+        12300.0,
+        7300.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8999999999999998,
+          "mean_rel_lead": -1.2952175789744158,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8999999999999998,
+          "mean_rel_lead": -1.2952175789744158,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8999999999999998,
+          "mean_rel_lead": -1.2952175789744158,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 0.0,
+          "rho": 0.8999999999999998,
+          "mean_rel_lead": -1.2952175789744158,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    },
+    {
+      "predictor": "Commutator Defect",
+      "signal": "Commutator Defect: Xu onset on median D (implemented)",
+      "first_frozen_protocol_verdict": false,
+      "G_i": [
+        8021,
+        8253,
+        4094,
+        7831,
+        6637
+      ],
+      "P_i": [
+        400.0,
+        300.0,
+        500.0,
+        300.0,
+        300.0
+      ],
+      "rules": [
+        {
+          "lead_frac": 1.0,
+          "rho": -0.44721359549995787,
+          "mean_rel_lead": 0.9416280226732147,
+          "n_firing": 5,
+          "lead_rule": "margin",
+          "lead_c": null,
+          "lead_margin": 100.0,
+          "passed": false,
+          "rule_name": "margin100"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": -0.44721359549995787,
+          "mean_rel_lead": 0.9416280226732147,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.7,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.7"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": -0.44721359549995787,
+          "mean_rel_lead": 0.9416280226732147,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.8,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.8"
+        },
+        {
+          "lead_frac": 1.0,
+          "rho": -0.44721359549995787,
+          "mean_rel_lead": 0.9416280226732147,
+          "n_firing": 5,
+          "lead_rule": "fraction",
+          "lead_c": 0.9,
+          "lead_margin": null,
+          "passed": false,
+          "rule_name": "c=0.9"
+        }
+      ],
+      "verdict_changes_at_c_0.7": false,
+      "verdict_changes_at_c_0.9": false
+    }
+  ]
+}
