@@ -1,9 +1,9 @@
 {
   "experiment": "lambda0_benchmark",
+  "substrate": "Nanda 4-head Transformer (a + b) mod 113",
   "weight_decay": 0.0,
   "n_seeds": 5,
-  "transformer_epochs": 10000,
-  "dropout_mlp_epochs": 3000,
+  "epochs": 10000,
   "grokking_seeds": 0,
   "per_seed": [
     {
@@ -26,10 +26,9 @@
       "spectral_P_i": null,
       "htsr_alpha_min_value": 2.166493815452391,
       "htsr_alpha_min_epoch": 1100,
-      "dropout_mlp_grok_epoch": null,
-      "dropout_mlp_final_test_acc": 0.0,
-      "dropout_mlp_variance_peak_epoch": 1,
-      "dropout_mlp_variance_peak_value": 1.2410987702789983e-05
+      "dropout_variance_peak_epoch": 900,
+      "dropout_variance_peak_value": 2.4993504408958605e-06,
+      "dropout_drc_inflection_epoch": 100
     },
     {
       "seed": 1,
@@ -51,10 +50,9 @@
       "spectral_P_i": null,
       "htsr_alpha_min_value": 2.262214507381041,
       "htsr_alpha_min_epoch": 5100,
-      "dropout_mlp_grok_epoch": null,
-      "dropout_mlp_final_test_acc": 0.0,
-      "dropout_mlp_variance_peak_epoch": 0,
-      "dropout_mlp_variance_peak_value": 9.750383100517977e-06
+      "dropout_variance_peak_epoch": 1200,
+      "dropout_variance_peak_value": 1.5578997552583611e-06,
+      "dropout_drc_inflection_epoch": 200
     },
     {
       "seed": 2,
@@ -76,10 +74,9 @@
       "spectral_P_i": null,
       "htsr_alpha_min_value": 2.2298283935207706,
       "htsr_alpha_min_epoch": 4100,
-      "dropout_mlp_grok_epoch": null,
-      "dropout_mlp_final_test_acc": 0.0,
-      "dropout_mlp_variance_peak_epoch": 0,
-      "dropout_mlp_variance_peak_value": 1.2068945428755967e-05
+      "dropout_variance_peak_epoch": 1100,
+      "dropout_variance_peak_value": 3.012229923964853e-06,
+      "dropout_drc_inflection_epoch": 100
     },
     {
       "seed": 3,
@@ -101,10 +98,9 @@
       "spectral_P_i": null,
       "htsr_alpha_min_value": 2.235927716492521,
       "htsr_alpha_min_epoch": 900,
-      "dropout_mlp_grok_epoch": null,
-      "dropout_mlp_final_test_acc": 0.0,
-      "dropout_mlp_variance_peak_epoch": 1,
-      "dropout_mlp_variance_peak_value": 1.0359341953622675e-05
+      "dropout_variance_peak_epoch": 1100,
+      "dropout_variance_peak_value": 4.459701112882969e-06,
+      "dropout_drc_inflection_epoch": 100
     },
     {
       "seed": 4,
@@ -126,10 +122,9 @@
       "spectral_P_i": null,
       "htsr_alpha_min_value": 2.1077274240439263,
       "htsr_alpha_min_epoch": 1200,
-      "dropout_mlp_grok_epoch": null,
-      "dropout_mlp_final_test_acc": 0.0,
-      "dropout_mlp_variance_peak_epoch": 1,
-      "dropout_mlp_variance_peak_value": 8.620762148402375e-06
+      "dropout_variance_peak_epoch": 300,
+      "dropout_variance_peak_value": 3.713231038772281e-06,
+      "dropout_drc_inflection_epoch": 100
     }
   ]
 }

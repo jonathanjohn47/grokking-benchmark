@@ -1,0 +1,25 @@
+{
+  "seed": 1,
+  "grok_epoch": null,
+  "grok_cut": 0.99,
+  "variance_rate": 0.3,
+  "variance_n_samples": 100,
+  "drc_rates": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "drc_passes_at_positive_rate": 5,
+  "variance_peak_epoch": 1200,
+  "variance_peak_value": 1.5578997552583611e-06,
+  "drc_inflection_epoch": 200,
+  "drc_inflection_derivative": 9.592795837670564e-06,
+  "n_checkpoints": 101
+}

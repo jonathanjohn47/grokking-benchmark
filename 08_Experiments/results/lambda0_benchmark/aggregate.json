@@ -72,7 +72,31 @@
         "confirmed_peak_epoch": 1629
       },
       "dropout_final_gap_by_rate": null,
-      "dropout_variance_predictor": null,
+      "dropout_variance_predictor": {
+        "seed": 0,
+        "grok_epoch": null,
+        "grok_cut": 0.99,
+        "variance_rate": 0.3,
+        "variance_n_samples": 100,
+        "drc_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "drc_passes_at_positive_rate": 5,
+        "variance_peak_epoch": 900,
+        "variance_peak_value": 2.4993504408958605e-06,
+        "drc_inflection_epoch": 100,
+        "drc_inflection_derivative": 4.083230805117637e-05,
+        "n_checkpoints": 101
+      },
       "spectral_predictor": {
         "spectral_checkpoints": [
           0,
@@ -4580,7 +4604,31 @@
         "confirmed_peak_epoch": 1632
       },
       "dropout_final_gap_by_rate": null,
-      "dropout_variance_predictor": null,
+      "dropout_variance_predictor": {
+        "seed": 1,
+        "grok_epoch": null,
+        "grok_cut": 0.99,
+        "variance_rate": 0.3,
+        "variance_n_samples": 100,
+        "drc_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "drc_passes_at_positive_rate": 5,
+        "variance_peak_epoch": 1200,
+        "variance_peak_value": 1.5578997552583611e-06,
+        "drc_inflection_epoch": 200,
+        "drc_inflection_derivative": 9.592795837670564e-06,
+        "n_checkpoints": 101
+      },
       "spectral_predictor": {
         "spectral_checkpoints": [
           0,
@@ -9088,7 +9136,31 @@
         "confirmed_peak_epoch": 1605
       },
       "dropout_final_gap_by_rate": null,
-      "dropout_variance_predictor": null,
+      "dropout_variance_predictor": {
+        "seed": 2,
+        "grok_epoch": null,
+        "grok_cut": 0.99,
+        "variance_rate": 0.3,
+        "variance_n_samples": 100,
+        "drc_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "drc_passes_at_positive_rate": 5,
+        "variance_peak_epoch": 1100,
+        "variance_peak_value": 3.012229923964853e-06,
+        "drc_inflection_epoch": 100,
+        "drc_inflection_derivative": 5.3518291213549665e-05,
+        "n_checkpoints": 101
+      },
       "spectral_predictor": {
         "spectral_checkpoints": [
           0,
@@ -13596,7 +13668,31 @@
         "confirmed_peak_epoch": 2826
       },
       "dropout_final_gap_by_rate": null,
-      "dropout_variance_predictor": null,
+      "dropout_variance_predictor": {
+        "seed": 3,
+        "grok_epoch": null,
+        "grok_cut": 0.99,
+        "variance_rate": 0.3,
+        "variance_n_samples": 100,
+        "drc_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "drc_passes_at_positive_rate": 5,
+        "variance_peak_epoch": 1100,
+        "variance_peak_value": 4.459701112882969e-06,
+        "drc_inflection_epoch": 100,
+        "drc_inflection_derivative": 0.0001388410341227427,
+        "n_checkpoints": 101
+      },
       "spectral_predictor": {
         "spectral_checkpoints": [
           0,
@@ -18104,7 +18200,31 @@
         "confirmed_peak_epoch": 1636
       },
       "dropout_final_gap_by_rate": null,
-      "dropout_variance_predictor": null,
+      "dropout_variance_predictor": {
+        "seed": 4,
+        "grok_epoch": null,
+        "grok_cut": 0.99,
+        "variance_rate": 0.3,
+        "variance_n_samples": 100,
+        "drc_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "drc_passes_at_positive_rate": 5,
+        "variance_peak_epoch": 300,
+        "variance_peak_value": 3.713231038772281e-06,
+        "drc_inflection_epoch": 100,
+        "drc_inflection_derivative": 0.00010213110954500736,
+        "n_checkpoints": 101
+      },
       "spectral_predictor": {
         "spectral_checkpoints": [
           0,
