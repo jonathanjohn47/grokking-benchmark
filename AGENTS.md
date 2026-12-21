@@ -969,3 +969,54 @@ Before speaking any technical answer, silently verify:
 If speech synthesis cannot reliably pronounce a symbol, say its name explicitly. Do not guess, mumble, or substitute an incorrect reading.
 
 **Final priority:** Mathematical correctness comes before conversational fluency. Speak the notation correctly, explain the reasoning, complete the requested work, and stop. Do not append unnecessary questions or invitations to continue.
+
+---
+
+# IU Thesis Page Numbering & Citation Rules
+
+## 1. Document Page Numbering (Pagination)
+
+- **Placement:** Centered at the bottom of the page.
+- **Front Matter (before the main text):** Title page, table of contents, list of tables/figures/abbreviations, abstract, etc. are numbered with **uppercase Roman numerals** (*I, II, III, IV,* etc.). The title page counts as page *I*, **but the page number is not displayed on the title page**.
+- **Main Text & Appendices:** Numbered consecutively with **Arabic numerals** (*1, 2, 3,* etc.), starting with **page 1** on the first main-text section (`1. Introduction`). Arabic numbering continues uninterrupted through all appendices to the end of the document.
+- **Table of Contents vs. List of Appendices:** Every chapter and subsection in the Table of Contents must include its corresponding page number. In a List of Appendices, page numbers for individual appendices do not need to be listed.
+
+## 2. Page Numbers in Citations & References (IU APA 7th Adaptation)
+
+- **Mandatory for Both Quotes and Paraphrases:** Strictly require page numbers for both direct quotations and paraphrases whenever referring to a specific passage (e.g., `(Smith, 2016, p. 519)`).
+  - **Consecutive pages:** First and last page separated by an en-dash (e.g., `pp. 24–25`).
+  - **Non-consecutive individual pages:** Separated by commas (e.g., `pp. 12, 34`).
+  - **Whole-work paraphrase:** Omit the page number and give only author and year when paraphrasing a work as a whole rather than a specific passage.
+  - **Long quotations (over 40 words):** End the indented block quote with a period, then place the page number (or full citation) in parentheses afterward.
+- **Sources Without Page Numbers:**
+  - **Audiobooks:** Timestamp where the quote or passage begins (e.g., `5:09`).
+  - **EPUB eBooks & Advance Online Publications:** Chapter abbreviation (`chap.`, e.g., `chap. 1.1`), or paragraph abbreviation (`para.`) for particularly long chapters.
+- **Reference List Formatting:**
+  - **Journal and newspaper articles:** Omit `p.` and `pp.` before the page range.
+  - **Article numbers:** Write `Article` followed by the number instead of a page range.
+  - **Advance online publications** lacking volume, issue, or page numbers: Omit those fields and insert `advance online publication` instead.
+
+## 3. Math Formatting in Google Doc
+
+- **Double-Dollar LaTeX Envelope:** Always format mathematical symbols, variables, and equations (including spoken-to-text formulas) inside double-dollar `$$...$$` envelopes (e.g., `$$\|\theta\|_2$$`, `$$\alpha < 2$$`).
+
+## 4. Google Doc "Edit" Rule
+
+Whenever the user asks to **"edit"** a section of the Google Doc, apply all of the following in a single pass while preserving the user's sentence structure and word arrangement (unless asked to rewrite):
+
+1. **IU Formatting:** Apply IU thesis rules (`NORMAL_TEXT`, Arial `11 pt`, `#000000`, `JUSTIFIED` body text, `1.5` line spacing, `6 pt` space below, no first-line indent on normal paragraphs, properly formatted bullets, and horizontally centred `CENTER` paragraphs with `6 pt` space below for tall/display equations).
+2. **Syntax, Grammar, Punctuation & STT Fixes:** Fix speech-to-text/dictation errors, capitalisation, spelling, syntax, grammar, and punctuation without altering the user's authentic sentence flow.
+3. **Fill Placeholders:** Replace any `<...>` placeholders (e.g., missing criteria lists, missing equations, missing citations) with strictly grounded content from verified code, experiment outputs, or papers.
+4. **LaTeX Math (`$$...$$`):** Wrap all equations, inequalities, intervals, and mathematical symbols inside `$$...$$` envelopes with single backslashes, using `\frac{...}{...}` for all divisions (never forward-slash `/` equations) and avoiding `\_` inside `$$...$$` where Auto-LaTeX glitches.
+5. **Inline Code & Code Blocks:** Style code identifiers, function names, file names, config constants, and code spans in `Roboto Mono`, `10 pt`, `#000000` foreground, and `#f1f3f4` light-gray background highlight.
+
+## 5. Bullet Points for Thesis Sections
+
+Whenever the user asks for points to write under a thesis section:
+
+1. **Simple and Basic English:** Write every point in simple, basic English — short, clear sentences and everyday words, avoiding heavy academic jargon or complex wording, while keeping all technical facts, equations, numbers, and citations accurate.
+2. **Direct Content Only:** Render directly in chat (not inside a fenced `markdown` block unless asked), starting with the subsection heading as inline code, 1–2 bold-led framing bullets, and clean numbered points (`1.`, `2.`, ...), without meta-instructions telling the user what to write.
+3. **Math & Terminology:** Use clean LaTeX (`$...$` / `$$...$$` with `\frac{...}{...}` for divisions) and Nanda's terminology (**test accuracy**, **test loss**, **training accuracy**).
+
+
+

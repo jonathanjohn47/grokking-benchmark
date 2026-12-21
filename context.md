@@ -14525,3 +14525,21 @@ The same official row on `nanda_unified` gives \(P_i = [1153, 1137, 1151, 1141, 
 - `controls_results/summary_table.csv` — Updated 11-signal results table.
 - `controls_results/detailed_results.json` — Updated 11-signal detailed JSON.
 - `AGENTS.md` — Added rule against unnecessary follow-up questions.
+
+
+---
+
+## Session Summary — December 21–22, 2026 (Bullet-point rule, full 16-signal 5x8 diagnostic grid)
+
+### What Changed
+- `AGENTS.md`: Added `## 5. Bullet Points for Thesis Sections` requiring simple, basic English whenever providing bullet points for thesis sections, while keeping LaTeX (`\frac{...}{...}`), Nanda's terminology, and technical accuracy intact.
+- `06_Code/scripts/plot_bespoke_spectral_age.py`: Updated `load_all_data()`, `plot_age_per_seed()`, `plot_spectral_per_seed()`, and `plot_dropout_per_seed()` (plus `_mark_epoch_or_zero()`) to load `08_Experiments/results/results_per_nanda_power/analysis/predictor_events.json` and plot all 16 pre-declared signals across all 8 predictors and 5 seeds:
+  - AGE: `10% of fall`, `50% of fall`, and `NC1 Min` on `log10(NC1)`.
+  - Spectral: `Alignment Max`, `Align 10% rise`, `Align 50% rise`, `Canatar Onset: None (never fired)` on top panel; `k90 Min` and `k90 50% fall` on bottom panel (with epoch-0 events pinned to the left spine on log-x plots).
+  - Dropout: Converted to a 2-panel stacked plot showing `Variance Peak` on Dropout Variance (top) and `DRC Inflection` on DRC AUC (bottom).
+- `08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/` and `08_Experiments/results/results_per_nanda_power/analysis/predictor_grid_5x8.png`: Regenerated all per-seed plots and the 5x8 predictor grid via `plot_bespoke_spectral_age.py` and `collate_predictor_grid.py`.
+- Pre-existing literature renames in `04_Literature/Papers/` (`01_Zhang_et_al_2021_Rethinking_Generalization.pdf`, `02_Mei_Montanari_2020_Double_Descent.pdf`) and `graphify-out/` metadata updates included in the commit.
+
+### Verified State
+- Confirmed `0 / 16` pre-declared signals pass the frozen-protocol validity gate in `08_Experiments/results/results_per_nanda_power/analysis/frozen_protocol_verdicts.json` at `lead_c = 0.8` (as well as `0.7` and `0.9`), with all 8 predictors receiving `FAIL` and `superiority_index = 0.0`.
+- Pending discussion item noted during Q&A (no scoring code modified): adding an explicit `predictor_superiority_index` summary field (`0.0` on `FAIL`, `max` of pre-declared row scores on `PASS`) in `analyze_nanda_unified.py` if desired for thesis defense clarity.

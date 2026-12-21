@@ -62,6 +62,15 @@ def load_all_data(base_dir=CANONICAL_BASE_DIR):
     with open(spec_summary_path, "r") as f:
         spec_summary = json.load(f)
 
+    events_path = os.path.join(base_dir, "analysis", "predictor_events.json")
+    if not os.path.exists(events_path):
+        raise FileNotFoundError(f"Missing required predictor events file: {events_path}")
+    with open(events_path, "r") as f:
+        events_by_signal = {
+            row["signal"]: row["epochs"]
+            for row in json.load(f).get("signals", [])
+        }
+
     seeds_data = []
 
     for seed in range(5):
@@ -169,17 +178,29 @@ def load_all_data(base_dir=CANONICAL_BASE_DIR):
         with open(dropout_path, "r") as f:
             dropout_metrics = json.load(f)
 
+        def _ev(sig_name, default=None):
+            arr = events_by_signal.get(sig_name)
+            if arr is None or seed >= len(arr):
+                return default
+            return arr[seed]
+
         seeds_data.append({
             "seed": seed,
             "grok_epoch": int(grok_epochs[seed]),
             "age_epochs": age_epochs,
             "nc1": nc1,
             "nc1_min_epoch": int(nc1_min_epoch),
+            "age_10_epoch": _ev("AGE: log10 NC1 10% of fall"),
+            "age_50_epoch": _ev("AGE: log10 NC1 50% of fall"),
             "spec_epochs": spec_epochs,
             "align": align,
             "k90": k90,
             "alignment_max_epoch": int(alignment_max_epoch),
             "k_90_min_epoch": int(k_90_min_epoch),
+            "spec_canatar_epoch": _ev("Spectral: Canatar onset (implemented)"),
+            "spec_align_10_epoch": _ev("Spectral: alignment 10% of rise"),
+            "spec_align_50_epoch": _ev("Spectral: alignment 50% of rise"),
+            "spec_k90_50_epoch": _ev("Spectral: k90 50% of fall"),
             "htsr_epochs": htsr_epochs,
             "alpha": alpha,
             "alpha_min_epoch": int(alpha_min_epoch),
@@ -192,21 +213,25 @@ def load_all_data(base_dir=CANONICAL_BASE_DIR):
             "cd_epochs": cd_metrics["commutator_defect_checkpoints"],
             "cd_history": cd_metrics["median_history"],
             "cd_event_epoch": cd_metrics["event_epoch"],
-            "dropout_epochs": list(range(0, 40001, 100)),
+            "dropout_epochs": np.load(os.path.join(base_dir, f"seed_{seed}", "dropout", "epochs.npy")),
             "dropout_variance_history": np.load(os.path.join(base_dir, f"seed_{seed}", "dropout", "dropout_variance_history.npy")),
-            "dropout_peak_epoch": dropout_metrics["variance_peak_epoch"]
+            "dropout_drc_auc_history": np.load(os.path.join(base_dir, f"seed_{seed}", "dropout", "drc_auc_history.npy")),
+            "dropout_peak_epoch": dropout_metrics["variance_peak_epoch"],
+            "dropout_drc_inflection_epoch": dropout_metrics["drc_inflection_epoch"],
         })
 
     return grok_epochs, seeds_data
 
 
 def plot_age_per_seed(s_data, out_path):
-    """Generate AGE Diagnostic Plot for a single seed (size 10x6)."""
+    """Generate AGE Diagnostic Plot for a single seed (size 10x6) with all 3 signals."""
     seed = s_data["seed"]
     epochs = s_data["age_epochs"]
     nc1 = s_data["nc1"]
     grok_epoch = s_data["grok_epoch"]
     nc1_min_epoch = s_data["nc1_min_epoch"]
+    age_10 = s_data.get("age_10_epoch")
+    age_50 = s_data.get("age_50_epoch")
 
     fig, ax = plt.subplots(figsize=(10, 6))
 
@@ -216,6 +241,10 @@ def plot_age_per_seed(s_data, out_path):
 
     # Annotations
     ax.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
+    if age_10 is not None:
+        ax.axvline(x=float(age_10), color="#2ca02c", linestyle="-.", lw=2.0, label=f"10% of fall ({int(age_10)})")
+    if age_50 is not None:
+        ax.axvline(x=float(age_50), color="#ff7f0e", linestyle="-.", lw=2.0, label=f"50% of fall ({int(age_50)})")
     ax.axvline(x=nc1_min_epoch, color="purple", linestyle=":", lw=2.0, label=f"NC1 Min ({nc1_min_epoch})")
 
     max_epoch = epochs[-1]
@@ -226,15 +255,27 @@ def plot_age_per_seed(s_data, out_path):
     ax.set_xlabel("Epochs", fontsize=11)
     ax.set_ylabel(r"$\log_{10}(\mathrm{NC1})$", fontsize=11)
     ax.set_title(f"Seed {seed}: AGE (NC1) Trajectory", fontsize=13, fontweight="bold")
-    ax.legend(loc="upper right", frameon=True)
+    ax.legend(loc="lower left", frameon=True, fontsize=9)
     fig.tight_layout()
 
     fig.savefig(out_path, dpi=200)
     plt.close(fig)
 
 
+def _mark_epoch_or_zero(ax, epoch, color, linestyle, label):
+    """Plot a vertical line at epoch on a log-x plot, pinning epoch=0 to the left spine."""
+    if epoch is None:
+        ax.plot([], [], color="none", label=f"{label}: None (never fired)")
+        return
+    ep = float(epoch)
+    if ep <= 0.0:
+        ax.axvline(x=1.0, color=color, linestyle=linestyle, lw=2.2, label=f"{label} (0, left edge)")
+    else:
+        ax.axvline(x=ep, color=color, linestyle=linestyle, lw=2.0, label=f"{label} ({int(ep)})")
+
+
 def plot_spectral_per_seed(s_data, out_path):
-    """Generate Spectral Diagnostic Plot for a single seed (size 12x6, 2 subplots sharing X-axis)."""
+    """Generate Spectral Diagnostic Plot for a single seed (size 12x6, 2 subplots sharing X-axis) with all 6 signals."""
     seed = s_data["seed"]
     epochs = s_data["spec_epochs"]
     align = s_data["align"]
@@ -246,24 +287,28 @@ def plot_spectral_per_seed(s_data, out_path):
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 6), sharex=True)
 
-    # Subplot 1 (Top): Alignment
+    # Subplot 1 (Top): Alignment (Alignment Max, 10% rise, 50% rise, Canatar onset)
     ax1.plot(epochs, align, color="#2ca02c", lw=1.8, label="Alignment Score")
     ax1.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
     ax1.axvline(x=alignment_max_epoch, color="blue", linestyle=":", lw=2.0, label=f"Alignment Max ({alignment_max_epoch})")
+    _mark_epoch_or_zero(ax1, s_data.get("spec_align_10_epoch"), "#17becf", "-.", "Align 10% rise")
+    _mark_epoch_or_zero(ax1, s_data.get("spec_align_50_epoch"), "#9467bd", ":", "Align 50% rise")
+    _mark_epoch_or_zero(ax1, s_data.get("spec_canatar_epoch"), "#555555", "--", "Canatar Onset")
     ax1.set_ylabel("Task-Model Alignment", fontsize=11)
     ax1.set_title(f"Seed {seed}: Spectral Predictors", fontsize=13, fontweight="bold")
-    ax1.legend(loc="upper right", frameon=True)
+    ax1.legend(loc="upper right", frameon=True, fontsize=8)
 
-    # Subplot 2 (Bottom): Effective Rank (k90)
+    # Subplot 2 (Bottom): Effective Rank (k90) (k90 Min, k90 50% fall)
     ax2.plot(epochs, k90, color="#ff7f0e", lw=1.8, label="Effective Rank (k90)")
     ax2.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
     ax2.axvline(x=k_90_min_epoch, color="green", linestyle=":", lw=2.0, label=f"k90 Min ({k_90_min_epoch})")
+    _mark_epoch_or_zero(ax2, s_data.get("spec_k90_50_epoch"), "purple", "-.", "k90 50% fall")
     ax1.set_xscale("log")
     ax2.set_xscale("log")
     ax2.set_xlim(max(1, epochs[0]), max_epoch)
     ax2.set_xlabel("Epochs", fontsize=11)
     ax2.set_ylabel("Effective Rank (k90)", fontsize=11)
-    ax2.legend(loc="upper right", frameon=True)
+    ax2.legend(loc="upper right", frameon=True, fontsize=8)
 
     fig.tight_layout()
     fig.savefig(out_path, dpi=200)
@@ -453,25 +498,35 @@ def plot_commutator_defect_per_seed(s_data, out_path):
 
 
 def plot_dropout_per_seed(s_data, out_path):
-    """Generate Dropout Diagnostic Plot for a single seed."""
+    """Generate Dropout Diagnostic Plot for a single seed with both Dropout Variance and DRC Inflection."""
     seed = s_data["seed"]
     epochs = s_data["dropout_epochs"]
     variance = s_data["dropout_variance_history"]
+    drc_auc = s_data["dropout_drc_auc_history"]
     grok_epoch = s_data["grok_epoch"]
     peak_epoch = s_data["dropout_peak_epoch"]
+    drc_epoch = s_data["dropout_drc_inflection_epoch"]
 
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.plot(epochs, variance, color="#8c564b", lw=1.8, label="Dropout Variance")
-    
-    ax.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
-    ax.axvline(x=peak_epoch, color="purple", linestyle=":", lw=2.0, label=f"Variance Peak ({peak_epoch})")
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 6), sharex=True)
 
-    ax.set_xscale("log")
-    ax.set_xlim(max(1, epochs[0]), epochs[-1])
-    ax.set_xlabel("Epochs", fontsize=11)
-    ax.set_ylabel("Dropout Variance", fontsize=11)
-    ax.set_title(f"Seed {seed}: Dropout Variance", fontsize=13, fontweight="bold")
-    ax.legend(loc="upper right", frameon=True)
+    ax1.plot(epochs, variance, color="#8c564b", lw=1.8, label="Dropout Variance")
+    ax1.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
+    ax1.axvline(x=peak_epoch, color="purple", linestyle=":", lw=2.0, label=f"Variance Peak ({peak_epoch})")
+    ax1.set_ylabel("Dropout Variance", fontsize=11)
+    ax1.set_title(f"Seed {seed}: Dropout Predictors", fontsize=13, fontweight="bold")
+    ax1.legend(loc="upper left", frameon=True, fontsize=8)
+
+    ax2.plot(epochs, drc_auc, color="#1f77b4", lw=1.8, label="DRC AUC")
+    ax2.axvline(x=grok_epoch, color="red", linestyle="--", lw=1.8, label=f"Grokking ({grok_epoch})")
+    if drc_epoch is not None:
+        ax2.axvline(x=float(drc_epoch), color="#ff7f0e", linestyle="-.", lw=2.0, label=f"DRC Inflection ({int(drc_epoch)})")
+    ax1.set_xscale("log")
+    ax2.set_xscale("log")
+    ax2.set_xlim(max(1, epochs[0]), epochs[-1])
+    ax2.set_xlabel("Epochs", fontsize=11)
+    ax2.set_ylabel("DRC AUC", fontsize=11)
+    ax2.legend(loc="upper left", frameon=True, fontsize=8)
+
     fig.tight_layout()
     fig.savefig(out_path, dpi=200)
     plt.close(fig)
