@@ -314,11 +314,6 @@
     "ast_hash": "3390f82d86710b7783ed8de3f048eec5",
     "semantic_hash": ""
   },
-  "04_Literature/Papers/Chiyuan Zhang - Understanding deep learning (still) requires rethinking generalization [2021].pdf": {
-    "mtime": 1788436569.730401,
-    "ast_hash": "2c21806953e5ed65211e0fae8fc5a5e7",
-    "semantic_hash": ""
-  },
   "04_Literature/Papers/Chunheng Jiang - Network properties determine neural network performance [2024].pdf": {
     "mtime": 1788436569.7437499,
     "ast_hash": "705e03b26b6f81e386617e850cf3d33e",
@@ -402,11 +397,6 @@
   "04_Literature/Papers/Song Mei - A mean field view of the landscape of two-layer neural networks [2018].pdf": {
     "mtime": 1788436569.9840193,
     "ast_hash": "ff96a121b61e0e93e16ea33a58999495",
-    "semantic_hash": ""
-  },
-  "04_Literature/Papers/Song Mei - The Generalization Error of Random Features Regression Precise Asymptotics and the Double Descent Curve [2019].pdf": {
-    "mtime": 1788436569.9964538,
-    "ast_hash": "a2929cf64b35fc13fb9d0372716b6d85",
     "semantic_hash": ""
   },
   "04_Literature/Papers/Yasaman Bahri - Explaining neural scaling laws [2021].pdf": {
@@ -1585,8 +1575,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796083838.1276574,
-    "ast_hash": "f0f8c2723be0ab41f98e2920acaf99dc",
+    "mtime": 1797867076.1489348,
+    "ast_hash": "6649ffd2efa3f7a5c32af60fd1d0c6e1",
     "semantic_hash": ""
   },
   "IBM_Plex_Serif/OFL.txt": {
@@ -2300,8 +2290,8 @@
     "semantic_hash": ""
   },
   "06_Code/scripts/plot_bespoke_spectral_age.py": {
-    "mtime": 1794876962.7641683,
-    "ast_hash": "792d9f6846d1d1d33442df2cf88b0b40",
+    "mtime": 1797896619.633944,
+    "ast_hash": "1e206332b9807f594a79986157802ba2",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/spectral_quality_summary.json": {
@@ -2390,63 +2380,63 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_all_seeds.pdf": {
-    "mtime": 1794876868.9482975,
-    "ast_hash": "34e3a233f88ea864246fce711eda86c3",
+    "mtime": 1797896682.3589826,
+    "ast_hash": "c0981e81728d3e28a926e43bd971824f",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_all_seeds.pdf": {
-    "mtime": 1794876869.2527459,
-    "ast_hash": "3e8673f49f65e6306bf8247b3464d506",
+    "mtime": 1797896682.6442754,
+    "ast_hash": "6d4f438840267967495125196881b841",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_seed_0.png": {
-    "mtime": 1794876862.6319914,
-    "ast_hash": "d69a2f9cc787a1e3ba144e200b38a860",
+    "mtime": 1797896675.3995025,
+    "ast_hash": "d277f9b8e591fc8a5a695672f0129373",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_seed_1.png": {
-    "mtime": 1794876863.8931777,
-    "ast_hash": "f651161b636b00acdf1e874e60dbfa3d",
+    "mtime": 1797896676.7748885,
+    "ast_hash": "16ec6013fe22069d0cd2ffdb8df0223a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_seed_2.png": {
-    "mtime": 1794876865.1512856,
-    "ast_hash": "674fd86f420842dfde4e5b9d3d6374a2",
+    "mtime": 1797896678.1553066,
+    "ast_hash": "5d8e952f240d3abdae56349983a0d77a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_seed_3.png": {
-    "mtime": 1794876866.4095275,
-    "ast_hash": "39a6c4c75a0001a3b18fe53fc7ad5081",
+    "mtime": 1797896679.5659168,
+    "ast_hash": "e4053eb230af2448a11a02383bd85f4d",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/age_seed_4.png": {
-    "mtime": 1794876867.6656332,
-    "ast_hash": "c74ed9c394384ccbe7d4a48e12f82413",
+    "mtime": 1797896680.9587903,
+    "ast_hash": "6f7ae40f2f75b9bd80fa58d50077323c",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_seed_0.png": {
-    "mtime": 1794876862.91774,
-    "ast_hash": "0c8ad6d6d74a7812140b7d5babaee166",
+    "mtime": 1797896675.6932569,
+    "ast_hash": "41a7c639ed10cd1d0ec622aaa9b34f4a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_seed_1.png": {
-    "mtime": 1794876864.1588378,
-    "ast_hash": "e8d288b79e90dffe100e51f74bb68b8f",
+    "mtime": 1797896677.0483954,
+    "ast_hash": "2a8840076f88c4eef12b5f03e06683a5",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_seed_2.png": {
-    "mtime": 1794876865.431732,
-    "ast_hash": "a63b618d32babb18c65e6d5f3968bbd0",
+    "mtime": 1797896678.4308147,
+    "ast_hash": "645c7e0ee122831953e81d589fa4c3a5",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_seed_3.png": {
-    "mtime": 1794876866.674096,
-    "ast_hash": "37d839e45ae3c42ecd719e558651a16a",
+    "mtime": 1797896679.8386958,
+    "ast_hash": "1fe1e833be29e94eb9b01f9901dcea31",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/spectral_seed_4.png": {
-    "mtime": 1794876867.9268947,
-    "ast_hash": "8118eac46776f945740cbba5124164b7",
+    "mtime": 1797896681.2533638,
+    "ast_hash": "56e2b4eb26aa1752a50ecc5aaa53ad77",
     "semantic_hash": ""
   },
   "06_Code/scripts/collate_predictor_grid.py": {
@@ -2745,27 +2735,27 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/htsr_seed_0.png": {
-    "mtime": 1794876863.0861468,
+    "mtime": 1797896675.8535023,
     "ast_hash": "51d7bf0aa195a8f3c0da3d1ebe8a9310",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/htsr_seed_1.png": {
-    "mtime": 1794876864.3360615,
+    "mtime": 1797896677.2305691,
     "ast_hash": "9dd550660b2e992494c147a01beb6ada",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/htsr_seed_2.png": {
-    "mtime": 1794876865.5935724,
+    "mtime": 1797896678.5912902,
     "ast_hash": "cf1492db9051a09457a61c1bbf7721df",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/htsr_seed_3.png": {
-    "mtime": 1794876866.848985,
+    "mtime": 1797896679.9956005,
     "ast_hash": "ee4a0bb1ec688b31324a82f00095479a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/htsr_seed_4.png": {
-    "mtime": 1794876868.0881915,
+    "mtime": 1797896681.412549,
     "ast_hash": "c86c47b8d7196202a0e7ae2163c5c529",
     "semantic_hash": ""
   },
@@ -2815,27 +2805,27 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/weight_pca_seed_0.png": {
-    "mtime": 1794876863.2428355,
+    "mtime": 1797896676.0086539,
     "ast_hash": "c803952008b9e24c8482c75529f06676",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/weight_pca_seed_1.png": {
-    "mtime": 1794876864.491811,
+    "mtime": 1797896677.3889709,
     "ast_hash": "632313b32226365dd1301e0ee185ce13",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/weight_pca_seed_2.png": {
-    "mtime": 1794876865.7535517,
+    "mtime": 1797896678.771131,
     "ast_hash": "d9ee84fc465a1c7e6d7643de3625fd0a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/weight_pca_seed_3.png": {
-    "mtime": 1794876867.0122201,
+    "mtime": 1797896680.1609306,
     "ast_hash": "b1013be2f8026d059de13f7bf624a4a5",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/weight_pca_seed_4.png": {
-    "mtime": 1794876868.2443895,
+    "mtime": 1797896681.571079,
     "ast_hash": "522ef2d49cd3e17751a9910b66836481",
     "semantic_hash": ""
   },
@@ -2890,27 +2880,27 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/higher_mi_seed_0.png": {
-    "mtime": 1794876863.404694,
+    "mtime": 1797896676.1697412,
     "ast_hash": "a00544d53b49be85909c6eb57f91a635",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/higher_mi_seed_1.png": {
-    "mtime": 1794876864.6450775,
+    "mtime": 1797896677.5443788,
     "ast_hash": "fd0bbbc68ee63205e39d58b6f7197f1b",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/higher_mi_seed_2.png": {
-    "mtime": 1794876865.9111822,
+    "mtime": 1797896678.9312317,
     "ast_hash": "4d98e509f70d87d7b1717e4abe19694f",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/higher_mi_seed_3.png": {
-    "mtime": 1794876867.1676936,
+    "mtime": 1797896680.3514185,
     "ast_hash": "ac2804b9da2ebfa8fe166548dcdf6443",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/higher_mi_seed_4.png": {
-    "mtime": 1794876868.4161425,
+    "mtime": 1797896681.7233717,
     "ast_hash": "44b1e37a86641815d744331055e49974",
     "semantic_hash": ""
   },
@@ -2960,27 +2950,27 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/commutator_defect_seed_0.png": {
-    "mtime": 1794876863.5760107,
+    "mtime": 1797896676.3416805,
     "ast_hash": "7fbc438f934d6612cf871c6c0bfd9628",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/commutator_defect_seed_1.png": {
-    "mtime": 1794876864.8035545,
+    "mtime": 1797896677.7047958,
     "ast_hash": "ef090c354cd840b37c20d3924c2c4ea9",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/commutator_defect_seed_2.png": {
-    "mtime": 1794876866.0844426,
+    "mtime": 1797896679.0852516,
     "ast_hash": "9e16723a2851bada8b0963baa744fdc2",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/commutator_defect_seed_3.png": {
-    "mtime": 1794876867.3196993,
+    "mtime": 1797896680.5063741,
     "ast_hash": "71ef839af8f63856b1538351ee7ab2e3",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/commutator_defect_seed_4.png": {
-    "mtime": 1794876868.5771995,
+    "mtime": 1797896681.882301,
     "ast_hash": "c773d037534eb90cba02d1692eb2b995",
     "semantic_hash": ""
   },
@@ -2990,33 +2980,33 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/dropout_seed_0.png": {
-    "mtime": 1794876863.733003,
-    "ast_hash": "0c243d84deb2a8439deecb71733f4e87",
+    "mtime": 1797896676.6091743,
+    "ast_hash": "690944a81ba0a27efff8d91bba25e53d",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/dropout_seed_1.png": {
-    "mtime": 1794876864.962463,
-    "ast_hash": "231163c0b74abca5a5c6730a8bd70d1f",
+    "mtime": 1797896677.990754,
+    "ast_hash": "a1a483ce531768c745e24e2152366478",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/dropout_seed_2.png": {
-    "mtime": 1794876866.2443614,
-    "ast_hash": "3a3ffe8b784efd0d17d0c22464916a31",
+    "mtime": 1797896679.3621564,
+    "ast_hash": "bd1b2f7a6569193e916e49c45020891e",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/dropout_seed_3.png": {
-    "mtime": 1794876867.483875,
-    "ast_hash": "df05852956c9f3fc2207674e623e6432",
+    "mtime": 1797896680.791541,
+    "ast_hash": "118cb6dcf9a966e87383aad2eb95b4a5",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/bespoke_diagnostics/dropout_seed_4.png": {
-    "mtime": 1794876868.7483883,
-    "ast_hash": "b41519e5c3eb98503f46432cb117454f",
+    "mtime": 1797896682.1685846,
+    "ast_hash": "10430be213a6a2fd5ab7d292368e32ec",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/predictor_grid_5x8.png": {
-    "mtime": 1795501169.3153436,
-    "ast_hash": "cfb73e83a4f36175c491cf6bf7fcd8c1",
+    "mtime": 1797896688.125792,
+    "ast_hash": "d6bd15481b10fbb96a9dfd8483814813",
     "semantic_hash": ""
   },
   "06_Code/scripts/generate_meeting_pdf.py": {
@@ -3997,6 +3987,16 @@
   "08_Experiments/results/lambda0_benchmark/seed_4/dropout/dropout_signal.json": {
     "mtime": 1796979688.088471,
     "ast_hash": "e045b9934cb1549e31c2c30d6e9393ce",
+    "semantic_hash": ""
+  },
+  "04_Literature/Papers/01_Zhang_et_al_2021_Rethinking_Generalization.pdf": {
+    "mtime": 1788436569.730401,
+    "ast_hash": "2c21806953e5ed65211e0fae8fc5a5e7",
+    "semantic_hash": ""
+  },
+  "04_Literature/Papers/02_Mei_Montanari_2020_Double_Descent.pdf": {
+    "mtime": 1788436569.9964538,
+    "ast_hash": "a2929cf64b35fc13fb9d0372716b6d85",
     "semantic_hash": ""
   }
 }
