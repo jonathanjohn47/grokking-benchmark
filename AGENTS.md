@@ -1018,5 +1018,21 @@ Whenever the user asks for points to write under a thesis section:
 2. **Direct Content Only:** Render directly in chat (not inside a fenced `markdown` block unless asked), starting with the subsection heading as inline code, 1–2 bold-led framing bullets, and clean numbered points (`1.`, `2.`, ...), without meta-instructions telling the user what to write.
 3. **Math & Terminology:** Use clean LaTeX (`$...$` / `$$...$$` with `\frac{...}{...}` for divisions) and Nanda's terminology (**test accuracy**, **test loss**, **training accuracy**).
 
+---
+
+# Chat Handoff Rule — `"Create a new chat"`
+
+Whenever the user says **"Create a new chat"**, create a new Antigravity conversation and transfer all updated context, rules, instructions, and current state so the new chat continues seamlessly with the same memory and context as the current one:
+
+1. **Load the `conversations` skill** (`SKILL.md`) and use `ConversationService/CreateConversation` (passing `projectId: "$ANTIGRAVITY_PROJECT_ID"` when set, a clear descriptive `title`, and the active model tier or model ID).
+2. **Gather the latest state** before creating the chat — including any changes made during the current session and the latest Google Doc structure/draft status (e.g., via `gdocs readonly structure`) — while continuing to respect Section 0 (never reading `context.md`, `context_current.md`, `archive/`, or `CLAUDE.md`).
+3. **Pass a complete handoff `prompt`** to `CreateConversation` containing:
+   - All project, literature, and verified experiment result sources.
+   - All working rules, formatting rules (`IU`, `APA 7th`, `Edit` rule, `Bullet Points` rule, `Roboto Mono` code styling, `$$...$$` LaTeX rule), `wikipedia-humanizer` skill path, and `AGENTS.md` rules (`indian-english`, excluded files, Graphify-first, no unnecessary follow-up questions).
+   - The full, updated Google Doc state (completed, drafted, pending sections, recent edits, and open fixes).
+   - An instruction for the new chat to internalize the handoff and confirm readiness concisely in 2–3 sentences (in natural Indian English) without running extra commands or asking unnecessary follow-up questions.
+4. **Confirm to the user** in the current chat with the new conversation's title and ID once created.
+
+
 
 

@@ -57,6 +57,7 @@ from src.quality_score import (  # noqa: E402
     LEAD_THRESH,
     NOISE_HI,
     NOISE_LO,
+    predictor_superiority_index,
 )
 
 # Official L2 row. One rule: the confirmed peak of the total sum of squared weights.
@@ -264,38 +265,6 @@ def build_events(runs):
                 f"{len(ev[row_name])} of {len(runs)} seeds; refusing to score"
             )
 
-    # EXPLORATORY Higher-MI signals, added OUTSIDE the per-seed loop above.
-    # Both can legitimately come back None for a seed (population
-    # zero-crossing: the signal may never cross from negative to positive
-    # -- this is exactly why it is EXPLORATORY, not PRIMARY, per
-    # higher_mi.py's "EVENT RULE" section; temporal-control max: only None
-    # if that seed's run had fewer checkpoints than the W=100 window,
-    # which does not happen on the real 401-checkpoint grid but is
-    # guarded in run_nanda_benchmark.py regardless). summarise() below
-    # needs every seed to have a value for every signal name in `ev`, so
-    # each of these is added only if ALL seeds produced a value --
-    # otherwise it is left out of the table with a console note, rather
-    # than crashing on a per_seed[s] KeyError for whichever seed is None.
-    if runs and all(r["summary"].get("higher_mi_predictor") is not None for r in runs):
-        hmi = [r["summary"]["higher_mi_predictor"] for r in runs]
-
-        zc_vals = [b["exploratory"]["population_omega_zero_crossing_epoch"] for b in hmi]
-        if all(v is not None for v in zc_vals):
-            for s, v in enumerate(zc_vals):
-                put("Higher-MI: population omega zero-crossing (exploratory)", s, v)
-        else:
-            missing = [s for s, v in enumerate(zc_vals) if v is None]
-            print(f"[build_events] Higher-MI population zero-crossing (exploratory) "
-                  f"left out of the table -- undefined (never crossed) for seed(s) {missing}")
-
-        tctrl_vals = [b["exploratory"]["temporal_control"]["omega_max_epoch"] for b in hmi]
-        if all(v is not None for v in tctrl_vals):
-            for s, v in enumerate(tctrl_vals):
-                put("Higher-MI: temporal-control omega maximum (exploratory)", s, v)
-        else:
-            missing = [s for s, v in enumerate(tctrl_vals) if v is None]
-            print(f"[build_events] Higher-MI temporal-control maximum (exploratory) "
-                  f"left out of the table -- undefined for seed(s) {missing}")
     return ev
 
 
@@ -400,11 +369,8 @@ def evaluate_frozen_protocol(g_in, p_in, margin=LEAD_MARGIN_EPOCHS, rule="fracti
     }
 
 
-# Every stored event row is scored. Rows whose name contains "exploratory"
-# are reported and do not count towards the predictor-level verdict.
-# A predictor PASSES only if at least one of its other (pre-declared) rows
-# passes. L2, Dropout, Spectral and AGE are included here; they are no
-# longer skipped. 10 Nov 2026.
+# Every stored event row is pre-declared and counts towards the predictor-level
+# verdict. A predictor PASSES if at least one of its pre-declared rows passes.
 PREDICTORS = (
     ("L2:", "L2 Norm"),
     ("Dropout:", "Dropout"),
@@ -647,10 +613,6 @@ def predictor_name(signal):
     return None
 
 
-def is_exploratory(signal):
-    return "exploratory" in signal.lower()
-
-
 def _rho_ok(rho):
     return not (isinstance(rho, float) and np.isnan(rho)) and rho >= RHO_THRESH
 
@@ -740,8 +702,7 @@ def summarise(ev, grok, lead_c=DEFAULT_LEAD_C):
             "pearson": pear,
             "epoch_cv": epoch_cv,
         }
-        # Every predictor row is scored. Exploratory rows are reported
-        # and do not count towards the predictor-level verdict.
+        # Every predictor row is scored as a pre-declared signal.
         verdict = evaluate_frozen_protocol(
             grok, epochs_raw, rule="fraction", c=lead_c
         )
@@ -751,8 +712,8 @@ def summarise(ev, grok, lead_c=DEFAULT_LEAD_C):
         # AGE, HTSR, Weight-PCA, Higher-MI, Commutator Defect).
         if predictor_name(name) is not None:
             attach_superiority_index(verdict)
-        row["row_role"] = "exploratory" if is_exploratory(name) else "predeclared"
-        row["counts_towards_predictor"] = row["row_role"] == "predeclared"
+        row["row_role"] = "predeclared"
+        row["counts_towards_predictor"] = True
         row["frozen_protocol_verdict"] = verdict
         rows.append(row)
     return rows
@@ -776,6 +737,10 @@ def predictor_level_verdicts(rows):
         members = grouped[name]
         counting = [r for r in members if r["counts_towards_predictor"]]
         n_pass = sum(1 for r in counting if r["frozen_protocol_verdict"]["passed"])
+        pred_si = predictor_superiority_index(
+            r["frozen_protocol_verdict"].get("superiority_index")
+            for r in counting
+        )
         if not counting:
             verdict = "NOT_SCORED"
         elif n_pass >= 1:
@@ -787,6 +752,7 @@ def predictor_level_verdicts(rows):
             "verdict": verdict,
             "n_predeclared_rows": len(counting),
             "n_predeclared_passing": n_pass,
+            "superiority_index": pred_si,
             "rows": [
                 _row_verdict_summary(r)
                 for r in members
@@ -840,7 +806,7 @@ def print_table(rows, grok):
 
 def print_verdicts(rows, predictors):
     """Print every row verdict and the predictor-level verdict."""
-    print("\nOfficial frozen-protocol verdicts (every stored row; exploratory does not count):")
+    print("\nOfficial frozen-protocol verdicts (every stored row):")
     for r in rows:
         if "frozen_protocol_verdict" not in r:
             continue
@@ -863,7 +829,12 @@ def print_verdicts(rows, predictors):
             print(f"  superiority_index  = {v['superiority_index']:.4f}")
     print("\nPredictor-level verdicts (PASS only if a pre-declared row PASSES):")
     for p in predictors:
-        print(f"  {p['predictor']:<22} {p['verdict']}  ({p['n_predeclared_passing']}/{p['n_predeclared_rows']} pre-declared rows pass)")
+        si = p.get("superiority_index")
+        si_s = "N/A" if si is None else f"{si:.4f}"
+        print(
+            f"  {p['predictor']:<22} {p['verdict']:<10}"
+            f" ({p['n_predeclared_passing']}/{p['n_predeclared_rows']} pre-declared rows pass, SI={si_s})"
+        )
 
 
 # ─────────────────────────── plots ───────────────────────────

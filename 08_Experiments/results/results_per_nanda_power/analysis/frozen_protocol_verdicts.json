@@ -15,6 +15,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 1,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "L2: confirmed peak of sum w^2 (k=100)",
@@ -51,6 +52,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 2,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "Dropout: variance peak (implemented)",
@@ -115,6 +117,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 6,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "Spectral: k90 minimum (implemented)",
@@ -291,6 +294,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 3,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "AGE: NC1 minimum (implemented)",
@@ -383,6 +387,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 1,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "HTSR: mean alpha minimum (implemented)",
@@ -419,6 +424,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 1,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "Weight-PCA: effective-rank minimum (implemented)",
@@ -455,6 +461,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 1,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "Higher-MI: population omega maximum (implemented)",
@@ -491,6 +498,7 @@
       "verdict": "FAIL",
       "n_predeclared_rows": 1,
       "n_predeclared_passing": 0,
+      "superiority_index": 0.0,
       "rows": [
         {
           "signal": "Commutator Defect: Xu onset on median D (implemented)",

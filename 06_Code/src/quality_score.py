@@ -122,6 +122,20 @@ def superiority_index_from_result(result, corr_thresh=None):
     return superiority_index(lead_frac, rho, noise, corr_thresh=corr_thresh)
 
 
+def predictor_superiority_index(signal_superiority_indices):
+    """Predictor-level Superiority Index from individual signal SI values.
+
+    Takes all individual pre-declared signal Superiority Indices for one
+    predictor (each in [0, 1], with failed signals gated to 0.0) and returns
+    their maximum. Returns None when no pre-declared signal indices exist
+    (corresponding to NOT_SCORED).
+    """
+    values = [float(si) for si in signal_superiority_indices if si is not None]
+    if not values:
+        return None
+    return float(max(values))
+
+
 def quality_score(result, rho_thresh, passed=None):
     """Compute the Predictor Quality Index S and its components.
 

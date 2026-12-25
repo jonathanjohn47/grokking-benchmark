@@ -19,6 +19,7 @@ from analyze_nanda_unified import (  # noqa: E402
     score_saved_run,
     summarise,
 )
+from src.quality_score import predictor_superiority_index  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # Saved run from the previous setup. The canonical folder is
@@ -42,6 +43,8 @@ def test_l2_official_row_is_the_confirmed_peak(scored):
     assert l2["n_predeclared_passing"] == 1
     assert l2["verdict"] == "PASS"
     assert official[0]["verdict"] == "PASS"
+    assert l2["superiority_index"] == pytest.approx(official[0]["superiority_index"], abs=1e-12)
+    assert l2["superiority_index"] > 0.0
 
 
 def test_l2_confirmed_peak_passes_legacy_at_neighbouring_lead_fractions():
@@ -70,16 +73,6 @@ def test_every_predictor_fails(scored):
     }
     got = {p["predictor"]: p["verdict"] for p in scored["predictors"]}
     assert got == expected
-
-
-def test_exploratory_rows_do_not_count(scored):
-    higher = next(p for p in scored["predictors"] if p["predictor"] == "Higher-MI")
-    exploratory = [r for r in higher["rows"] if r["role"] == "exploratory"]
-    assert exploratory
-    assert all(r["counts_towards_predictor"] is False for r in exploratory)
-    predeclared = [r for r in higher["rows"] if r["counts_towards_predictor"]]
-    assert predeclared
-    assert all(r["verdict"] == "FAIL" for r in predeclared)
 
 
 def test_each_row_has_separate_checks(scored):
@@ -156,6 +149,7 @@ def test_canonical_four_predictors_are_scored_and_fail(canonical):
         assert block["verdict"] == "FAIL", predictor
         assert block["n_predeclared_rows"] == 1, predictor
         assert block["n_predeclared_passing"] == 0, predictor
+        assert block["superiority_index"] == 0.0, predictor
         assert [r["signal"] for r in block["rows"]] == [signal]
         row = block["rows"][0]
         assert row["role"] == "predeclared"
@@ -215,4 +209,32 @@ def test_predictor_with_no_rows_is_not_scored():
         assert got[name] == "NOT_SCORED", name
         block = next(p for p in predictors if p["predictor"] == name)
         assert block["n_predeclared_rows"] == 0
+        assert block["superiority_index"] is None
         assert block["rows"] == []
+
+
+def test_predictor_superiority_index_takes_max_of_predeclared_rows():
+    grok = [1000.0, 2000.0, 3000.0, 4000.0, 5000.0]
+    events = {
+        # Failing row (fires post-grok -> SI = 0.0)
+        "AGE: NC1 minimum (implemented)": {0: 6000.0, 1: 6000.0, 2: 6000.0, 3: 6000.0, 4: 6000.0},
+        # Weakly passing row (P_i = 0.75 * G_i -> mean_rel_lead = 0.25)
+        "AGE: log10 NC1 10% of fall": {0: 750.0, 1: 1500.0, 2: 2250.0, 3: 3000.0, 4: 3750.0},
+        # Ideal oracle row (P_i = 0.50 * G_i -> SI = 1.0)
+        "AGE: log10 NC1 50% of fall": {0: 500.0, 1: 1000.0, 2: 1500.0, 3: 2000.0, 4: 2500.0},
+    }
+    predictors = predictor_level_verdicts(summarise(events, grok, lead_c=0.8))
+    age = next(p for p in predictors if p["predictor"] == "AGE")
+    row_sis = [r["superiority_index"] for r in age["rows"]]
+    assert age["verdict"] == "PASS"
+    assert age["n_predeclared_passing"] == 2
+    assert row_sis[0] == 0.0
+    assert 0.0 < row_sis[1] < row_sis[2]
+    assert age["superiority_index"] == pytest.approx(max(row_sis), abs=1e-12)
+    assert age["superiority_index"] == pytest.approx(1.0, abs=1e-12)
+
+    higher = next(p for p in predictors if p["predictor"] == "Higher-MI")
+    assert higher["verdict"] == "NOT_SCORED"
+    assert higher["superiority_index"] is None
+    assert predictor_superiority_index([]) is None
+    assert predictor_superiority_index([0.0, 0.25, 0.8]) == 0.8
