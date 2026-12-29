@@ -1475,8 +1475,8 @@
     "semantic_hash": ""
   },
   "06_Code/scripts/analyze_nanda_unified.py": {
-    "mtime": 1795499011.4720087,
-    "ast_hash": "a4b33e2269d2c4e56c5297ce99dc1d19",
+    "mtime": 1797898603.8412192,
+    "ast_hash": "4cb7b6fc2a8624a4b433352d2a49f34b",
     "semantic_hash": ""
   },
   "06_Code/src/predictors/htsr_alpha.py": {
@@ -1575,8 +1575,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797867076.1489348,
-    "ast_hash": "6649ffd2efa3f7a5c32af60fd1d0c6e1",
+    "mtime": 1798172443.2888632,
+    "ast_hash": "8ff48bda24d2b74ce5b7770af93b60cf",
     "semantic_hash": ""
   },
   "IBM_Plex_Serif/OFL.txt": {
@@ -1710,8 +1710,8 @@
     "semantic_hash": ""
   },
   "06_Code/tests/test_frozen_protocol_verdicts.py": {
-    "mtime": 1795499081.0094302,
-    "ast_hash": "2421ec6bcf8043b8744c28e0eb2f1335",
+    "mtime": 1797898603.8536158,
+    "ast_hash": "87970fee8d2dd63691b88f707d7e98dd",
     "semantic_hash": ""
   },
   "06_Code/tests/test_miss_counts_as_no_lead.py": {
@@ -1960,13 +1960,13 @@
     "semantic_hash": ""
   },
   "06_Code/src/quality_score.py": {
-    "mtime": 1794712977.5412185,
-    "ast_hash": "1849a33a0fff5647cc4867058e605f22",
+    "mtime": 1797897631.444,
+    "ast_hash": "9fae6ea27c5bfa0e6c964f235ffbaa41",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/frozen_protocol_verdicts.json": {
-    "mtime": 1794708926.5699089,
-    "ast_hash": "0d448aee0f0dfd881410a104ff98afaa",
+    "mtime": 1797897682.8424902,
+    "ast_hash": "e78f85dd457c35ff95274f4627f83a17",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/l2_quality_summary.json": {
@@ -1975,13 +1975,13 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/predictor_events.json": {
-    "mtime": 1794708926.5701368,
-    "ast_hash": "7c5d583428b4f82d9474e1626ff5e15d",
+    "mtime": 1797897682.8418548,
+    "ast_hash": "706e1879ff93f8e32e12c6d619702405",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/frozen_protocol_verdicts.json": {
-    "mtime": 1794708926.5703046,
-    "ast_hash": "c7d86348643dd760e8e281e6a6cde343",
+    "mtime": 1797897686.2282434,
+    "ast_hash": "1644611df345dde71e38754b2f27f738",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/l2_quality_summary.json": {
@@ -1990,13 +1990,13 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/predictor_events.json": {
-    "mtime": 1794708926.570545,
-    "ast_hash": "20ff9b7ea0b911cd1b60fde621caf931",
+    "mtime": 1797897686.2272363,
+    "ast_hash": "736b3a316c91d38870740bc29424970b",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/frozen_protocol_verdicts.json": {
-    "mtime": 1795499108.9769042,
-    "ast_hash": "1736b6ff65227ce566a0a6a939465856",
+    "mtime": 1797898615.9793186,
+    "ast_hash": "9733552154b3a476ba431611b76e5025",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/l2_quality_summary.json": {
@@ -2005,7 +2005,7 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/predictor_events.json": {
-    "mtime": 1795499108.976216,
+    "mtime": 1797898615.9785092,
     "ast_hash": "0d012ebda6a4f036c631c31fb0e65573",
     "semantic_hash": ""
   },
@@ -2270,23 +2270,23 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/01_grokking_curves.png": {
-    "mtime": 1795499109.2360349,
-    "ast_hash": "9be23367c856ad4f952180ff8051c96d",
+    "mtime": 1797898616.2174172,
+    "ast_hash": "2761f35d1df76052eb1db1c1ef96ba64",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/02_signals_vs_grok.png": {
-    "mtime": 1795499109.891238,
-    "ast_hash": "b1a7a90d3f856e2f503d8416251b001a",
+    "mtime": 1797898617.1443882,
+    "ast_hash": "aec432ff080a55f403b3b8025e1d40d6",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/03_event_vs_grok_scatter.png": {
-    "mtime": 1795499110.0579443,
-    "ast_hash": "b263105b172b3a160e5d3b06791ffe01",
+    "mtime": 1797898617.2559316,
+    "ast_hash": "d674aa4f24de00be7566a81237b8c10a",
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/04_lead_times.png": {
-    "mtime": 1795499110.1607556,
-    "ast_hash": "f0ba5157bfcda23fecfe1aa41b28bed8",
+    "mtime": 1797898617.3526652,
+    "ast_hash": "eca46d6ee0d7f40758eeba520418187b",
     "semantic_hash": ""
   },
   "06_Code/scripts/plot_bespoke_spectral_age.py": {
@@ -2295,7 +2295,7 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/analysis/spectral_quality_summary.json": {
-    "mtime": 1795499108.977825,
+    "mtime": 1797898615.9797883,
     "ast_hash": "83ce141dfdd9559c1ed2f4997658dc22",
     "semantic_hash": ""
   },
@@ -3080,7 +3080,7 @@
     "semantic_hash": ""
   },
   "08_Experiments/results/results_per_nanda_power/aggregate_higher_mi.json": {
-    "mtime": 1795499108.978094,
+    "mtime": 1797898615.980064,
     "ast_hash": "85bb6dd18735a6eeca67873f36b15146",
     "semantic_hash": ""
   },
@@ -3997,6 +3997,76 @@
   "04_Literature/Papers/02_Mei_Montanari_2020_Double_Descent.pdf": {
     "mtime": 1788436569.9964538,
     "ast_hash": "a2929cf64b35fc13fb9d0372716b6d85",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/spectral_quality_summary.json": {
+    "mtime": 1797897682.8428485,
+    "ast_hash": "0d46262b325890d869c0edab77acbca4",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/spectral_quality_summary.json": {
+    "mtime": 1797897686.2288234,
+    "ast_hash": "78cfa4f6a512fbe44f1b7d235b0924ba",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/01_grokking_curves.png": {
+    "mtime": 1797897683.0701077,
+    "ast_hash": "2761f35d1df76052eb1db1c1ef96ba64",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/02_signals_vs_grok.png": {
+    "mtime": 1797897683.9941673,
+    "ast_hash": "aec432ff080a55f403b3b8025e1d40d6",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/03_event_vs_grok_scatter.png": {
+    "mtime": 1797897684.1264431,
+    "ast_hash": "d674aa4f24de00be7566a81237b8c10a",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.7/04_lead_times.png": {
+    "mtime": 1797897684.2228112,
+    "ast_hash": "eca46d6ee0d7f40758eeba520418187b",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/01_grokking_curves.png": {
+    "mtime": 1797897686.5557182,
+    "ast_hash": "2761f35d1df76052eb1db1c1ef96ba64",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/02_signals_vs_grok.png": {
+    "mtime": 1797897687.5596876,
+    "ast_hash": "aec432ff080a55f403b3b8025e1d40d6",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/03_event_vs_grok_scatter.png": {
+    "mtime": 1797897687.6775787,
+    "ast_hash": "d674aa4f24de00be7566a81237b8c10a",
+    "semantic_hash": ""
+  },
+  "08_Experiments/results/results_per_nanda_power/analysis/c_0.9/04_lead_times.png": {
+    "mtime": 1797897687.7913213,
+    "ast_hash": "eca46d6ee0d7f40758eeba520418187b",
+    "semantic_hash": ""
+  },
+  "06_Code/scripts/animate_svd.py": {
+    "mtime": 1798197008.1039143,
+    "ast_hash": "b71ae745b649ad3af848590404547c19",
+    "semantic_hash": ""
+  },
+  "HANDOFF_CONTEXT.md": {
+    "mtime": 1798350584.7146518,
+    "ast_hash": "642de15bc955aacc59a8e9b44ef9d23e",
+    "semantic_hash": ""
+  },
+  "HTSR-Alpha_Explained.pdf": {
+    "mtime": 1798272000.0996804,
+    "ast_hash": "78d1520396afd00508729c7c46361985",
+    "semantic_hash": ""
+  },
+  "Weight-PCA_Explained.pdf": {
+    "mtime": 1798193138.9801147,
+    "ast_hash": "98a161bee938b5317ec5688568def405",
     "semantic_hash": ""
   }
 }

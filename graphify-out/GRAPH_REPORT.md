@@ -1,16 +1,16 @@
-# Graph Report - grokking-benchmark  (2026-12-22)
+# Graph Report - grokking-benchmark  (2026-12-27)
 
 ## Corpus Check
-- 390 files · ~4,715,178 words
+- 394 files · ~4,764,104 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2698 nodes · 3115 edges · 195 communities (178 shown, 17 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 50 edges (avg confidence: 0.79)
+- 2710 nodes · 3131 edges · 188 communities (171 shown, 17 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 52 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `109dce0c`
+- Built from commit: `949fb39a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -168,26 +168,19 @@
 - [[_COMMUNITY_Community 165|Community 165]]
 - [[_COMMUNITY_Community 166|Community 166]]
 - [[_COMMUNITY_Community 167|Community 167]]
-- [[_COMMUNITY_Community 168|Community 168]]
 - [[_COMMUNITY_Community 169|Community 169]]
 - [[_COMMUNITY_Community 170|Community 170]]
 - [[_COMMUNITY_Community 171|Community 171]]
 - [[_COMMUNITY_Community 172|Community 172]]
 - [[_COMMUNITY_Community 173|Community 173]]
 - [[_COMMUNITY_Community 174|Community 174]]
-- [[_COMMUNITY_Community 175|Community 175]]
-- [[_COMMUNITY_Community 177|Community 177]]
 - [[_COMMUNITY_Community 178|Community 178]]
 - [[_COMMUNITY_Community 179|Community 179]]
-- [[_COMMUNITY_Community 181|Community 181]]
 - [[_COMMUNITY_Community 182|Community 182]]
 - [[_COMMUNITY_Community 183|Community 183]]
 - [[_COMMUNITY_Community 184|Community 184]]
-- [[_COMMUNITY_Community 186|Community 186]]
 - [[_COMMUNITY_Community 188|Community 188]]
 - [[_COMMUNITY_Community 191|Community 191]]
-- [[_COMMUNITY_Community 192|Community 192]]
-- [[_COMMUNITY_Community 193|Community 193]]
 - [[_COMMUNITY_Community 194|Community 194]]
 
 ## God Nodes (most connected - your core abstractions)
@@ -203,12 +196,12 @@
 10. `Indian English Communication Skill` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `score_dropout_metric_signal()` --calls--> `evaluate_metrics()`  [INFERRED]
-  tests/test_dropout_scorer_synthetics.py → 06_Code/scripts/run_control_experiment.py
 - `score_dropout_metric_signal()` --calls--> `evaluate_frozen_protocol()`  [INFERRED]
   tests/test_dropout_scorer_synthetics.py → 06_Code/scripts/analyze_nanda_unified.py
 - `score_dropout_metric_signal()` --calls--> `attach_pass_checks()`  [INFERRED]
   tests/test_dropout_scorer_synthetics.py → 06_Code/scripts/analyze_nanda_unified.py
+- `score_dropout_metric_signal()` --calls--> `evaluate_metrics()`  [INFERRED]
+  tests/test_dropout_scorer_synthetics.py → 06_Code/scripts/run_control_experiment.py
 - `Module` --uses--> `TransformerFourHead`  [INFERRED]
   06_Code/scripts/sanity_commutator_defect.py → archive/Deprecated_Code/src_p97_mainstream_old/models/transformer_four_head.py
 - `test_results_dir_argument_changes_the_read_path()` --calls--> `load_seed()`  [INFERRED]
@@ -220,7 +213,7 @@
 ## Hyperedges (group relationships)
 - **Thesis Organization and Direction** — grokking_benchmark_context_thesis_unified_benchmark, grokking_benchmark_context_jonathan_john, grokking_benchmark_context_sheikh_faisal_rashid, grokking_benchmark_context_iu_internationale_hochschule [EXTRACTED 1.00]
 
-## Communities (195 total, 17 thin omitted)
+## Communities (188 total, 17 thin omitted)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
@@ -239,8 +232,8 @@ Cohesion: 0.07
 Nodes (27): 1.1 What is grokking, 1.2 What a grokking predictor is supposed to do, 1. Prerequisites Recap, 2.1 What a kernel is, 2.2 Why a trained network's hidden layer defines a kernel, 2.3 The representation matrix and the Gram matrix, 2. Kernel Regression Basics, 3.1 Eigenvalues and eigenvectors of $K$ (+19 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.17
-Nodes (22): build_l2_predictor_results(), default_analysis_dir(), load_lead_c_from_config(), load_seed(), main(), _metric_pass_fail(), plot_curves(), plot_leads() (+14 more)
+Cohesion: 0.16
+Nodes (24): build_events(), build_l2_predictor_results(), default_analysis_dir(), fraction_epochs(), load_lead_c_from_config(), load_seed(), load_signal_file_epoch(), main() (+16 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.25
@@ -271,8 +264,8 @@ Cohesion: 0.11
 Nodes (22): compute_weight_pca_for_model(), compute_weight_pca_metrics_for_checkpoint(), effective_rank(), find_global_minimum_epoch(), find_steepest_drop_epoch(), find_threshold_crossing_epoch(), _layer_singular_values(), Weight-PCA predictor (Predictor 7 of 8) — Spectral Dynamics / Rank Minimization (+14 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.19
-Nodes (19): aggregate(), apply_config_constants(), checkpoints_dir_for(), dips_key(), get_done_predictors(), has_saved_checkpoints(), is_predictor_done(), load_config() (+11 more)
+Cohesion: 0.22
+Nodes (17): aggregate(), apply_config_constants(), checkpoints_dir_for(), get_done_predictors(), has_saved_checkpoints(), is_predictor_done(), load_config(), load_summary() (+9 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.33
@@ -284,7 +277,7 @@ Nodes (11): 10. Likely Viva Questions and Model Answers, 1. What This Report Is 
 
 ### Community 17 - "Community 17"
 Cohesion: 0.03
-Nodes (66): Current Project State (Updated — July 6, 2026, later session), Current verified state of `src/models/transformer.py`, Identity & Context, Jonathan's Learning Style Notes (carried forward), Pending (Not Yet Done), Project Plan (unchanged reference material), Session Summary — August 10–11, 2026 (L2 Norm set aside; Dropout predictor started; transformer.py dropout wiring), Session Summary — August 11, 2026 (Dropout predictor attempt #2 — `compute_accuracy` done, `compute_dropout_gap` has a known open bug) (+58 more)
+Nodes (63): Current Project State (Updated — July 6, 2026, later session), Identity & Context, Jonathan's Learning Style Notes (carried forward), Pending (Not Yet Done), Project Plan (unchanged reference material), Session Summary — August 11, 2026 (Dropout predictor attempt #2 — `compute_accuracy` done, `compute_dropout_gap` has a known open bug), Session Summary — August 1, 2026 (L2 Norm predictor: rate-of-decline function built), Session Summary — August 2, 2026 (L2 Norm predictor: average-based threshold rule completed, mentoring session) (+55 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.10
@@ -319,8 +312,8 @@ Cohesion: 0.20
 Nodes (10): _analysis_outputs_present(), BenchmarkAnalyzer, main(), prepare_runs_dir(), Run one training session, then verify it really finished., All run_<N> dirs under runs/, sorted by number., Make runs/ safe to resume into, and return how many runs are already     fully f, _run_dirs() (+2 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.13
-Nodes (15): 1. L2 Norm Predictor, 1. Setup & Execution, 2026-11-16 — Predictor separation completed (L2 / Dropout / Spectral / AGE), [2026-11-25] Frozen-Protocol Power Check Script, [2026-11-25] Negative Control Benchmark Execution ($\lambda = 0.0$, Non-Grokking Baseline), 2. Dropout Predictor, 2. Experimental Outcomes (Criterion 3 Evaluation), 3. Spectral Predictor (+7 more)
+Cohesion: 0.05
+Nodes (41): 10. Post-Hoc Sensitivity Appendix (Non-binding, Read-only), 11. Next Task in Benchmark Sequence, 1. Final Scope Guardrails (Examiner-Proofing), 1. L2 Norm Predictor, 1. Scope and Constraints Honored, 1. Setup & Execution, 1. Step 0: Deletion of Old AGE Implementation, 2026-11-16 — Predictor separation completed (L2 / Dropout / Spectral / AGE) (+33 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.13
@@ -339,8 +332,8 @@ Cohesion: 0.10
 Nodes (11): PredictorMeasurements, Unified measurement collection for L2 Norm and Dropout predictors. Ensures consi, Collects and saves all measurements for both predictors., Generate standalone Dropout visualization graphs., Generate combined PDF report with all measurements., Create subdirectories for each predictor., Apply simple moving average smoothing., Save core training metrics. (+3 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.16
-Nodes (15): evaluate_metrics(), main(), Synthetic control experiment — non-circular Superiority Index validation.  This, Run the three raw metrics through the validity gate and Superiority Index., passes(), quality_score(), Predictor scoring: Superiority Index and legacy Quality Index S.  Superiority In, Superiority Index from an evaluate()/metric result dict. (+7 more)
+Cohesion: 0.15
+Nodes (16): evaluate_metrics(), main(), Synthetic control experiment — non-circular Superiority Index validation.  This, Run the three raw metrics through the validity gate and Superiority Index., passes(), quality_score(), Predictor scoring: Superiority Index and legacy Quality Index S.  Superiority In, Superiority Index from an evaluate()/metric result dict. (+8 more)
 
 ### Community 34 - "Community 34"
 Cohesion: 0.11
@@ -363,8 +356,8 @@ Cohesion: 0.17
 Nodes (12): 10. Voice-mode quality control, 1. Highest-priority rule, 2. Greek alphabet — standard English mathematical pronunciation, 3. Primes, subscripts, and superscripts, 4. Common mathematical operators and symbols, 5. Calculus and analysis, 6. Probability and statistics, 7. Information theory and machine learning (+4 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.17
-Nodes (12): 10. Post-Hoc Sensitivity Appendix (Non-binding, Read-only), 11. Next Task in Benchmark Sequence, 1. Scope and Constraints Honored, 2. Exact Metric Definitions (Section 2 Blueprint), 3. Exact Trigger Rule (Section 3 Blueprint), 4. Implementation Inventory, 5. Phase 3 Results: Detector Causality Unit Tests (9 of 9 Passed), 6. Phase 4 Results: Shared Scorer Synthetic Controls (6 of 6 Passed) (+4 more)
+Cohesion: 0.20
+Nodes (9): 1. Project, Repository & Document Metadata, 2. Non-Negotiable Rules & Exclusions, 3. Communication, Language & Writing Workflow Rules, 4. Shared Substrate & Verified Experiment Sources, 5. Verified `Weight-PCA` Audit (Complete in `3.4.2` & `Weight-PCA_Explained.pdf`), 6. Verified `HTSR Alpha` Audit (Complete in `3.4.2` & `HTSR-Alpha_Explained.pdf`), 7. Current State of the Google Doc (`602` Elements), 8. Pending Work & Next Steps (+1 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.60
@@ -383,8 +376,8 @@ Cohesion: 0.40
 Nodes (5): Addendum 2 — same day: run_full_benchmark.py made fully resumable, Assumption (documented in the code), Files Modified (addendum 2), How resume now works, Tested
 
 ### Community 64 - "Community 64"
-Cohesion: 0.17
-Nodes (11): 0. EXCLUDED FILES AND FOLDERS (USER OVERRIDE), 10. GIT COMMIT RULE, 11. IMPORTANT PROJECT RULE — SHARED MODEL ARCHITECTURE, 12. PENDING / POSTPONED WORK, 15. NON-NEGOTIABLE PROJECT RULES, 1. MANDATORY PRECURSOR — READ `context_current.md` FIRST, 2. MANDATORY COMMUNICATION SKILL — `indian-english`, 3. PROJECT IDENTITY (+3 more)
+Cohesion: 0.15
+Nodes (12): 0. EXCLUDED FILES AND FOLDERS (USER OVERRIDE), 10. GIT COMMIT RULE, 11. IMPORTANT PROJECT RULE — SHARED MODEL ARCHITECTURE, 12. PENDING / POSTPONED WORK, 15. NON-NEGOTIABLE PROJECT RULES, 1. MANDATORY PRECURSOR — READ `context_current.md` FIRST, 2. MANDATORY COMMUNICATION SKILL — `indian-english`, 3. PROJECT IDENTITY (+4 more)
 
 ### Community 65 - "Community 65"
 Cohesion: 0.22
@@ -480,7 +473,7 @@ Nodes (13): Current State, Files Modified Today, FULL SESSION SUMMARY — Septem
 
 ### Community 93 - "Community 93"
 Cohesion: 0.07
-Nodes (37): _accuracies(), _batches(), _chunked_batch_accuracy(), compute_drc_auc(), compute_drc_curve(), compute_dropout_variance(), _forward_hook_count(), _HookDropout (+29 more)
+Nodes (39): _accuracies(), _batches(), _chunked_batch_accuracy(), compute_drc_auc(), compute_drc_curve(), compute_dropout_variance(), _forward_hook_count(), _HookDropout (+31 more)
 
 ### Community 94 - "Community 94"
 Cohesion: 0.20
@@ -651,8 +644,8 @@ Cohesion: 0.40
 Nodes (5): 1. New file — `plot_nanda_results.py` (repo root), 2. `make_pdf.py` — cwd bug found and fixed, Files Modified / Added, Next, Session Summary — September 4, 2026 (New `plot_nanda_results.py`: full plotting tool for the 5-seed Nanda-Unified run; `make_pdf.py` cwd bug found and fixed)
 
 ### Community 136 - "Community 136"
-Cohesion: 0.22
-Nodes (8): 1. Frozen Experimental Setup, 2. Benchmark Rules & Evaluation Protocol, 4. Current Repository State, Current State of the Grokking Predictor Benchmark (`context_current.md`), Dropout Predictor Evaluation on the Experiment (Salah & Yevick signals), Dropout Predictor & Scorer Synthetic Signal Unit Tests, L2 Predictor Signal Dependence Unit Tests, Training setup (Nov 2026)
+Cohesion: 0.33
+Nodes (6): 1. `run_nanda_benchmark.py` — the per-seed table added last session was REVERTED, 2. The same "full numbers" request was instead implemented in `make_pdf.py`, Files Modified / Added, Next, Session Summary — September 4, 2026 (`run_nanda_benchmark.py`'s console table explicitly reverted; full per-seed results moved into `make_pdf.py` instead, as a new RESULTS section built from `aggregate.json`), Verification done
 
 ### Community 137 - "Community 137"
 Cohesion: 0.29
@@ -683,8 +676,8 @@ Cohesion: 0.40
 Nodes (5): Files Modified (this commit), Session Summary — August 17, 2026 (Shadow LayerNorm experiment — commit), Still Open / Next Steps (updated — August 17, 2026, this commit), User instruction this session, What was found (this session, on `git status` at commit time)
 
 ### Community 144 - "Community 144"
-Cohesion: 0.11
-Nodes (20): detect_confirmed_sum_w2_peak(), L2 Norm predictor: Nanda et al. (2023) Figure 7, plus one own-choice rule.  S(t), Global peak of S(t): first epoch of the maximum, and that value., First epoch when S has stayed strictly below its running maximum for k epochs., sum_w2_peak(), Score the L2 row from per-epoch sum_w2 histories.      Does not load the other p, score_l2_saved_histories(), plot_single_run() (+12 more)
+Cohesion: 0.10
+Nodes (22): compute_sum_of_squared_weights(), detect_confirmed_sum_w2_peak(), L2 Norm predictor: Nanda et al. (2023) Figure 7, plus one own-choice rule.  S(t), Total sum of squared weights over all parameters (Nanda et al. 2023, Figure 7)., Global peak of S(t): first epoch of the maximum, and that value., First epoch when S has stayed strictly below its running maximum for k epochs., sum_w2_peak(), Score the L2 row from per-epoch sum_w2 histories.      Does not load the other p (+14 more)
 
 ### Community 145 - "Community 145"
 Cohesion: 0.27
@@ -703,11 +696,11 @@ Cohesion: 0.50
 Nodes (4): Files Modified / Added (this session), Origin of the LayerNorm idea, Session Summary — August 17, 2026 (Shadow LayerNorm experiment — closed, negative result), Still Open / Next Steps (updated — August 17, 2026, this session)
 
 ### Community 149 - "Community 149"
-Cohesion: 0.20
-Nodes (11): attach_superiority_index(), is_exploratory(), predictor_level_verdicts(), predictor_name(), rank_corr(), Attach Validity Gate + Superiority Index using evaluate_metrics from control exp, A predictor PASSES only if at least one pre-declared row PASSES.      A predicto, One row entry for frozen_protocol_verdicts.json. (+3 more)
+Cohesion: 0.21
+Nodes (12): attach_superiority_index(), predictor_level_verdicts(), predictor_name(), rank_corr(), Attach Validity Gate + Superiority Index using evaluate_metrics from control exp, A predictor PASSES only if at least one pre-declared row PASSES.      A predicto, One row entry for frozen_protocol_verdicts.json., _row_verdict_summary() (+4 more)
 
 ### Community 150 - "Community 150"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (6): canonical(), The official scorer's predictor-level verdicts, checked in code.  Loads the save, One official row: the confirmed peak of the total sum of squared weights., scored(), test_l2_confirmed_peak_passes_legacy_at_neighbouring_lead_fractions(), test_l2_official_row_is_the_confirmed_peak()
 
 ### Community 151 - "Community 151"
@@ -719,8 +712,8 @@ Cohesion: 0.40
 Nodes (4): Test Category 1: Injected Feature.     Generate a synthetic power-law distributi, Test Category 2: Null Signal.     Feed the fitter a random Gaussian distribution, test_featureless_null(), test_injected_powerlaw_alpha()
 
 ### Community 153 - "Community 153"
-Cohesion: 0.33
-Nodes (6): build_events(), fraction_epochs(), load_signal_file_epoch(), First epoch at which y has covered `f` of the way from its start to     its fart, Firing epoch from seed_dir/<stem>/<stem>_signal.json.      Returns (found, epoch, events[predictor_signal][seed] = epoch (or None for a miss).
+Cohesion: 0.40
+Nodes (5): 1. Question answered — "why can't L2 Norm be used as a predictor?", 2. Follow-up correction — "isn't the one postdictive run (Run 3) the, Files Modified, Next, Session Summary — September 4, 2026 (Discussion: why L2 Norm cannot be used as a grokking predictor — full review of plots, results and numbers; no code changed)
 
 ### Community 154 - "Community 154"
 Cohesion: 0.27
@@ -747,8 +740,8 @@ Cohesion: 0.28
 Nodes (8): detect_dropout_grokking_transition(), Test Category 2: The Injected Grokking Transition.      Generate synthetic accur, Test Category 3: Dropout Variance Scaling.      Generate synthetic evaluation ac, Predictor logic for detecting a grokking transition from Dropout Robustness Curv, Test Category 1: The Flat/No-Grokking Signal.      Generate synthetic training a, test_dropout_variance_scaling(), test_flat_no_grokking_signal(), test_injected_grokking_transition()
 
 ### Community 160 - "Community 160"
-Cohesion: 0.20
-Nodes (10): 3. Predictor Benchmark Evaluations, Note on Removed Predictor: Correlation Traps, Predictor 1: L2 Norm, Predictor 2: Dropout, Predictor 3: Spectral, Predictor 4: AGE (Adaptive Grokking Epoch via Neural Collapse), Predictor 5: HTSR Alpha, Predictor 6: Weight-PCA (+2 more)
+Cohesion: 0.04
+Nodes (45): 1. Conditional Noise Stress Test False-Positive Rate ($P_i \sim \text{Uniform}[0, G_i]$), 1. Core Thesis Narrative & Overarching Scientific Theory, 1. Final Scope Guardrails (Grok-Audited Examiner-Proofing), 1. Frozen Experimental Setup, 1. Re-Framing the Baseline and Benchmark Hierarchy, [2026-11-23] Final Examiner Guardrails, Pass/Fail Provenance & Onset Math (Addendum), [2026-11-23] Finalized Thesis Framing, Predictor Taxonomy & Examiner-Proof Protocol (Authoritative Update), 2. Benchmark Rules & Evaluation Protocol (+37 more)
 
 ### Community 161 - "Community 161"
 Cohesion: 0.25
@@ -768,31 +761,27 @@ Nodes (6): Cleanup & Preparation, Commit, Current State, Files Modified, Next, S
 
 ### Community 165 - "Community 165"
 Cohesion: 0.50
-Nodes (4): 1. Question answered — "what is the point of many different seeds?", Files Modified, Next, Session Summary — September 4, 2026 (Discussion: why the benchmark uses multiple seeds — no code changed)
+Nodes (4): _checkpoint_predictor_commutator_defect(), Per-checkpoint Commutator Defect measurement at one probe eta.      Returns (che, CHECKPOINT_PREDICTOR_FUNCS["commutator_defect"] — Xu (2026)     Commutator Defec, _run_commutator_defect_pass()
 
 ### Community 166 - "Community 166"
 Cohesion: 0.33
 Nodes (8): detect_variance_drop_epoch(), Test Category 1: Perfect Predictive Signal.      Feed the scorer a synthetic Dro, Test Category 2: Uncorrelated/Random Signal.      Feed the scorer a synthetic Dr, Detects the epoch of a sharp, sustained drop in variance.      Identifies the ep, Feeds extracted firing epochs and ground-truth grokking epochs to the benchmark, score_dropout_metric_signal(), test_perfect_predictive_signal(), test_uncorrelated_random_signal()
 
 ### Community 167 - "Community 167"
-Cohesion: 0.10
-Nodes (19): 1. Decision — Dropout will NOT be evaluated as a live/causal predictor, 1. `run_nanda_benchmark.py` — the per-seed table added last session was REVERTED, 2. The same "full numbers" request was instead implemented in `make_pdf.py`, 2. What this decision means going forward, 3. Files Modified, Addendum — same day: two legacy plot scripts brought up to date (sweep + current layout), Core Philosophy, End-of-session state — September 2, 2026 (+11 more)
-
-### Community 168 - "Community 168"
-Cohesion: 0.22
-Nodes (9): 1. Core Thesis Narrative & Overarching Scientific Theory, [2026-11-23] Finalized Thesis Framing, Predictor Taxonomy & Examiner-Proof Protocol (Authoritative Update), 2. Frozen Canonical Testbed & Evaluation Protocol, 3. Restructured Predictor Taxonomy (Eliminating "Apples-to-Oranges" Criticism), 4. Strict Control Terminology Standard, 5. Viva Defense Protocol (Key Talking Points), Relegated Metrics (Removed from Main Early-Warning Comparison Table), Tier 1: Core Direct-Domain Benchmark (6 Predictors — "Apples-to-Apples") (+1 more)
+Cohesion: 0.09
+Nodes (21): 1. Decision — Dropout will NOT be evaluated as a live/causal predictor, 1. New finding — final L2-norm/Σw² vs grok-epoch correlation sign-flips on seed 4 alone, 1. Question answered — "what is the point of many different seeds?", 2. What this decision means going forward, 3. Files Modified, Addendum — same day: two legacy plot scripts brought up to date (sweep + current layout), Core Philosophy, End-of-session state — September 2, 2026 (+13 more)
 
 ### Community 170 - "Community 170"
-Cohesion: 0.12
-Nodes (22): attach_pass_checks(), evaluate_frozen_protocol(), lead_flags(), Score the HTSR Alpha row from the saved per-checkpoint htsr_signal.json files., Score the Weight-PCA row from the saved per-checkpoint weight_pca_signal.json fi, Score the Higher-MI row from the saved per-checkpoint higher_mi_signal.json file, Score the Commutator Defect row from the saved per-checkpoint signal files., Boolean lead mask, one entry per firing seed.      rule="fraction": P_i < c * G_ (+14 more)
+Cohesion: 0.13
+Nodes (20): attach_pass_checks(), evaluate_frozen_protocol(), lead_flags(), Score the HTSR Alpha row from the saved per-checkpoint htsr_signal.json files., Score the Weight-PCA row from the saved per-checkpoint weight_pca_signal.json fi, Score the Higher-MI row from the saved per-checkpoint higher_mi_signal.json file, Score the Commutator Defect row from the saved per-checkpoint signal files., Boolean lead mask, one entry per firing seed.      rule="fraction": P_i < c * G_ (+12 more)
 
 ### Community 171 - "Community 171"
-Cohesion: 0.22
-Nodes (9): 1. Step 0: Deletion of Old AGE Implementation, 2. Step 1: Signal Definition and Mathematical Foundation, 3. Step 2: Implementation Details, 4. Step 3: Unit Tests for Detector Validation, 5. Step 4: Unit Tests for Scorer Validation, 6. Step 5: Empirical Execution Results, 7. Step 6: Formal Scoring and Verdict, 8. Physical Interpretation (+1 more)
+Cohesion: 0.50
+Nodes (4): _metric_pass_fail(), print_l2_predictor_results(), Pass/Fail for one Validity Gate metric using control thresholds., Human-readable multi-section console summary for L2 evaluation.
 
 ### Community 172 - "Community 172"
-Cohesion: 0.25
-Nodes (8): 1. Re-Framing the Baseline and Benchmark Hierarchy, 2. Positioning the Control Validation Setup as the Primary Benchmark Metric, 3. Revised Structural Hierarchy of the Benchmark, 4. Append-Only Status & Harmonization Note, 5. Predictor Quality Index S (PR #35, 15 Nov 2026), 6.1 Non-circular control experiment redesign (1 December 2026, commit `bed1ee5`), 6. Control experiment redesign: Superiority Index (PR #40, merge `5b321dc`, 15 November 2026), 6. Structural Evaluation Protocol Reframing — Synthetic Control Framework as Primary Benchmark Metric (November 2026)
+Cohesion: 0.67
+Nodes (3): Current verified state of `src/models/transformer.py`, Session Summary — August 10–11, 2026 (L2 Norm set aside; Dropout predictor started; transformer.py dropout wiring), Still Open / Next Steps (superseded — see next session below, dropout work reverted)
 
 ### Community 173 - "Community 173"
 Cohesion: 0.33
@@ -802,14 +791,6 @@ Nodes (6): 1. Document Page Numbering (Pagination), 2. Page Numbers in Citations
 Cohesion: 0.33
 Nodes (5): Unit tests for AGE scorer with frozen protocol., Test 2: Synthetic NC1 curve that drops AFTER grok should FAIL., Test 1: Synthetic NC1 curve that drops 500 epochs before grok should PASS., test_negative_control(), test_positive_control()
 
-### Community 175 - "Community 175"
-Cohesion: 0.50
-Nodes (4): _checkpoint_predictor_commutator_defect(), Per-checkpoint Commutator Defect measurement at one probe eta.      Returns (che, CHECKPOINT_PREDICTOR_FUNCS["commutator_defect"] — Xu (2026)     Commutator Defec, _run_commutator_defect_pass()
-
-### Community 177 - "Community 177"
-Cohesion: 0.40
-Nodes (5): 1. Conditional Noise Stress Test False-Positive Rate ($P_i \sim \text{Uniform}[0, G_i]$), 2. Treatment of HTSR Alpha Values Below 2 ($\alpha < 2$), 3. Auxiliary Script `REPO_ROOT` Definitions, 4. Commutator Defect Open Attack Points, 5. Unresolved — Needs Jonathan's Check
-
 ### Community 178 - "Community 178"
 Cohesion: 0.18
 Nodes (10): 337. `CLAUDE.md`, Commit, Part I: Documentation, Source Code & Data Files, Part II: Visual Figures & Diagnostic Plots, Part III: Model Checkpoints Inventory (.pt), Part III: Model Checkpoints Inventory (.pt), Project Comprehensive Compilation, Scope & Inclusions (+2 more)
@@ -818,56 +799,40 @@ Nodes (10): 337. `CLAUDE.md`, Commit, Part I: Documentation, Source Code & Data 
 Cohesion: 0.67
 Nodes (3): Current final state of relevant files (this session's end), Session Summary — August 7, 2026 (zero-crossing trigger fails on 3rd run; plateau investigation; trigger criteria formalized; linear/overlay plots added), Still Open / Next Steps (updated — August 7, 2026, session close, "continue tomorrow")
 
-### Community 181 - "Community 181"
-Cohesion: 0.40
-Nodes (5): 1. Final Scope Guardrails (Examiner-Proofing), [2026-11-23] Final Examiner Guardrails, Pass/Fail Provenance & Taxonomy Lock, 2. The 4 Quantitative Pass/Fail Gates, 3. Exact Mathematical Definitions, 4. Final Predictor Taxonomy
-
 ### Community 182 - "Community 182"
 Cohesion: 0.22
-Nodes (11): compute_sum_of_squared_weights(), Total sum of squared weights over all parameters (Nanda et al. 2023, Figure 7)., grok_epoch_from(), grok_epochs_by_threshold(), limit_cycle_check(), _num_or_none(), First epoch at which test accuracy exceeds `threshold` (default: the     primary, {"0.99": epoch, "0.9": epoch, "0.95": epoch} for every threshold in     GROK_THR (+3 more)
+Nodes (11): dips_key(), grok_epoch_from(), grok_epochs_by_threshold(), limit_cycle_check(), _num_or_none(), First epoch at which test accuracy exceeds `threshold` (default: the     primary, {"0.99": epoch, "0.9": epoch, "0.95": epoch} for every threshold in     GROK_THR, Detect the post-grok test-accuracy oscillation seen in the p=113     run_1 (test (+3 more)
 
 ### Community 184 - "Community 184"
 Cohesion: 0.40
 Nodes (4): Test Category 1: Null Signal (Independent Variables).     If three variables are, Test Category 2: Injected Feature (Synergy).     If F2 = F0 + F1, the variables, test_independent_null(), test_synergistic_feature()
 
-### Community 186 - "Community 186"
-Cohesion: 0.40
-Nodes (5): 1. Final Scope Guardrails (Grok-Audited Examiner-Proofing), [2026-11-23] Final Examiner Guardrails, Pass/Fail Provenance & Onset Math (Addendum), 2. Literature Provenance of the 3 Pass/Fail Criteria, 3. Exact Mathematical Definition of $t_{\text{grok}}$ and $t_{\text{onset}}$, 4. Domain Alignment Defense for Tier 1 Predictors
-
 ### Community 191 - "Community 191"
 Cohesion: 0.33
 Nodes (6): 1. What was asked and checked, 2. Restated answer (for the record, in one place), 3. File added — `Literature/Salah and Yevick.pdf`, 4. Files Modified / Added, Next, Session Summary — September 5, 2026 (Literature-mapping check for Dropout predictor; Salah & Yevick PDF added to `Literature/`; committed)
-
-### Community 192 - "Community 192"
-Cohesion: 0.40
-Nodes (5): 1. Question answered — "why can't L2 Norm be used as a predictor?", 2. Follow-up correction — "isn't the one postdictive run (Run 3) the, Files Modified, Next, Session Summary — September 4, 2026 (Discussion: why L2 Norm cannot be used as a grokking predictor — full review of plots, results and numbers; no code changed)
-
-### Community 193 - "Community 193"
-Cohesion: 0.50
-Nodes (4): 1. New finding — final L2-norm/Σw² vs grok-epoch correlation sign-flips on seed 4 alone, Files Modified, Next, Session Summary — September 4, 2026 (Supplementary: computed correlation stats for the L2-Norm "why it fails" discussion — new number, not previously on record)
 
 ### Community 194 - "Community 194"
 Cohesion: 0.50
 Nodes (4): 1. What happened, in order, 2. Files Modified, Next, Session Summary — September 4, 2026 (Dropout predictor REOPENED — literature search found a directly-relevant paper (Salah & Yevick) after the earlier "formally closed" decision; decision reversed; Opencode prompt drafted, not yet implemented)
 
 ## Knowledge Gaps
-- **1537 isolated node(s):** `0. EXCLUDED FILES AND FOLDERS (USER OVERRIDE)`, `Required procedure`, `2. MANDATORY COMMUNICATION SKILL — `indian-english``, `Communication priority`, `Mandatory pre-send check` (+1532 more)
+- **1546 isolated node(s):** `1. Project, Repository & Document Metadata`, `2. Non-Negotiable Rules & Exclusions`, `3. Communication, Language & Writing Workflow Rules`, `4. Shared Substrate & Verified Experiment Sources`, `5. Verified `Weight-PCA` Audit (Complete in `3.4.2` & `Weight-PCA_Explained.pdf`)` (+1541 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Part I: Project Documentation, Source Code & Data Files` connect `Community 134` to `Community 178`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Why does `Part II: Visual Figures & Diagnostic Plots` connect `Community 138` to `Community 178`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Why does `Part I: Project Documentation, Source Code & Data Files` connect `Community 134` to `Community 178`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Why does `Project Comprehensive Compilation` connect `Community 178` to `Community 138`, `Community 134`, `Community 151`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `score_saved_run()` (e.g. with `canonical()` and `scored()`) actually correct?**
   _`score_saved_run()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `plot_bespoke_spectral_age.py ================================ Strict bespoke dia`, `Apply standard clean styling.`, `Load trajectories, exact checkpoint epochs, and metrics for all seeds strictly.` to the rest of the system?**
-  _1846 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `1. Project, Repository & Document Metadata`, `2. Non-Negotiable Rules & Exclusions`, `3. Communication, Language & Writing Workflow Rules` to the rest of the system?**
+  _1855 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.058823529411764705 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
