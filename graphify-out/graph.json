@@ -21,14 +21,184 @@
   },
   "nodes": [
     {
+      "label": "animate_svd.py",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_animate_svd",
+      "community": 89,
+      "norm_label": "animate_svd.py"
+    },
+    {
+      "label": "compute_effective_rank()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_compute_effective_rank",
+      "community": 89,
+      "norm_label": "compute_effective_rank()"
+    },
+    {
+      "label": "ndarray",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "ndarray",
+      "community": 89,
+      "norm_label": "ndarray"
+    },
+    {
+      "label": "canonical_svd()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_canonical_svd",
+      "community": 89,
+      "norm_label": "canonical_svd()"
+    },
+    {
+      "label": "interp_orthogonal()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L56",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_interp_orthogonal",
+      "community": 89,
+      "norm_label": "interp_orthogonal()"
+    },
+    {
+      "label": "transform_at_t()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L68",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_transform_at_t",
+      "community": 89,
+      "norm_label": "transform_at_t()"
+    },
+    {
+      "label": "build_unit_geometry()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L90",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_build_unit_geometry",
+      "community": 89,
+      "norm_label": "build_unit_geometry()"
+    },
+    {
+      "label": "run_demo()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L101",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_run_demo",
+      "community": 89,
+      "norm_label": "run_demo()"
+    },
+    {
+      "label": "Path",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L101",
+      "_origin": "ast",
+      "id": "path",
+      "community": 89,
+      "norm_label": "path"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L378",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_main",
+      "community": 89,
+      "norm_label": "main()"
+    },
+    {
+      "label": "Same formula as 06_Code/src/predictors/weight_pca.py::effective_rank.",
+      "file_type": "rationale",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L29",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_rationale_29",
+      "community": 89,
+      "norm_label": "same formula as 06_code/src/predictors/weight_pca.py::effective_rank."
+    },
+    {
+      "label": "Compute SVD and flip signs when possible so U and V^T are pure rotations.",
+      "file_type": "rationale",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L43",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_rationale_43",
+      "community": 89,
+      "norm_label": "compute svd and flip signs when possible so u and v^t are pure rotations."
+    },
+    {
+      "label": "Smoothly interpolate from I to an orthogonal 2x2 matrix M.",
+      "file_type": "rationale",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L57",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_rationale_57",
+      "community": 89,
+      "norm_label": "smoothly interpolate from i to an orthogonal 2x2 matrix m."
+    },
+    {
+      "label": "Return cumulative transform M(t), U, s, Vt, and stage label for t in [0, 3].",
+      "file_type": "rationale",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L69",
+      "_origin": "ast",
+      "id": "scripts_animate_svd_rationale_69",
+      "community": 89,
+      "norm_label": "return cumulative transform m(t), u, s, vt, and stage label for t in [0, 3]."
+    },
+    {
+      "label": "plot_lambda0_predictor_signals.py",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/plot_lambda0_predictor_signals.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_plot_lambda0_predictor_signals",
+      "community": 181,
+      "norm_label": "plot_lambda0_predictor_signals.py"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "06_Code/scripts/plot_lambda0_predictor_signals.py",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "scripts_plot_lambda0_predictor_signals_main",
+      "community": 181,
+      "norm_label": "main()"
+    },
+    {
+      "label": "Regenerate 02_lambda0_predictor_signals.png with clear legends.",
+      "file_type": "rationale",
+      "source_file": "06_Code/scripts/plot_lambda0_predictor_signals.py",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scripts_plot_lambda0_predictor_signals_rationale_1",
+      "community": 181,
+      "norm_label": "regenerate 02_lambda0_predictor_signals.png with clear legends."
+    },
+    {
       "label": "HANDOFF_CONTEXT.md",
       "file_type": "document",
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "handoff_context",
       "community": 47,
-      "norm_label": "handoff_context.md"
+      "norm_label": "handoff_context.md",
+      "id": "handoff_context"
     },
     {
       "label": "Thesis Handoff Context, Rules & Current State",
@@ -36,9 +206,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "handoff_context_thesis_handoff_context_rules_current_state",
       "community": 47,
-      "norm_label": "thesis handoff context, rules & current state"
+      "norm_label": "thesis handoff context, rules & current state",
+      "id": "handoff_context_thesis_handoff_context_rules_current_state"
     },
     {
       "label": "1. Project, Repository & Document Metadata",
@@ -46,9 +216,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L8",
       "_origin": "ast",
-      "id": "handoff_context_1_project_repository_document_metadata",
       "community": 47,
-      "norm_label": "1. project, repository & document metadata"
+      "norm_label": "1. project, repository & document metadata",
+      "id": "handoff_context_1_project_repository_document_metadata"
     },
     {
       "label": "2. Non-Negotiable Rules & Exclusions",
@@ -56,9 +226,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L27",
       "_origin": "ast",
-      "id": "handoff_context_2_non_negotiable_rules_exclusions",
       "community": 47,
-      "norm_label": "2. non-negotiable rules & exclusions"
+      "norm_label": "2. non-negotiable rules & exclusions",
+      "id": "handoff_context_2_non_negotiable_rules_exclusions"
     },
     {
       "label": "3. Communication, Language & Writing Workflow Rules",
@@ -66,9 +236,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L46",
       "_origin": "ast",
-      "id": "handoff_context_3_communication_language_writing_workflow_rules",
       "community": 47,
-      "norm_label": "3. communication, language & writing workflow rules"
+      "norm_label": "3. communication, language & writing workflow rules",
+      "id": "handoff_context_3_communication_language_writing_workflow_rules"
     },
     {
       "label": "4. Shared Substrate & Verified Experiment Sources",
@@ -76,9 +246,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L82",
       "_origin": "ast",
-      "id": "handoff_context_4_shared_substrate_verified_experiment_sources",
       "community": 47,
-      "norm_label": "4. shared substrate & verified experiment sources"
+      "norm_label": "4. shared substrate & verified experiment sources",
+      "id": "handoff_context_4_shared_substrate_verified_experiment_sources"
     },
     {
       "label": "5. Verified `Weight-PCA` Audit (Complete in `3.4.2` & `Weight-PCA_Explained.pdf`)",
@@ -86,9 +256,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L108",
       "_origin": "ast",
-      "id": "handoff_context_5_verified_weight_pca_audit_complete_in_3_4_2_weight_pca_explained_pdf",
       "community": 47,
-      "norm_label": "5. verified `weight-pca` audit (complete in `3.4.2` & `weight-pca_explained.pdf`)"
+      "norm_label": "5. verified `weight-pca` audit (complete in `3.4.2` & `weight-pca_explained.pdf`)",
+      "id": "handoff_context_5_verified_weight_pca_audit_complete_in_3_4_2_weight_pca_explained_pdf"
     },
     {
       "label": "6. Verified `HTSR Alpha` Audit (Complete in `3.4.2` & `HTSR-Alpha_Explained.pdf`)",
@@ -96,9 +266,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L134",
       "_origin": "ast",
-      "id": "handoff_context_6_verified_htsr_alpha_audit_complete_in_3_4_2_htsr_alpha_explained_pdf",
       "community": 47,
-      "norm_label": "6. verified `htsr alpha` audit (complete in `3.4.2` & `htsr-alpha_explained.pdf`)"
+      "norm_label": "6. verified `htsr alpha` audit (complete in `3.4.2` & `htsr-alpha_explained.pdf`)",
+      "id": "handoff_context_6_verified_htsr_alpha_audit_complete_in_3_4_2_htsr_alpha_explained_pdf"
     },
     {
       "label": "7. Current State of the Google Doc (`602` Elements)",
@@ -106,9 +276,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L163",
       "_origin": "ast",
-      "id": "handoff_context_7_current_state_of_the_google_doc_602_elements",
       "community": 47,
-      "norm_label": "7. current state of the google doc (`602` elements)"
+      "norm_label": "7. current state of the google doc (`602` elements)",
+      "id": "handoff_context_7_current_state_of_the_google_doc_602_elements"
     },
     {
       "label": "8. Pending Work & Next Steps",
@@ -116,9 +286,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L188",
       "_origin": "ast",
-      "id": "handoff_context_8_pending_work_next_steps",
       "community": 47,
-      "norm_label": "8. pending work & next steps"
+      "norm_label": "8. pending work & next steps",
+      "id": "handoff_context_8_pending_work_next_steps"
     },
     {
       "label": "analyze_nanda_unified.py",
@@ -136,7 +306,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L71",
       "_origin": "ast",
-      "community": 170,
+      "community": 5,
       "norm_label": "resolve_results_dir()",
       "id": "scripts_analyze_nanda_unified_resolve_results_dir"
     },
@@ -166,7 +336,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L132",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "fraction_epochs()",
       "id": "scripts_analyze_nanda_unified_fraction_epochs"
     },
@@ -176,7 +346,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L166",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "load_signal_file_epoch()",
       "id": "scripts_analyze_nanda_unified_load_signal_file_epoch"
     },
@@ -186,7 +356,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L189",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "build_events()",
       "id": "scripts_analyze_nanda_unified_build_events"
     },
@@ -226,7 +396,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L386",
       "_origin": "ast",
-      "community": 144,
+      "community": 5,
       "norm_label": "score_l2_saved_histories()",
       "id": "scripts_analyze_nanda_unified_score_l2_saved_histories"
     },
@@ -486,7 +656,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L72",
       "_origin": "ast",
-      "community": 170,
+      "community": 5,
       "norm_label": "absolute results folder. default is the new canonical run.      none and \"\" both",
       "id": "scripts_analyze_nanda_unified_rationale_72"
     },
@@ -496,7 +666,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L133",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "first epoch at which y has covered `f` of the way from its start to     its fart",
       "id": "scripts_analyze_nanda_unified_rationale_133"
     },
@@ -506,7 +676,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L167",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "firing epoch from seed_dir/<stem>/<stem>_signal.json.      returns (found, epoch",
       "id": "scripts_analyze_nanda_unified_rationale_167"
     },
@@ -516,7 +686,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L190",
       "_origin": "ast",
-      "community": 5,
+      "community": 161,
       "norm_label": "events[predictor_signal][seed] = epoch (or none for a miss).",
       "id": "scripts_analyze_nanda_unified_rationale_190"
     },
@@ -546,7 +716,7 @@
       "source_file": "06_Code/scripts/analyze_nanda_unified.py",
       "source_location": "L387",
       "_origin": "ast",
-      "community": 144,
+      "community": 5,
       "norm_label": "score the l2 row from per-epoch sum_w2 histories.      does not load the other p",
       "id": "scripts_analyze_nanda_unified_rationale_387"
     },
@@ -736,7 +906,7 @@
       "source_file": "06_Code/src/quality_score.py",
       "source_location": "L80",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "superiority_index()",
       "id": "src_quality_score_superiority_index"
     },
@@ -746,7 +916,7 @@
       "source_file": "06_Code/src/quality_score.py",
       "source_location": "L113",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "superiority_index_from_result()",
       "id": "src_quality_score_superiority_index_from_result"
     },
@@ -806,7 +976,7 @@
       "source_file": "06_Code/src/quality_score.py",
       "source_location": "L81",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "superiority index from the three raw gate metrics.      returns 0.0 if the valid",
       "id": "src_quality_score_rationale_81"
     },
@@ -816,7 +986,7 @@
       "source_file": "06_Code/src/quality_score.py",
       "source_location": "L114",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "superiority index from an evaluate()/metric result dict.",
       "id": "src_quality_score_rationale_114"
     },
@@ -2866,7 +3036,7 @@
       "source_file": "06_Code/scripts/run_control_experiment.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "run_control_experiment.py",
       "id": "scripts_run_control_experiment"
     },
@@ -2876,7 +3046,7 @@
       "source_file": "06_Code/scripts/run_control_experiment.py",
       "source_location": "L56",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "evaluate_metrics()",
       "id": "scripts_run_control_experiment_evaluate_metrics"
     },
@@ -2886,7 +3056,7 @@
       "source_file": "06_Code/scripts/run_control_experiment.py",
       "source_location": "L207",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "main()",
       "id": "scripts_run_control_experiment_main"
     },
@@ -2896,7 +3066,7 @@
       "source_file": "06_Code/scripts/run_control_experiment.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "synthetic control experiment \u2014 non-circular superiority index validation.  this",
       "id": "scripts_run_control_experiment_rationale_1"
     },
@@ -2906,7 +3076,7 @@
       "source_file": "06_Code/scripts/run_control_experiment.py",
       "source_location": "L57",
       "_origin": "ast",
-      "community": 33,
+      "community": 154,
       "norm_label": "run the three raw metrics through the validity gate and superiority index.",
       "id": "scripts_run_control_experiment_rationale_57"
     },
@@ -11468,7 +11638,7 @@
       "source_file": "06_Code/scripts/plot_results_per_nanda_power.py",
       "source_location": "L85",
       "_origin": "ast",
-      "community": 18,
+      "community": 168,
       "norm_label": "format_superiority_index()",
       "id": "scripts_plot_results_per_nanda_power_format_superiority_index"
     },
@@ -11478,7 +11648,7 @@
       "source_file": "06_Code/scripts/plot_results_per_nanda_power.py",
       "source_location": "L97",
       "_origin": "ast",
-      "community": 18,
+      "community": 168,
       "norm_label": "format_metric()",
       "id": "scripts_plot_results_per_nanda_power_format_metric"
     },
@@ -11488,7 +11658,7 @@
       "source_file": "06_Code/scripts/plot_results_per_nanda_power.py",
       "source_location": "L106",
       "_origin": "ast",
-      "community": 18,
+      "community": 168,
       "norm_label": "l2_eval_annotation()",
       "id": "scripts_plot_results_per_nanda_power_l2_eval_annotation"
     },
@@ -11638,7 +11808,7 @@
       "source_file": "06_Code/scripts/plot_results_per_nanda_power.py",
       "source_location": "L86",
       "_origin": "ast",
-      "community": 18,
+      "community": 168,
       "norm_label": "safe display string for si; failed gate (null or 0.0) becomes n/a.",
       "id": "scripts_plot_results_per_nanda_power_rationale_86"
     },
@@ -11648,7 +11818,7 @@
       "source_file": "06_Code/scripts/plot_results_per_nanda_power.py",
       "source_location": "L107",
       "_origin": "ast",
-      "community": 18,
+      "community": 168,
       "norm_label": "plain-text box for validity gate + superiority index.",
       "id": "scripts_plot_results_per_nanda_power_rationale_107"
     },
@@ -11848,7 +12018,7 @@
       "source_file": "06_Code/scripts/run_nanda_benchmark.py",
       "source_location": "L366",
       "_origin": "ast",
-      "community": 182,
+      "community": 14,
       "norm_label": "dips_key()",
       "id": "scripts_run_nanda_benchmark_dips_key"
     },
@@ -12048,7 +12218,7 @@
       "source_file": "06_Code/scripts/run_nanda_benchmark.py",
       "source_location": "L367",
       "_origin": "ast",
-      "community": 182,
+      "community": 14,
       "norm_label": "key under which limit_cycle_check stores its dip count. with the     primary gro",
       "id": "scripts_run_nanda_benchmark_rationale_367"
     },
@@ -13833,16 +14003,6 @@
       "id": "scripts_plot_commutator_defect_stage6_xu_baseline_and_threshold"
     },
     {
-      "label": "ndarray",
-      "file_type": "code",
-      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
-      "source_location": "L61",
-      "_origin": "ast",
-      "community": 89,
-      "norm_label": "ndarray",
-      "id": "ndarray"
-    },
-    {
       "label": "load_run()",
       "file_type": "code",
       "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
@@ -14388,7 +14548,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "run_l2_positive_control.py",
       "id": "scripts_run_l2_positive_control"
     },
@@ -14398,7 +14558,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L48",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "synthetic_firing_epochs()",
       "id": "scripts_run_l2_positive_control_synthetic_firing_epochs"
     },
@@ -14408,7 +14568,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L53",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "compute_gate_inputs()",
       "id": "scripts_run_l2_positive_control_compute_gate_inputs"
     },
@@ -14418,7 +14578,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L74",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "build_payload()",
       "id": "scripts_run_l2_positive_control_build_payload"
     },
@@ -14428,7 +14588,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L109",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "make_plot()",
       "id": "scripts_run_l2_positive_control_make_plot"
     },
@@ -14438,7 +14598,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L183",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "main()",
       "id": "scripts_run_l2_positive_control_main"
     },
@@ -14448,7 +14608,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "l2 predictor positive control \u2014 synthetic perfect signal through the evaluation",
       "id": "scripts_run_l2_positive_control_rationale_1"
     },
@@ -14458,7 +14618,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L49",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "p_i = int(0.5 * g_i) \u2014 mid-point relative lead for every seed.",
       "id": "scripts_run_l2_positive_control_rationale_49"
     },
@@ -14468,7 +14628,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L54",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "compute lead fraction, spearman rho, and mean relative lead (noise margin).",
       "id": "scripts_run_l2_positive_control_rationale_54"
     },
@@ -14478,7 +14638,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L75",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "full results payload; superiority index is always a float (0.0 on fail).",
       "id": "scripts_run_l2_positive_control_rationale_75"
     },
@@ -14488,7 +14648,7 @@
       "source_file": "06_Code/scripts/run_l2_positive_control.py",
       "source_location": "L110",
       "_origin": "ast",
-      "community": 161,
+      "community": 154,
       "norm_label": "scatter of synthetic (g_i, p_i) with y=x and y=0.5x reference lines.",
       "id": "scripts_run_l2_positive_control_rationale_110"
     },
@@ -16118,7 +16278,7 @@
       "source_file": "06_Code/src/predictors/l2_norm.py",
       "source_location": "L20",
       "_origin": "ast",
-      "community": 144,
+      "community": 182,
       "norm_label": "compute_sum_of_squared_weights()",
       "id": "predictors_l2_norm_compute_sum_of_squared_weights"
     },
@@ -16158,7 +16318,7 @@
       "source_file": "06_Code/src/predictors/l2_norm.py",
       "source_location": "L21",
       "_origin": "ast",
-      "community": 144,
+      "community": 182,
       "norm_label": "total sum of squared weights over all parameters (nanda et al. 2023, figure 7).",
       "id": "predictors_l2_norm_rationale_21"
     },
@@ -18048,7 +18208,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "plot_results_four_head.py",
       "id": "src_p97_mainstream_old_plot_results_four_head"
     },
@@ -18058,7 +18218,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L51",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "migrate_legacy_flat_run()",
       "id": "src_p97_mainstream_old_plot_results_four_head_migrate_legacy_flat_run"
     },
@@ -18068,7 +18228,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L73",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "discover_run_dirs()",
       "id": "src_p97_mainstream_old_plot_results_four_head_discover_run_dirs"
     },
@@ -18078,7 +18238,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L87",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "load_run_data()",
       "id": "src_p97_mainstream_old_plot_results_four_head_load_run_data"
     },
@@ -18088,7 +18248,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L113",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "plot_single_run()",
       "id": "src_p97_mainstream_old_plot_results_four_head_plot_single_run"
     },
@@ -18098,7 +18258,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L289",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "plot_comparison()",
       "id": "src_p97_mainstream_old_plot_results_four_head_plot_comparison"
     },
@@ -18108,7 +18268,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L52",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "same migration as train_four_head.py \u2014 kept here too so this     script can be r",
       "id": "src_p97_mainstream_old_plot_results_four_head_rationale_52"
     },
@@ -18118,7 +18278,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L74",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "finds every run_<n> folder inside base_dir, sorted by run number     (not alphab",
       "id": "src_p97_mainstream_old_plot_results_four_head_rationale_74"
     },
@@ -18128,7 +18288,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L114",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "recreates this run's own 8 plots, saved inside results/four_head/run_<n>/ itself",
       "id": "src_p97_mainstream_old_plot_results_four_head_rationale_114"
     },
@@ -18138,7 +18298,7 @@
       "source_file": "archive/Deprecated_Code/src_p97_mainstream_old/plot_results_four_head.py",
       "source_location": "L290",
       "_origin": "ast",
-      "community": 18,
+      "community": 136,
       "norm_label": "builds 4 plots overlaying every discovered run together, saved     directly in r",
       "id": "src_p97_mainstream_old_plot_results_four_head_rationale_290"
     },
@@ -18888,7 +19048,7 @@
       "source_file": "tests/test_l2_signal_dependence.py",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 144,
+      "community": 175,
       "norm_label": "test_l2_signal_dependence.py",
       "id": "tests_test_l2_signal_dependence"
     },
@@ -18898,7 +19058,7 @@
       "source_file": "tests/test_l2_signal_dependence.py",
       "source_location": "L17",
       "_origin": "ast",
-      "community": 144,
+      "community": 175,
       "norm_label": "test_featureless_null_signal()",
       "id": "tests_test_l2_signal_dependence_test_featureless_null_signal"
     },
@@ -18908,7 +19068,7 @@
       "source_file": "tests/test_l2_signal_dependence.py",
       "source_location": "L34",
       "_origin": "ast",
-      "community": 144,
+      "community": 175,
       "norm_label": "test_injected_feature_signal()",
       "id": "tests_test_l2_signal_dependence_test_injected_feature_signal"
     },
@@ -18918,7 +19078,7 @@
       "source_file": "tests/test_l2_signal_dependence.py",
       "source_location": "L18",
       "_origin": "ast",
-      "community": 144,
+      "community": 175,
       "norm_label": "test 1: the featureless null test.     this test proves the detector does not fi",
       "id": "tests_test_l2_signal_dependence_rationale_18"
     },
@@ -18928,7 +19088,7 @@
       "source_file": "tests/test_l2_signal_dependence.py",
       "source_location": "L35",
       "_origin": "ast",
-      "community": 144,
+      "community": 175,
       "norm_label": "test 2: the injected feature test.     this test proves the detector locks preci",
       "id": "tests_test_l2_signal_dependence_rationale_35"
     },
@@ -22288,7 +22448,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L472",
       "_origin": "ast",
-      "community": 17,
+      "community": 192,
       "norm_label": "session summary \u2014 july 7, 2026 (`__getitem__` review cycle, close-out)",
       "id": "context_split_context_part1_of_3_session_summary_july_7_2026_getitem_review_cycle_close_out"
     },
@@ -22298,7 +22458,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L555",
       "_origin": "ast",
-      "community": 17,
+      "community": 192,
       "norm_label": "still open / next steps (updated \u2014 july 7, 2026, session close)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_july_7_2026_session_close"
     },
@@ -22408,7 +22568,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L1098",
       "_origin": "ast",
-      "community": 17,
+      "community": 193,
       "norm_label": "session summary \u2014 july 9, 2026 (debug tracing added to transformer.py, image asset cleanup)",
       "id": "context_split_context_part1_of_3_session_summary_july_9_2026_debug_tracing_added_to_transformer_py_image_asset_cleanup"
     },
@@ -22418,7 +22578,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L1119",
       "_origin": "ast",
-      "community": 17,
+      "community": 193,
       "norm_label": "still open / next steps (unchanged from july 8 close-out)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_unchanged_from_july_8_close_out"
     },
@@ -22878,7 +23038,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L2328",
       "_origin": "ast",
-      "community": 179,
+      "community": 17,
       "norm_label": "session summary \u2014 august 7, 2026 (zero-crossing trigger fails on 3rd run; plateau investigation; trigger criteria formalized; linear/overlay plots added)",
       "id": "context_split_context_part1_of_3_session_summary_august_7_2026_zero_crossing_trigger_fails_on_3rd_run_plateau_investigation_trigger_criteria_formalized_linear_overlay_plots_added"
     },
@@ -22888,7 +23048,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L2359",
       "_origin": "ast",
-      "community": 179,
+      "community": 17,
       "norm_label": "current final state of relevant files (this session's end)",
       "id": "context_split_context_part1_of_3_current_final_state_of_relevant_files_this_session_s_end"
     },
@@ -22898,7 +23058,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L2366",
       "_origin": "ast",
-      "community": 179,
+      "community": 17,
       "norm_label": "still open / next steps (updated \u2014 august 7, 2026, session close, \"continue tomorrow\")",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_august_7_2026_session_close_continue_tomorrow"
     },
@@ -22968,7 +23128,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L2494",
       "_origin": "ast",
-      "community": 17,
+      "community": 186,
       "norm_label": "session summary \u2014 august 11, 2026 (dropout predictor attempt #2 \u2014 `compute_accuracy` done, `compute_dropout_gap` has a known open bug)",
       "id": "context_split_context_part1_of_3_session_summary_august_11_2026_dropout_predictor_attempt_2_compute_accuracy_done_compute_dropout_gap_has_a_known_open_bug"
     },
@@ -22978,7 +23138,7 @@
       "source_file": "context_split/context_part1_of_3.md",
       "source_location": "L2552",
       "_origin": "ast",
-      "community": 17,
+      "community": 186,
       "norm_label": "still open / next steps (updated \u2014 august 11, 2026, this session)",
       "id": "context_split_context_part1_of_3_still_open_next_steps_updated_august_11_2026_this_session"
     },
@@ -25928,7 +26088,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2047",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "session summary \u2014 september 4, 2026 (`run_nanda_benchmark.py`'s console table explicitly reverted; full per-seed results moved into `make_pdf.py` instead, as a new results section built from `aggregate.json`)",
       "id": "context_split_context_part2_of_3_session_summary_september_4_2026_run_nanda_benchmark_py_s_console_table_explicitly_reverted_full_per_seed_results_moved_into_make_pdf_py_instead_as_a_new_results_section_built_from_aggregate_json"
     },
@@ -25938,7 +26098,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2049",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "1. `run_nanda_benchmark.py` \u2014 the per-seed table added last session was reverted",
       "id": "context_split_context_part2_of_3_1_run_nanda_benchmark_py_the_per_seed_table_added_last_session_was_reverted"
     },
@@ -25948,7 +26108,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2068",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "2. the same \"full numbers\" request was instead implemented in `make_pdf.py`",
       "id": "context_split_context_part2_of_3_2_the_same_full_numbers_request_was_instead_implemented_in_make_pdf_py"
     },
@@ -25958,7 +26118,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2112",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "verification done",
       "id": "context_split_context_part2_of_3_verification_done_2112"
     },
@@ -25968,7 +26128,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2130",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "files modified / added",
       "id": "context_split_context_part2_of_3_files_modified_added_2130"
     },
@@ -25978,7 +26138,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2136",
       "_origin": "ast",
-      "community": 136,
+      "community": 167,
       "norm_label": "next",
       "id": "context_split_context_part2_of_3_next_2136"
     },
@@ -26038,7 +26198,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2257",
       "_origin": "ast",
-      "community": 167,
+      "community": 179,
       "norm_label": "session summary \u2014 september 4, 2026 (discussion: why the benchmark uses multiple seeds \u2014 no code changed)",
       "id": "context_split_context_part2_of_3_session_summary_september_4_2026_discussion_why_the_benchmark_uses_multiple_seeds_no_code_changed"
     },
@@ -26048,7 +26208,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2259",
       "_origin": "ast",
-      "community": 167,
+      "community": 179,
       "norm_label": "1. question answered \u2014 \"what is the point of many different seeds?\"",
       "id": "context_split_context_part2_of_3_1_question_answered_what_is_the_point_of_many_different_seeds"
     },
@@ -26058,7 +26218,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2286",
       "_origin": "ast",
-      "community": 167,
+      "community": 179,
       "norm_label": "files modified",
       "id": "context_split_context_part2_of_3_files_modified_2286"
     },
@@ -26068,7 +26228,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2290",
       "_origin": "ast",
-      "community": 167,
+      "community": 179,
       "norm_label": "next",
       "id": "context_split_context_part2_of_3_next_2290"
     },
@@ -26178,7 +26338,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2524",
       "_origin": "ast",
-      "community": 167,
+      "community": 177,
       "norm_label": "session summary \u2014 september 4, 2026 (supplementary: computed correlation stats for the l2-norm \"why it fails\" discussion \u2014 new number, not previously on record)",
       "id": "context_split_context_part2_of_3_session_summary_september_4_2026_supplementary_computed_correlation_stats_for_the_l2_norm_why_it_fails_discussion_new_number_not_previously_on_record"
     },
@@ -26188,7 +26348,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2526",
       "_origin": "ast",
-      "community": 167,
+      "community": 177,
       "norm_label": "1. new finding \u2014 final l2-norm/\u03c3w2 vs grok-epoch correlation sign-flips on seed 4 alone",
       "id": "context_split_context_part2_of_3_1_new_finding_final_l2_norm_\u03c3w2_vs_grok_epoch_correlation_sign_flips_on_seed_4_alone"
     },
@@ -26198,7 +26358,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2559",
       "_origin": "ast",
-      "community": 167,
+      "community": 177,
       "norm_label": "files modified",
       "id": "context_split_context_part2_of_3_files_modified_2559"
     },
@@ -26208,7 +26368,7 @@
       "source_file": "context_split/context_part2_of_3.md",
       "source_location": "L2565",
       "_origin": "ast",
-      "community": 167,
+      "community": 177,
       "norm_label": "next",
       "id": "context_split_context_part2_of_3_next_2565"
     },
@@ -27137,12 +27297,285 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_build_unit_geometry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_canonical_svd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_compute_effective_rank",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_interp_orthogonal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L378",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_run_demo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "scripts_animate_svd",
+      "target": "scripts_animate_svd_transform_at_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_compute_effective_rank",
+      "target": "ndarray",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_rationale_29",
+      "target": "scripts_animate_svd_compute_effective_rank",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_canonical_svd",
+      "target": "ndarray",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_interp_orthogonal",
+      "target": "ndarray",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_transform_at_t",
+      "target": "ndarray",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
+      "source_location": "L255",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_plot_commutator_defect_stage6_acc_at_epoch",
+      "target": "ndarray"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
+      "source_location": "L263",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_plot_commutator_defect_stage6_first_memorisation_epoch",
+      "target": "ndarray"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_plot_commutator_defect_stage6_positive_for_log",
+      "target": "ndarray"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_plot_commutator_defect_stage6_xu_baseline_and_threshold",
+      "target": "ndarray"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_rationale_43",
+      "target": "scripts_animate_svd_canonical_svd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_transform_at_t",
+      "target": "scripts_animate_svd_canonical_svd",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_rationale_57",
+      "target": "scripts_animate_svd_interp_orthogonal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_transform_at_t",
+      "target": "scripts_animate_svd_interp_orthogonal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_rationale_69",
+      "target": "scripts_animate_svd_transform_at_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_run_demo",
+      "target": "scripts_animate_svd_build_unit_geometry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L388",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_main",
+      "target": "scripts_animate_svd_run_demo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/animate_svd.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "scripts_animate_svd_run_demo",
+      "target": "path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_lambda0_predictor_signals.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "scripts_plot_lambda0_predictor_signals",
+      "target": "scripts_plot_lambda0_predictor_signals_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "06_Code/scripts/plot_lambda0_predictor_signals.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "scripts_plot_lambda0_predictor_signals_rationale_1",
+      "target": "scripts_plot_lambda0_predictor_signals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context",
-      "target": "handoff_context_thesis_handoff_context_rules_current_state",
-      "confidence_score": 1.0
+      "target": "handoff_context_thesis_handoff_context_rules_current_state"
     },
     {
       "relation": "contains",
@@ -27150,9 +27583,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_1_project_repository_document_metadata",
-      "confidence_score": 1.0
+      "target": "handoff_context_1_project_repository_document_metadata"
     },
     {
       "relation": "contains",
@@ -27160,9 +27593,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_2_non_negotiable_rules_exclusions",
-      "confidence_score": 1.0
+      "target": "handoff_context_2_non_negotiable_rules_exclusions"
     },
     {
       "relation": "contains",
@@ -27170,9 +27603,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_3_communication_language_writing_workflow_rules",
-      "confidence_score": 1.0
+      "target": "handoff_context_3_communication_language_writing_workflow_rules"
     },
     {
       "relation": "contains",
@@ -27180,9 +27613,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_4_shared_substrate_verified_experiment_sources",
-      "confidence_score": 1.0
+      "target": "handoff_context_4_shared_substrate_verified_experiment_sources"
     },
     {
       "relation": "contains",
@@ -27190,9 +27623,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L108",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_5_verified_weight_pca_audit_complete_in_3_4_2_weight_pca_explained_pdf",
-      "confidence_score": 1.0
+      "target": "handoff_context_5_verified_weight_pca_audit_complete_in_3_4_2_weight_pca_explained_pdf"
     },
     {
       "relation": "contains",
@@ -27200,9 +27633,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_6_verified_htsr_alpha_audit_complete_in_3_4_2_htsr_alpha_explained_pdf",
-      "confidence_score": 1.0
+      "target": "handoff_context_6_verified_htsr_alpha_audit_complete_in_3_4_2_htsr_alpha_explained_pdf"
     },
     {
       "relation": "contains",
@@ -27210,9 +27643,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L163",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_7_current_state_of_the_google_doc_602_elements",
-      "confidence_score": 1.0
+      "target": "handoff_context_7_current_state_of_the_google_doc_602_elements"
     },
     {
       "relation": "contains",
@@ -27220,9 +27653,9 @@
       "source_file": "HANDOFF_CONTEXT.md",
       "source_location": "L188",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "handoff_context_thesis_handoff_context_rules_current_state",
-      "target": "handoff_context_8_pending_work_next_steps",
-      "confidence_score": 1.0
+      "target": "handoff_context_8_pending_work_next_steps"
     },
     {
       "relation": "contains",
@@ -44656,50 +45089,6 @@
       "target": "scripts_plot_commutator_defect_stage6_xu_baseline_and_threshold"
     },
     {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
-      "source_location": "L61",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "scripts_plot_commutator_defect_stage6_xu_baseline_and_threshold",
-      "target": "ndarray"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
-      "source_location": "L255",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "scripts_plot_commutator_defect_stage6_acc_at_epoch",
-      "target": "ndarray"
-    },
-    {
-      "relation": "references",
-      "context": "parameter_type",
-      "confidence": "EXTRACTED",
-      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
-      "source_location": "L263",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "scripts_plot_commutator_defect_stage6_first_memorisation_epoch",
-      "target": "ndarray"
-    },
-    {
-      "relation": "references",
-      "context": "return_type",
-      "confidence": "EXTRACTED",
-      "source_file": "06_Code/scripts/plot_commutator_defect_stage6.py",
-      "source_location": "L127",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "scripts_plot_commutator_defect_stage6_positive_for_log",
-      "target": "ndarray"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -59015,5 +59404,5 @@
       "source_file": "context.md"
     }
   ],
-  "built_at_commit": "949fb39ae15ac9de7989909d7613ce3330a45565"
+  "built_at_commit": "352b9197d53c6795eb0c30e55053cbe2fff8d4f8"
 }
