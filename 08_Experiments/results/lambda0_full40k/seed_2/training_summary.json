@@ -1,0 +1,19 @@
+{
+  "seed": 2,
+  "epochs_requested": 40000,
+  "epochs_completed": 40000,
+  "final_train_acc": 1.0,
+  "final_test_acc": 0.08524443450050341,
+  "final_train_loss": 3.423765160270875e-10,
+  "final_test_loss": 186.42105102539062,
+  "sum_w2_epoch_0": 1779.1196899414062,
+  "sum_w2_epoch_last_pre_step": 8237.06876592338,
+  "sum_w2_epoch_40000": 8237.364834137261,
+  "n_skipped_epochs": 0,
+  "skipped_epochs": [],
+  "n_tier1_warnings": 0,
+  "tier1_warning_epochs": [],
+  "tier3_exit": false,
+  "tier3_exit_epoch": null,
+  "wall_time_sec": 18661.7
+}
