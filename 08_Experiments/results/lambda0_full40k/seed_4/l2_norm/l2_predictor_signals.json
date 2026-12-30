@@ -1,0 +1,8 @@
+{
+  "signal": "sum of squared weights",
+  "rule": "confirmed peak (own choice)",
+  "k": 100,
+  "peak_epoch": 39999,
+  "peak_S": 8321.990311264992,
+  "confirmed_peak_epoch": 1644
+}
