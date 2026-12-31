@@ -805,8 +805,11 @@
     0.10600782515310499,
     0.10597053445515879
   ],
+  "s0_value": 0.8554591993835224,
+  "firing_threshold": 0.1710918398767045,
+  "firing_epoch": 11500,
   "grok_epoch": 8253,
-  "norm_eff_rank_min_epoch": 40000,
-  "norm_eff_rank_min_value": 0.10597053445515879,
-  "norm_eff_rank_min_to_grok_ratio": 4.846722403974312
+  "firing_to_grok_ratio": 1.3934326911426147,
+  "num_checkpoints": 401,
+  "threshold_source": "0.2 of S(0), from Yunis et al. Fig. 2(c), approximate value read from the colorbar"
 }
