@@ -805,11 +805,12 @@
     0.10711427274360179,
     0.10462577888363732
   ],
-  "s0_value": 0.854316614109555,
-  "firing_threshold": 0.170863322821911,
-  "firing_epoch": 9300,
+  "firing_epoch": 2000,
+  "drop_at_firing": 0.2948098029859594,
+  "window_epochs": 2000,
+  "drop_threshold": 0.11,
+  "threshold_source": "0.11 drop per 2000 epochs, from Yunis et al. 2024 (arXiv:2408.11804) Fig. 2(c): steepest phase 0.43 -> 0.32 between epochs 14,000-16,000, approximate values read from the figure heatmap (Layer 5 NormEffRank).",
   "grok_epoch": 6637,
-  "firing_to_grok_ratio": 1.4012354979659485,
-  "num_checkpoints": 401,
-  "threshold_source": "0.2 of S(0), from Yunis et al. Fig. 2(c), approximate value read from the colorbar"
+  "firing_to_grok_ratio": 0.30134096730450505,
+  "num_checkpoints": 401
 }

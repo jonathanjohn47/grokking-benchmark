@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Runner for Weight-PCA v2 (causal level-crossing rule: S(t) <= 0.2 * S(0)).
+"""Runner for Weight-PCA v3 (causal window-drop rule: S(t - 2000) - S(t) >= 0.11).
 
-Signal computation is identical to v1:
+Signal computation is identical to v1/v2:
   - 7 Linear layers (query, key, value, attn_out, mlp_in, mlp_out, output_head)
   - effective_rank = exp(H(p)) / R, CPU float64 SVD
   - mean NormEffRank across the 7 layers
   - checkpoints 0..40000 step 100 (401 points by default)
 
-Firing rule (only rule in v2):
-  - P_i = first checkpoint epoch t such that S(t) <= 0.2 * S(0)
-  - 0.2 of S(0), from Yunis et al. Fig. 2(c), approximate value read from the colorbar
+Firing rule (only rule in v3):
+  - P_i = first checkpoint epoch t such that S(t - 2000) - S(t) >= 0.11
+  - 0.11 drop per 2000 epochs, from Yunis et al. 2024 (arXiv:2408.11804) Fig. 2(c):
+    steepest phase 0.43 -> 0.32 between epochs 14,000-16,000,
+    approximate values read from the figure heatmap (Layer 5 NormEffRank).
 """
 
 import argparse
@@ -27,10 +29,11 @@ if SRC not in sys.path:
 
 from models.transformer_four_head import TransformerFourHead
 from predictors.weight_pca import (
-    THRESHOLD_FRACTION,
+    DROP_THRESHOLD,
     THRESHOLD_SOURCE,
+    WINDOW_EPOCHS,
     compute_weight_pca_metrics_for_checkpoint,
-    find_level_crossing_epoch,
+    find_window_drop_epoch,
 )
 
 DEFAULT_RESULTS_DIR = os.path.join(
@@ -55,7 +58,7 @@ def load_grok_epoch(seed_dir):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Run Weight-PCA v2 (level-crossing rule) on saved checkpoints."
+        description="Run Weight-PCA v3 (window-drop rule) on saved checkpoints."
     )
     parser.add_argument(
         "--results-dir",
@@ -83,10 +86,16 @@ def parse_args():
         help="Checkpoint epoch step (default: 100).",
     )
     parser.add_argument(
-        "--fraction",
+        "--window-epochs",
+        type=int,
+        default=WINDOW_EPOCHS,
+        help="Lookback window in epochs for the causal window-drop rule (default: 2000).",
+    )
+    parser.add_argument(
+        "--drop-threshold",
         type=float,
-        default=THRESHOLD_FRACTION,
-        help="Threshold fraction of S(0) for the causal level-crossing rule (default: 0.2).",
+        default=DROP_THRESHOLD,
+        help="Minimum drop S(t - window_epochs) - S(t) to fire (default: 0.11).",
     )
     return parser.parse_args()
 
@@ -95,17 +104,15 @@ def main():
     args = parse_args()
     results_dir = os.path.abspath(args.results_dir)
     checkpoint_epochs = list(range(0, args.max_epoch + 1, args.step))
-    if checkpoint_epochs[0] != 0:
-        raise ValueError("Checkpoint grid must start at epoch 0 to define S(0).")
 
     # Weights are immediately moved to CPU float64 for SVD inside weight_pca.py,
     # so loading checkpoints directly on CPU avoids redundant MPS transfers.
     device = torch.device("cpu")
 
     print(
-        f"Weight-PCA v2 | results_dir={results_dir} | seeds={args.seeds} | "
+        f"Weight-PCA v3 | results_dir={results_dir} | seeds={args.seeds} | "
         f"checkpoints={len(checkpoint_epochs)} (0..{args.max_epoch} step {args.step}) | "
-        f"fraction={args.fraction}"
+        f"window_epochs={args.window_epochs} | drop_threshold={args.drop_threshold}"
     )
 
     for seed in args.seeds:
@@ -113,7 +120,7 @@ def main():
         ckpt_dir = os.path.join(seed_dir, "checkpoints")
         grok_epoch = load_grok_epoch(seed_dir)
 
-        print(f"\n[Seed {seed}] Computing Weight-PCA v2 over {len(checkpoint_epochs)} checkpoints...")
+        print(f"\n[Seed {seed}] Computing Weight-PCA v3 over {len(checkpoint_epochs)} checkpoints...")
         model = TransformerFourHead(
             vocab_size=MODULUS + 1, d_model=D_MODEL, num_heads=NUM_HEADS
         ).to(device)
@@ -131,8 +138,11 @@ def main():
             if epoch % 10000 == 0:
                 print(f"  epoch {epoch:5d}: norm_eff_rank = {metrics['norm_eff_rank']:.4f}")
 
-        firing_epoch, s0_value, firing_threshold = find_level_crossing_epoch(
-            checkpoint_epochs, norm_eff_rank_history, fraction=args.fraction
+        firing_epoch, drop_at_firing, window_epochs, drop_threshold = find_window_drop_epoch(
+            checkpoint_epochs,
+            norm_eff_rank_history,
+            window_epochs=args.window_epochs,
+            drop_threshold=args.drop_threshold,
         )
         firing_to_grok_ratio = (
             float(firing_epoch) / float(grok_epoch)
@@ -147,21 +157,23 @@ def main():
         block = {
             "weight_pca_checkpoints": checkpoint_epochs,
             "norm_eff_rank_history": norm_eff_rank_history,
-            "s0_value": s0_value,
-            "firing_threshold": firing_threshold,
             "firing_epoch": firing_epoch,
+            "drop_at_firing": drop_at_firing,
+            "window_epochs": window_epochs,
+            "drop_threshold": drop_threshold,
+            "threshold_source": THRESHOLD_SOURCE,
             "grok_epoch": grok_epoch,
             "firing_to_grok_ratio": firing_to_grok_ratio,
             "num_checkpoints": len(checkpoint_epochs),
-            "threshold_source": THRESHOLD_SOURCE,
         }
         with open(out_path, "w") as f:
             json.dump(block, f, indent=2)
 
+        drop_str = f"{drop_at_firing:.6f}" if drop_at_firing is not None else "None"
         print(
-            f"[Seed {seed}] Done -> S(0)={s0_value:.6f}, "
-            f"threshold={firing_threshold:.6f}, "
-            f"firing_epoch={firing_epoch}, grok_epoch={grok_epoch}, "
+            f"[Seed {seed}] Done -> firing_epoch={firing_epoch}, "
+            f"drop_at_firing={drop_str}, window_epochs={window_epochs}, "
+            f"drop_threshold={drop_threshold}, grok_epoch={grok_epoch}, "
             f"ratio={firing_to_grok_ratio}"
         )
 
