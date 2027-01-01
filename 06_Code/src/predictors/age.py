@@ -1,8 +1,42 @@
-"""AGE predictor (Predictor 4 of 8) — Adaptive Grokking Epoch via Neural Collapse."""
+"""AGE predictor (Predictor 4 of 8) — Adaptive Grokking Epoch via Neural Collapse.
+
+Metric source:
+  Papyan, Han, & Donoho (2020), arXiv:2008.08186 (NC1 concept).
+  Beaglehole, Súkeník, Mondelli, & Belkin (2024), arXiv:2402.13728, p. 9
+  (exact scalar ratio tr(Sigma_W) / tr(Sigma_B)).
+
+Mechanism bridge citation (indirect, via AGOP — does NOT define NC1):
+  Mallinar et al. (2025), arXiv:2407.20199.
+
+Firing rule (causal sliding window-drop on log10(NC1)):
+  P_i = first checkpoint epoch t such that
+        log10(NC1(t - 2000)) - log10(NC1(t)) >= 4.4
+        (equivalently, drop rate >= 4.4 / 2000.0 = 0.0022 log10 units/epoch).
+
+  Visual approximation from Beaglehole et al. (2024, arXiv:2402.13728), Fig. 2,
+  Row B, Layer 5 (CIFAR-10 ResNet: ~100 -> ~0.0035 and then flat, so the total
+  log10 drop across a 2,000-epoch window remains ~4.4).
+
+  On the 100-epoch checkpoint grid, the 2,000-epoch window slides forward by
+  one checkpoint (100 epochs) at every step from t >= 2000 onward, overlapping
+  by 1,900 epochs: [0 -> 2000], [100 -> 2100], ..., [38000 -> 40000].
+"""
 import torch
 import numpy as np
 
 _EPS = 1e-12
+
+# Causal sliding window-drop firing rule parameters.
+WINDOW_EPOCHS = 2000
+REF_LOG_DROP = 4.4
+REF_WINDOW_EPOCHS = 2000.0
+LOG_DROP_RATE_THRESHOLD = REF_LOG_DROP / REF_WINDOW_EPOCHS  # 0.0022 log10/epoch
+DROP_THRESHOLD = REF_LOG_DROP                               # 4.4 log10 per 2,000 epochs
+THRESHOLD_SOURCE = (
+    "4.4 log10(NC1) drop per 2,000-epoch sliding window (0.0022 log10/epoch), "
+    "visually approximated from Beaglehole et al. (2024, arXiv:2402.13728) Fig. 2, "
+    "Row B, Layer 5 (CIFAR-10 ResNet: ~100 -> ~0.0035, then flat plateau)."
+)
 
 def compute_age_metrics_for_checkpoint(model, train_loader, device):
     """Compute NC1 for one frozen checkpoint.
@@ -79,3 +113,77 @@ def compute_age_metrics_for_checkpoint(model, train_loader, device):
         "fn": float(fn),
         "N": int(N)
     }
+
+
+# --------------------------------------------------------------------------
+# Causal sliding window-drop rate firing rule (log10 NC1)
+# --------------------------------------------------------------------------
+
+def find_window_drop_epoch(
+    checkpoints,
+    nc1_signal,
+    window_epochs=WINDOW_EPOCHS,
+    drop_rate_threshold=LOG_DROP_RATE_THRESHOLD,
+):
+    """Causal sliding window-drop rate event rule for AGE (on log10(NC1)).
+
+    P_i = first checkpoint epoch t such that
+          (log10(NC1(t - window_epochs)) - log10(NC1(t))) / window_epochs
+          >= drop_rate_threshold.
+
+    Default threshold:
+      4.4 log10(NC1) drop over a 2,000-epoch sliding window
+      (rate = 4.4 / 2000.0 = 0.0022 log10(NC1) units dropped per epoch).
+
+    On the 100-epoch checkpoint grid, the 2,000-epoch window slides forward by
+    one checkpoint (100 epochs) at every step from t >= 2000 onward,
+    overlapping by 1,900 epochs:
+      [0 -> 2000], [100 -> 2100], [200 -> 2200], ..., [38000 -> 40000].
+
+    Causal: uses only NC1(t - window_epochs) and NC1(t) in order (no future
+    checkpoints required; safe to run online during training).
+
+    Returns (firing_epoch, log_drop_at_firing, log_drop_rate_at_firing,
+             window_epochs, drop_rate_threshold).
+    The first three entries are None if no sliding window reaches
+    drop_rate_threshold (or if the input is empty). Non-finite or non-positive
+    NC1 values are skipped safely.
+    """
+    if len(checkpoints) != len(nc1_signal):
+        raise ValueError(
+            f"checkpoints length ({len(checkpoints)}) != nc1_signal length ({len(nc1_signal)})"
+        )
+    if window_epochs <= 0:
+        raise ValueError(f"window_epochs must be positive, got {window_epochs}")
+    if len(checkpoints) == 0:
+        return None, None, None, window_epochs, float(drop_rate_threshold)
+
+    epoch_to_value = {}
+    for epoch, value in zip(checkpoints, nc1_signal):
+        t = int(epoch)
+        s_t = float(value)
+        epoch_to_value[t] = s_t
+
+        if t < window_epochs or not np.isfinite(s_t) or s_t <= 0.0:
+            continue
+
+        t_start = t - window_epochs
+        if t_start not in epoch_to_value:
+            continue
+
+        s_start = epoch_to_value[t_start]
+        if not np.isfinite(s_start) or s_start <= 0.0:
+            continue
+
+        log_drop = float(np.log10(s_start) - np.log10(s_t))
+        log_drop_rate = log_drop / window_epochs
+        if log_drop_rate >= drop_rate_threshold:
+            return (
+                t,
+                log_drop,
+                float(log_drop_rate),
+                window_epochs,
+                float(drop_rate_threshold),
+            )
+
+    return None, None, None, window_epochs, float(drop_rate_threshold)
