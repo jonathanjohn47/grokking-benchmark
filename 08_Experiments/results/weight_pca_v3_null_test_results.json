@@ -1,0 +1,79 @@
+{
+  "rule_tested": "find_window_drop_epoch",
+  "source_module": "06_Code/src/predictors/weight_pca.py",
+  "window_epochs": 2000,
+  "drop_threshold": 0.11,
+  "grid": {
+    "start": 0,
+    "end": 40000,
+    "step": 100,
+    "num_checkpoints": 401
+  },
+  "tests": [
+    {
+      "name": "Test 1 \u2014 Flat-line null",
+      "input": "Constant 0.85 across all 401 checkpoints (0\u201340000, step 100)",
+      "expected": {
+        "firing_epoch": null,
+        "max_window_drop_note": "0.0 (or ~1e-16 rounding)"
+      },
+      "observed": {
+        "firing_epoch": null,
+        "drop_at_firing": null,
+        "window_epochs": 2000,
+        "drop_threshold": 0.11,
+        "max_window_drop": 0.0,
+        "max_window_range": [
+          0,
+          2000
+        ],
+        "margin_below_threshold": 0.11
+      },
+      "passed": true
+    },
+    {
+      "name": "Test 2a \u2014 Flat + noise (seed 42)",
+      "input": "0.85 + N(0, 0.002^2), seed=42, 401 checkpoints",
+      "expected": {
+        "firing_epoch": null,
+        "max_window_drop_note": "far below 0.11 (~0.01 order)"
+      },
+      "observed": {
+        "firing_epoch": null,
+        "drop_at_firing": null,
+        "window_epochs": 2000,
+        "drop_threshold": 0.11,
+        "max_window_drop": 0.009319653499723746,
+        "max_window_range": [
+          27300,
+          29300
+        ],
+        "margin_below_threshold": 0.10068034650027625
+      },
+      "passed": true
+    },
+    {
+      "name": "Test 2b \u2014 Flat + noise (100 seeds: 0..99)",
+      "input": "100 runs of 0.85 + N(0, 0.002^2), seeds 0..99, 401 checkpoints each",
+      "expected": {
+        "false_alarm_count": 0,
+        "out_of": 100
+      },
+      "observed": {
+        "false_alarm_count": 0,
+        "out_of": 100,
+        "firing_seeds": [],
+        "worst_case_max_window_drop": 0.011497995588873544,
+        "worst_case_seed": 81,
+        "worst_case_window_range": [
+          25900,
+          27900
+        ],
+        "mean_max_window_drop": 0.008196270254053523,
+        "margin_below_threshold": 0.09850200441112646
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}
