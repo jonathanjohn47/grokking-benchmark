@@ -1,0 +1,38 @@
+{
+  "rule": "first negative-to-non-negative zero crossing: Omega(t_{i-1}) < 0 and Omega(t_i) >= 0",
+  "rule_function": "06_Code/src/predictors/higher_mi.py::find_zero_crossing_epoch",
+  "n_checkpoints_100ep": 401,
+  "tests": {
+    "pos_to_neg_at_5000": {
+      "transition": "+1.5 -> -1.5",
+      "transition_epoch": 5000,
+      "expected_firing_epoch": null,
+      "actual_firing_epoch": null,
+      "fired": false,
+      "verdict": "PASS"
+    },
+    "neg_to_pos_at_10000_grid100": {
+      "transition": "-1.5 -> +1.5",
+      "transition_epoch": 10000,
+      "expected_firing_epoch": 10000,
+      "actual_firing_epoch": 10000,
+      "fired": true,
+      "verdict": "PASS"
+    },
+    "neg_to_pos_at_10000_grid1": {
+      "transition": "-1.5 -> +1.5",
+      "transition_epoch": 10000,
+      "expected_firing_epoch": 10000,
+      "actual_firing_epoch": 10000,
+      "fired": true,
+      "verdict": "PASS"
+    },
+    "nan_safety_check": {
+      "injected_nan_epoch": 5000,
+      "expected_firing_epoch": 10000,
+      "actual_firing_epoch": 10000,
+      "verdict": "PASS"
+    }
+  },
+  "verdict": "PASS"
+}
