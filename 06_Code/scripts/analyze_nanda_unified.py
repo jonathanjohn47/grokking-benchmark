@@ -156,8 +156,8 @@ SIGNAL_FILE_SOURCES = (
      "HTSR: mean alpha minimum (implemented)"),
     ("weight_pca_predictor", "weight_pca", "norm_eff_rank_min_epoch",
      "Weight-PCA: effective-rank minimum (implemented)"),
-    ("higher_mi_predictor", "higher_mi", "population_omega_max_epoch",
-     "Higher-MI: population omega maximum (implemented)"),
+    ("higher_mi_predictor", "higher_mi", "population_omega_zero_crossing_epoch",
+     "Higher-MI: population omega zero-crossing (implemented)"),
     ("commutator_defect_predictor", "commutator_defect", "event_epoch",
      "Commutator Defect: Xu onset on median D (implemented)"),
 )
@@ -234,7 +234,7 @@ def build_events(runs):
                 put("AGE: log10 NC1 50% of fall", s, fr[0.5])
 
         # HTSR Alpha (lowest mean alpha), Weight-PCA (global minimum of mean
-        # NormEffRank), Higher-MI (population omega maximum) and Commutator
+        # NormEffRank), Higher-MI (population omega zero-crossing) and Commutator
         # Defect (Xu onset on median D; None = miss). Row names are unchanged.
         # Source 1: the seed's summary.json block (legacy nanda_unified run).
         # Source 2, only when that block is null or missing: the canonical
@@ -1276,14 +1276,14 @@ def score_higher_mi_saved_histories(results_dir=None):
             continue
         with open(seed_file) as f:
             data = json.load(f)
-        # The primary event rule is the global maximum of population O-information
-        firing_epochs.append(data.get("population_omega_max_epoch"))
+        # The primary event rule is the first negative-to-non-negative zero crossing of population O-information
+        firing_epochs.append(data.get("population_omega_zero_crossing_epoch"))
         
     frozen_result = evaluate_frozen_protocol(grok_epochs, firing_epochs)
     frozen_scored = attach_pass_checks(frozen_result)
     
     return {
-        "signal": "Higher-MI: population O-information maximum",
+        "signal": "Higher-MI: population O-information zero-crossing",
         "per_seed": [{"seed": i, "grok_epoch": g, "signal_epoch": p} for i, (g, p) in enumerate(zip(grok_epochs, firing_epochs))],
         "n_firing": frozen_scored["n_firing"],
         "lead_frac": frozen_scored["lead_frac"],

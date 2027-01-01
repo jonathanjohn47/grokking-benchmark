@@ -12,7 +12,11 @@ if SRC not in sys.path:
     sys.path.insert(0, SRC)
 
 from models.transformer_four_head import TransformerFourHead
-from predictors.higher_mi import compute_higher_mi_logit_triplet_for_checkpoint, o_information_three_way
+from predictors.higher_mi import (
+    compute_higher_mi_logit_triplet_for_checkpoint,
+    find_zero_crossing_epoch,
+    o_information_three_way,
+)
 from data.modular_arithmetic import get_dataloaders
 
 RESULTS_DIR = os.path.join(REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power")
@@ -55,8 +59,11 @@ def main():
                 print(f"  epoch {epoch}: O-info = {omega_mean:.4f}")
 
         omega_arr = np.array(omega_history)
-        max_idx = int(np.argmax(omega_arr))
-        max_epoch = CHECKPOINT_EPOCHS[max_idx]
+        zc_epoch = find_zero_crossing_epoch(CHECKPOINT_EPOCHS, omega_arr)
+        zc_value = None
+        if zc_epoch is not None:
+            zc_idx = CHECKPOINT_EPOCHS.index(zc_epoch)
+            zc_value = float(omega_arr[zc_idx])
 
         out_dir = os.path.join(seed_dir, "higher_mi")
         os.makedirs(out_dir, exist_ok=True)
@@ -65,14 +72,16 @@ def main():
             "higher_mi_checkpoints": CHECKPOINT_EPOCHS,
             "population_omega_history": [float(o) for o in omega_arr],
             "grok_epoch": grok_epoch,
-            "population_omega_max_epoch": max_epoch,
-            "population_omega_max_value": float(omega_arr[max_idx]),
-            "population_omega_max_to_grok_ratio": float(max_epoch) / grok_epoch if grok_epoch else None
+            "population_omega_zero_crossing_epoch": zc_epoch,
+            "population_omega_zero_crossing_value": zc_value,
+            "population_omega_zero_crossing_to_grok_ratio": (
+                float(zc_epoch) / grok_epoch if (zc_epoch is not None and grok_epoch) else None
+            ),
         }
         with open(os.path.join(out_dir, "higher_mi_signal.json"), "w") as f:
             json.dump(block, f, indent=2)
             
-        print(f"[Seed {seed}] Done. Max Epoch: {max_epoch}, Grok: {grok_epoch}")
+        print(f"[Seed {seed}] Done. Zero-Crossing Epoch: {zc_epoch}, Grok: {grok_epoch}")
 
 if __name__ == "__main__":
     main()

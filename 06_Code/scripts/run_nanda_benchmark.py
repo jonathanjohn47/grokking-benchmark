@@ -86,8 +86,8 @@ from predictors.weight_pca import (                                       # noqa
     find_threshold_crossing_epoch, LAYER_NAMES as WEIGHT_PCA_LAYER_NAMES)
 from predictors.higher_mi import (                                        # noqa: E402
     compute_higher_mi_logit_triplet_for_checkpoint, o_information_three_way,
-    compute_temporal_o_information_signal, find_global_maximum_epoch,
-    find_zero_crossing_epoch, transfer_entropy_table)
+    compute_temporal_o_information_signal, find_zero_crossing_epoch,
+    transfer_entropy_table)
 from predictors.commutator_defect import (                                # noqa: E402
     compute_commutator_defect, find_commutator_defect_event_epoch)
 from unified_measurements import PredictorMeasurements                    # noqa: E402
@@ -1044,20 +1044,20 @@ def _checkpoint_predictor_higher_mi(model, test_loader, ckpt_dir, ckpt_epochs,
             "temporal_omega_std": temporal_omega_std,
         })
 
-    # PRIMARY event rule — this is the ONLY epoch scored against grok.
-    max_epoch, max_value, _ = find_global_maximum_epoch(
+    # PRIMARY event rule — first negative-to-non-negative zero crossing
+    # of population O-information (synergy -> redundancy).
+    zero_crossing_epoch = find_zero_crossing_epoch(
         higher_mi_checkpoints_arr, population_omega_arr)
+    zero_crossing_value = None
+    if zero_crossing_epoch is not None:
+        zc_idx = int(np.where(higher_mi_checkpoints_arr == zero_crossing_epoch)[0][0])
+        zero_crossing_value = float(population_omega_arr[zc_idx])
 
-    # EXPLORATORY ONLY — population signal's zero-crossing (may be None;
-    # see higher_mi.py docstring, "EVENT RULE", for why this is not PRIMARY).
-    zero_crossing_epoch = find_zero_crossing_epoch(higher_mi_checkpoints_arr, population_omega_arr)
-
-    # EXPLORATORY CONTROL — same two event rules, on the temporal signal.
+    # EXPLORATORY CONTROL — same zero-crossing rule on the temporal signal.
     if len(temporal_omega) > 0:
-        ctrl_max_epoch, ctrl_max_value, _ = find_global_maximum_epoch(temporal_epochs, temporal_omega)
         ctrl_zero_crossing_epoch = find_zero_crossing_epoch(temporal_epochs, temporal_omega)
     else:
-        ctrl_max_epoch = ctrl_max_value = ctrl_zero_crossing_epoch = None
+        ctrl_zero_crossing_epoch = None
 
     # EXPLORATORY ONLY — Transfer Entropy table, tau=1..10, both
     # directions, full (non-windowed) trajectory of per-checkpoint mean
@@ -1072,20 +1072,18 @@ def _checkpoint_predictor_higher_mi(model, test_loader, ckpt_dir, ckpt_epochs,
         "rest_mean_mean_history": [float(v) for v in rest_mean_mean_hist],
         "grok_epoch": grok_epoch,
         # --- PRIMARY (scored) ---
-        "population_omega_max_epoch": max_epoch,
-        "population_omega_max_value": max_value,
-        "population_omega_max_to_grok_ratio": (
-            float(max_epoch) / grok_epoch if grok_epoch else None),
+        "population_omega_zero_crossing_epoch": zero_crossing_epoch,
+        "population_omega_zero_crossing_value": zero_crossing_value,
+        "population_omega_zero_crossing_to_grok_ratio": (
+            float(zero_crossing_epoch) / grok_epoch
+            if (zero_crossing_epoch is not None and grok_epoch) else None),
         # --- EXPLORATORY (NOT scored — thesis appendix / sensitivity analysis) ---
         "exploratory": {
-            "population_omega_zero_crossing_epoch": zero_crossing_epoch,
             "temporal_control": {
                 "window": 100,
                 "stride": 10,
                 "window_center_epochs": [float(v) for v in temporal_epochs],
                 "omega_history": [float(v) for v in temporal_omega],
-                "omega_max_epoch": ctrl_max_epoch,
-                "omega_max_value": ctrl_max_value,
                 "omega_zero_crossing_epoch": ctrl_zero_crossing_epoch,
             },
             "transfer_entropy": {str(tau): v for tau, v in te_table.items()},

@@ -10,14 +10,15 @@ deferred, see "STILL OPEN" near the end of this docstring.)
 
 SIGNALS THIS MODULE PRODUCES (summary -- full reasoning for each is in
 the sections below):
-  1. PRIMARY     -- population O-information, global-maximum event rule.
-  2. EXPLORATORY -- population O-information, zero-crossing event rule.
-  3. EXPLORATORY CONTROL -- temporal/windowed O-information (W=100,
-     stride=10) on per-checkpoint MEAN logits, both event rules too.
-     Purpose: empirically test the population-vs-temporal conceptual
-     risk flagged in "MAJOR ADAPTATION" below, by direct comparison --
-     NOT a second candidate for PRIMARY.
-  4. EXPLORATORY -- Transfer Entropy table (tau = 1..10, both
+  1. PRIMARY     -- population O-information, zero-crossing event rule
+     (first negative-to-non-negative crossing: synergy -> redundancy).
+  2. EXPLORATORY CONTROL -- temporal/windowed O-information (W=100,
+     stride=10) on per-checkpoint MEAN logits, using the same
+     zero-crossing event rule. Purpose: empirically test the
+     population-vs-temporal conceptual risk flagged in "MAJOR
+     ADAPTATION" below, by direct comparison -- NOT a second candidate
+     for PRIMARY.
+  3. EXPLORATORY -- Transfer Entropy table (tau = 1..10, both
      directions), unchanged since 2026-10-02.
 
 SOURCE PAPER
@@ -159,29 +160,18 @@ o_information_three_way() core; only what counts as "the samples fed to
 KSG" differs (a window of checkpoints here, vs. the test population
 there).
 
-EVENT RULE -- ASSUMPTION, recommend PRIMARY = global maximum, not
-zero-crossing (open for Jonathan to confirm or override)
+EVENT RULE -- PRIMARY = zero-crossing (updated to match Pomarico et al.)
 ----------------------------------------------------------------------
-Jonathan proposed both find_global_maximum_epoch and
-find_zero_crossing_epoch, primary/exploratory, and asked for both.
-Both are implemented below. Recommendation: use the GLOBAL MAXIMUM as
-PRIMARY, not the zero-crossing, for two reasons: (1) it matches this
-project's existing PRIMARY-rule convention across every other
-predictor (AGE's nc1_min, HTSR's alpha_min, Weight-PCA's
-effrank_min -- all global extrema, frozen 2026-09-17); (2) a
-zero-crossing rule can return None (the signal may never cross, or
-may cross back and forth on noise before any real transition, making
-"the first crossing" an unstable choice) -- `evaluate_frozen_protocol()`
-in analyze_nanda_unified.py needs one epoch per seed to compute
-lead_frac/rho/mean_rel_lead; a None breaks that for whichever seed hits
-it. The global maximum is always defined. Zero-crossing stays available
-as EXPLORATORY, same status as the steepest-drop / threshold-crossing
-rules elsewhere in this project.
+PRIMARY event rule is find_zero_crossing_epoch(): the first checkpoint
+epoch where O-information transitions from negative (synergy) to
+non-negative (redundancy), i.e. Omega(t_{i-1}) < 0 and Omega(t_i) >= 0.
+Returns None if no such crossing occurs (no false trigger).
+The previous global-maximum rule (find_global_maximum_epoch) has been
+removed. All O-information / KSG calculations remain unchanged.
 
-Both find_global_maximum_epoch and find_zero_crossing_epoch are
-GENERIC over any (epochs, signal) pair, so they are reused as-is on the
-temporal control signal's (window_center_epochs, omega_mean) output --
-no separate control-specific event-rule functions were needed.
+find_zero_crossing_epoch is GENERIC over any (epochs, signal) pair, so
+it is reused as-is on the temporal control signal's
+(window_center_epochs, omega_mean) output.
 
 Transfer Entropy -- EXPLORATORY ONLY (confirmed with Jonathan,
 2026-10-02, unchanged in this revision): computed once per seed over
@@ -339,31 +329,32 @@ def compute_population_o_information_signal(checkpoints, correct_logits,
     return checkpoints.copy(), means, stds
 
 
-def find_global_maximum_epoch(checkpoints, signal):
-    """RECOMMENDED PRIMARY event rule (see module docstring "EVENT
-    RULE"). Epoch of the global MAXIMUM of the population O-information
-    signal (peak redundancy). Mirrors the global-extremum convention of
-    every other PRIMARY rule in this project (AGE/HTSR/Weight-PCA all
-    use an extremum epoch). Always defined (no None case).
-
-    Returns (event_epoch, event_value, event_index)."""
-    arr = np.asarray(signal, dtype=float)
-    idx = int(np.nanargmax(arr))
-    return int(checkpoints[idx]), float(arr[idx]), idx
-
-
 def find_zero_crossing_epoch(checkpoints, signal):
-    """EXPLORATORY (per recommendation above -- Jonathan to confirm or
-    override). Epoch of the first negative-to-positive zero crossing
-    (synergy -> redundancy), matching the source paper's own
-    description of its Fig. 7. Returns None if the signal never
-    crosses from negative to positive -- this None-risk is exactly why
-    it is not recommended as PRIMARY (see module docstring)."""
+    """PRIMARY event rule (matches Pomarico et al. 2025 Fig. 7 transition).
+
+    Fires at the FIRST checkpoint epoch where O-information crosses from
+    strictly negative (synergy) to zero or positive (redundancy):
+        signal[i - 1] < 0 and signal[i] >= 0
+
+    Skips non-finite entries safely. Returns int(checkpoints[i]) on the
+    first crossing, or None if the signal never crosses from negative to
+    non-negative.
+    """
+    cp = np.asarray(checkpoints)
     arr = np.asarray(signal, dtype=float)
-    sign = np.sign(arr)
-    for i in range(1, len(sign)):
-        if sign[i - 1] < 0 and sign[i] >= 0:
-            return int(checkpoints[i])
+    if cp.shape[0] != arr.shape[0]:
+        raise ValueError(
+            f"checkpoints and signal must have the same length; "
+            f"got {cp.shape[0]} and {arr.shape[0]}."
+        )
+    if len(arr) < 2:
+        return None
+    for i in range(1, len(arr)):
+        prev_val, curr_val = arr[i - 1], arr[i]
+        if not (np.isfinite(prev_val) and np.isfinite(curr_val)):
+            continue
+        if prev_val < 0.0 and curr_val >= 0.0:
+            return int(cp[i])
     return None
 
 
@@ -585,11 +576,10 @@ if __name__ == "__main__":
 
     sig_epochs, omega_mean, omega_std = compute_population_o_information_signal(
         checkpoints, correct, runner_up, rest_mean)
-    gmax = find_global_maximum_epoch(sig_epochs, omega_mean)
     zc = find_zero_crossing_epoch(sig_epochs, omega_mean)
     print("population signal computed, C =", C, " omega range:",
           round(omega_mean.min(), 3), "to", round(omega_mean.max(), 3))
-    print("global max epoch:", gmax[0], " zero-crossing epoch:", zc)
+    print("zero-crossing epoch:", zc)
 
     # Temporal control signal (EXPLORATORY CONTROL) smoke test. NOTE:
     # this needs its OWN synthetic trajectory, not correct.mean(axis=1)
@@ -615,13 +605,11 @@ if __name__ == "__main__":
     ctr_epochs, ctr_omega_mean, ctr_omega_std = compute_temporal_o_information_signal(
         checkpoints_ctrl, correct_mean_traj, runner_up_mean_traj, rest_mean_traj,
         window=30, stride=5)
-    ctr_gmax = find_global_maximum_epoch(ctr_epochs, ctr_omega_mean)
     ctr_zc = find_zero_crossing_epoch(ctr_epochs, ctr_omega_mean)
     print("temporal control signal computed, num_windows =", len(ctr_epochs),
           " omega range:", round(ctr_omega_mean.min(), 3), "to",
           round(ctr_omega_mean.max(), 3))
-    print("control global max epoch:", ctr_gmax[0],
-          " control zero-crossing epoch:", ctr_zc)
+    print("control zero-crossing epoch:", ctr_zc)
     # All three series share one trend -> this construction is
     # redundant by design (same reasoning as omega_redundant above), so
     # every window's Omega should come out positive.
