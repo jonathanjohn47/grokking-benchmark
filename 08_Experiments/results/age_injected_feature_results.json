@@ -1,0 +1,38 @@
+{
+  "test": "feature_injection_step_10.0_to_1e-4_after_2000",
+  "baseline_nc1": 10.0,
+  "post_drop_nc1": 0.0001,
+  "injected_log10_drop": 5.0,
+  "drop_after_epoch": 2000,
+  "note_on_zero": "Literal NC1 = 0.0 has undefined log10(0) = -inf and is safely skipped by find_window_drop_epoch(); 1e-4 (10^-4) represents near-zero collapse with exact log10 drop = 5.0 (> 4.4).",
+  "window_epochs": 2000,
+  "drop_rate_threshold": 0.0022,
+  "drop_threshold": 4.4,
+  "threshold_source": "4.4 log10(NC1) drop per 2,000-epoch sliding window (0.0022 log10/epoch), visually approximated from Beaglehole et al. (2024, arXiv:2402.13728) Fig. 2, Row B, Layer 5 (CIFAR-10 ResNet: ~100 -> ~0.0035, then flat plateau).",
+  "benchmark_grid_100_epoch": {
+    "n_checkpoints": 401,
+    "expected_firing_epoch": 2100,
+    "firing_epoch": 2100,
+    "log10_drop_at_firing": 5.0,
+    "log10_drop_rate_at_firing": 0.0025,
+    "ratio_to_threshold": 1.1363636363636362,
+    "max_window_log10_drop": 5.0,
+    "max_window_log10_drop_first_epoch": 2100,
+    "verdict": "PASS"
+  },
+  "fine_grid_1_epoch": {
+    "n_checkpoints": 40001,
+    "expected_firing_epoch": 2001,
+    "firing_epoch": 2001,
+    "log10_drop_at_firing": 5.0,
+    "log10_drop_rate_at_firing": 0.0025,
+    "ratio_to_threshold": 1.1363636363636362,
+    "verdict": "PASS"
+  },
+  "literal_zero_safety_check": {
+    "post_drop_nc1": 0.0,
+    "firing_epoch": null,
+    "verdict": "PASS"
+  },
+  "verdict": "PASS"
+}

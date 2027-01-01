@@ -1,0 +1,21 @@
+{
+  "test": "constant_flat_null_nc1_10.0",
+  "constant_value": 10.0,
+  "constant_value_log10": 1.0,
+  "n_checkpoints": 401,
+  "epoch_start": 0,
+  "epoch_end": 40000,
+  "epoch_step": 100,
+  "window_epochs": 2000,
+  "drop_rate_threshold": 0.0022,
+  "drop_threshold": 4.4,
+  "threshold_source": "4.4 log10(NC1) drop per 2,000-epoch sliding window (0.0022 log10/epoch), visually approximated from Beaglehole et al. (2024, arXiv:2402.13728) Fig. 2, Row B, Layer 5 (CIFAR-10 ResNet: ~100 -> ~0.0035, then flat plateau).",
+  "firing_epoch": null,
+  "log10_drop_at_firing": null,
+  "log10_drop_rate_at_firing": null,
+  "max_window_log10_drop": 0.0,
+  "max_log10_drop_rate": 0.0,
+  "safety_margin_log10_drop": 4.4,
+  "safety_margin_rate": 0.0022,
+  "verdict": "PASS"
+}
