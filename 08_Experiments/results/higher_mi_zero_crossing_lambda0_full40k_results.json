@@ -1,0 +1,123 @@
+{
+  "experiment": "lambda0_full40k (weight_decay=0.0, 40,000 epochs, 5 seeds)",
+  "rule": "first negative-to-non-negative zero crossing: Omega(t_{i-1}) < 0 and Omega(t_i) >= 0",
+  "rule_function": "06_Code/src/predictors/higher_mi.py::find_zero_crossing_epoch",
+  "rule_source": "Pomarico et al. (2025, arXiv:2507.23346v1), Fig. 7, p. 13 (synergy-to-redundancy sign change)",
+  "n_grokked": 0,
+  "n_false_alarms": 5,
+  "total_checkpoints": 2005,
+  "total_non_finite": 0,
+  "wall_time_sec": 618.91,
+  "seeds": {
+    "seed_0": {
+      "final_test_acc": 0.08267143975836223,
+      "grokked": false,
+      "firing_epoch": 400,
+      "false_alarm": true,
+      "omega_prev_at_firing": -0.004491344457938491,
+      "omega_at_firing": 0.0022798862766599814,
+      "omega_0": 0.003063723387100111,
+      "omega_min": -0.011117712907136775,
+      "omega_min_epoch": 1300,
+      "omega_max": 1.8351965337094651,
+      "omega_max_epoch": 15100,
+      "omega_end": 0.9212984445088545,
+      "n_checkpoints": 401,
+      "n_non_finite": 0,
+      "total_zero_crossings": 2,
+      "all_zero_crossing_epochs": [
+        400,
+        1400
+      ]
+    },
+    "seed_1": {
+      "final_test_acc": 0.02427564604541895,
+      "grokked": false,
+      "firing_epoch": 100,
+      "false_alarm": true,
+      "omega_prev_at_firing": -0.020004789414760138,
+      "omega_at_firing": 0.0034555685584782094,
+      "omega_0": -0.020004789414760138,
+      "omega_min": -0.020004789414760138,
+      "omega_min_epoch": 0,
+      "omega_max": 1.590742591814256,
+      "omega_max_epoch": 14100,
+      "omega_end": 1.0626830972288157,
+      "n_checkpoints": 401,
+      "n_non_finite": 0,
+      "total_zero_crossings": 3,
+      "all_zero_crossing_epochs": [
+        100,
+        800,
+        1300
+      ]
+    },
+    "seed_2": {
+      "final_test_acc": 0.08524443450050341,
+      "grokked": false,
+      "firing_epoch": 200,
+      "false_alarm": true,
+      "omega_prev_at_firing": -0.0013612862110099118,
+      "omega_at_firing": 0.004787328106215886,
+      "omega_0": -0.012183103572147358,
+      "omega_min": -0.012183103572147358,
+      "omega_min_epoch": 0,
+      "omega_max": 1.5795590997176232,
+      "omega_max_epoch": 8300,
+      "omega_end": 1.206862230910111,
+      "n_checkpoints": 401,
+      "n_non_finite": 0,
+      "total_zero_crossings": 4,
+      "all_zero_crossing_epochs": [
+        200,
+        600,
+        1000,
+        1400
+      ]
+    },
+    "seed_3": {
+      "final_test_acc": 0.21870455308200024,
+      "grokked": false,
+      "firing_epoch": 200,
+      "false_alarm": true,
+      "omega_prev_at_firing": -0.0036693710640864166,
+      "omega_at_firing": 0.007870644219662992,
+      "omega_0": -0.012264946146501273,
+      "omega_min": -0.012264946146501273,
+      "omega_min_epoch": 0,
+      "omega_max": 1.6470276521593856,
+      "omega_max_epoch": 9700,
+      "omega_end": 1.0856762267818754,
+      "n_checkpoints": 401,
+      "n_non_finite": 0,
+      "total_zero_crossings": 4,
+      "all_zero_crossing_epochs": [
+        200,
+        700,
+        900,
+        1300
+      ]
+    },
+    "seed_4": {
+      "final_test_acc": 0.17820785322743035,
+      "grokked": false,
+      "firing_epoch": 200,
+      "false_alarm": true,
+      "omega_prev_at_firing": -0.005367935807052304,
+      "omega_at_firing": 0.015171488338421227,
+      "omega_0": 0.019146976644842956,
+      "omega_min": -0.005367935807052304,
+      "omega_min_epoch": 100,
+      "omega_max": 1.4738691159303834,
+      "omega_max_epoch": 18100,
+      "omega_end": 0.7885342595517809,
+      "n_checkpoints": 401,
+      "n_non_finite": 0,
+      "total_zero_crossings": 2,
+      "all_zero_crossing_epochs": [
+        200,
+        1400
+      ]
+    }
+  }
+}
