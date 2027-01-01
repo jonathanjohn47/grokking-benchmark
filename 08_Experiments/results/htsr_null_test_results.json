@@ -1,0 +1,20 @@
+{
+  "test": "constant_flat_null_alpha_2.5",
+  "constant_value": 2.5,
+  "n_checkpoints": 401,
+  "epoch_start": 0,
+  "epoch_end": 40000,
+  "epoch_step": 100,
+  "window_epochs": 2000,
+  "drop_rate_threshold": 1.1000000000000001e-05,
+  "drop_threshold": 0.022000000000000002,
+  "threshold_source": "1.1e-5 alpha/epoch (= (4.0 - 2.9) / 1e5, equivalent to 0.022 per 2,000-epoch sliding window), from Prakash & Martin (2025, arXiv:2506.04434) Table 1, p. 6 (average alpha: 4.0 pre-grokking -> 2.9 grokking across ~10^5 steps).",
+  "firing_epoch": null,
+  "drop_at_firing": null,
+  "drop_rate_at_firing": null,
+  "max_window_drop": 0.0,
+  "max_drop_rate": 0.0,
+  "safety_margin_drop": 0.022000000000000002,
+  "safety_margin_rate": 1.1000000000000001e-05,
+  "verdict": "PASS"
+}

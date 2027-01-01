@@ -12,7 +12,14 @@ if SRC not in sys.path:
     sys.path.insert(0, SRC)
 
 from models.transformer_four_head import TransformerFourHead
-from predictors.htsr_alpha import compute_htsr_metrics_for_checkpoint
+from predictors.htsr_alpha import (
+    DROP_RATE_THRESHOLD,
+    DROP_THRESHOLD,
+    THRESHOLD_SOURCE,
+    WINDOW_EPOCHS,
+    compute_htsr_metrics_for_checkpoint,
+    find_window_drop_epoch,
+)
 
 RESULTS_DIR = os.path.join(REPO_ROOT, "08_Experiments", "results", "results_per_nanda_power")
 MODULUS = 113
@@ -49,25 +56,46 @@ def main():
             if epoch % 5000 == 0:
                 print(f"  epoch {epoch}: alpha = {metrics['alpha']:.4f}")
 
-        alpha_arr = np.array(alpha_history)
-        alpha_min_idx = int(np.nanargmin(alpha_arr))
-        alpha_min_epoch = CHECKPOINT_EPOCHS[alpha_min_idx]
+        (
+            firing_epoch,
+            drop_at_firing,
+            drop_rate_at_firing,
+            window_epochs,
+            drop_rate_threshold,
+        ) = find_window_drop_epoch(
+            CHECKPOINT_EPOCHS,
+            alpha_history,
+            window_epochs=WINDOW_EPOCHS,
+            drop_rate_threshold=DROP_RATE_THRESHOLD,
+        )
 
         out_dir = os.path.join(seed_dir, "htsr")
         os.makedirs(out_dir, exist_ok=True)
         
         block = {
             "htsr_checkpoints": CHECKPOINT_EPOCHS,
-            "alpha_history": [float(a) for a in alpha_arr],
+            "alpha_history": [float(a) for a in alpha_history],
             "grok_epoch": grok_epoch,
-            "alpha_min_epoch": alpha_min_epoch,
-            "alpha_min_value": float(alpha_arr[alpha_min_idx]),
-            "alpha_min_to_grok_ratio": float(alpha_min_epoch) / grok_epoch if grok_epoch else None
+            "firing_epoch": firing_epoch,
+            "drop_at_firing": drop_at_firing,
+            "drop_rate_at_firing": drop_rate_at_firing,
+            "window_epochs": window_epochs,
+            "drop_rate_threshold": drop_rate_threshold,
+            "drop_threshold": DROP_THRESHOLD,
+            "threshold_source": THRESHOLD_SOURCE,
+            "firing_to_grok_ratio": (
+                float(firing_epoch) / grok_epoch
+                if firing_epoch is not None and grok_epoch
+                else None
+            ),
         }
         with open(os.path.join(out_dir, "htsr_signal.json"), "w") as f:
             json.dump(block, f, indent=2)
             
-        print(f"[Seed {seed}] Done. Alpha Min: {alpha_min_epoch}, Grok: {grok_epoch}")
+        print(
+            f"[Seed {seed}] Done. Firing: {firing_epoch}, "
+            f"Drop: {drop_at_firing}, Rate: {drop_rate_at_firing}, Grok: {grok_epoch}"
+        )
 
 if __name__ == "__main__":
     main()

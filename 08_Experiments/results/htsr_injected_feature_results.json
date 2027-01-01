@@ -1,0 +1,31 @@
+{
+  "test": "feature_injection_step_2.5_to_0_after_4000",
+  "baseline_alpha": 2.5,
+  "drop_after_epoch": 4000,
+  "post_drop_alpha": 0.0,
+  "window_epochs": 2000,
+  "drop_rate_threshold": 1.1000000000000001e-05,
+  "drop_threshold": 0.022000000000000002,
+  "threshold_source": "1.1e-5 alpha/epoch (= (4.0 - 2.9) / 1e5, equivalent to 0.022 per 2,000-epoch sliding window), from Prakash & Martin (2025, arXiv:2506.04434) Table 1, p. 6 (average alpha: 4.0 pre-grokking -> 2.9 grokking across ~10^5 steps).",
+  "benchmark_grid_100_epoch": {
+    "n_checkpoints": 401,
+    "expected_firing_epoch": 4100,
+    "firing_epoch": 4100,
+    "drop_at_firing": 2.5,
+    "drop_rate_at_firing": 0.00125,
+    "ratio_to_threshold": 113.63636363636363,
+    "max_window_drop": 2.5,
+    "max_window_drop_first_epoch": 4100,
+    "verdict": "PASS"
+  },
+  "fine_grid_1_epoch": {
+    "n_checkpoints": 40001,
+    "expected_firing_epoch": 4001,
+    "firing_epoch": 4001,
+    "drop_at_firing": 2.5,
+    "drop_rate_at_firing": 0.00125,
+    "ratio_to_threshold": 113.63636363636363,
+    "verdict": "PASS"
+  },
+  "verdict": "PASS"
+}

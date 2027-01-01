@@ -65,6 +65,16 @@ import torch
 # Linear layers of TransformerFourHead that carry a 2-D weight matrix.
 LAYER_NAMES = ["query", "key", "value", "attn_out", "mlp_in", "mlp_out", "output_head"]
 
+# Causal sliding window-drop firing rule parameters.
+WINDOW_EPOCHS = 2000
+DROP_RATE_THRESHOLD = (4.0 - 2.9) / 1e5  # 1.1e-5 alpha drop per epoch
+DROP_THRESHOLD = DROP_RATE_THRESHOLD * WINDOW_EPOCHS  # 0.022 per 2,000 epochs
+THRESHOLD_SOURCE = (
+    "1.1e-5 alpha/epoch (= (4.0 - 2.9) / 1e5, equivalent to 0.022 per 2,000-epoch "
+    "sliding window), from Prakash & Martin (2025, arXiv:2506.04434) Table 1, p. 6 "
+    "(average alpha: 4.0 pre-grokking -> 2.9 grokking across ~10^5 steps)."
+)
+
 
 def _layer_eigenvalues(weight):
     """Eigenvalues of X = W^T W / N for one weight matrix (float64, CPU),
@@ -136,3 +146,75 @@ def compute_htsr_for_model(model):
     """Thin wrapper kept parallel to compute_spectral_for_model and
     compute_age_for_model. One frozen checkpoint in -> one metrics dict."""
     return compute_htsr_metrics_for_checkpoint(model)
+
+
+# --------------------------------------------------------------------------
+# Causal sliding window-drop rate firing rule
+# --------------------------------------------------------------------------
+
+def find_window_drop_epoch(
+    checkpoints,
+    signal,
+    window_epochs=WINDOW_EPOCHS,
+    drop_rate_threshold=DROP_RATE_THRESHOLD,
+):
+    """Causal sliding window-drop rate event rule for HTSR Alpha.
+
+    P_i = first checkpoint epoch t such that
+          (alpha(t - window_epochs) - alpha(t)) / window_epochs >= drop_rate_threshold.
+
+    On the 100-epoch checkpoint grid, the 2,000-epoch window slides forward by
+    one checkpoint (100 epochs) at every check from t >= window_epochs onward,
+    overlapping by 1,900 epochs:
+      [0 -> 2000], [100 -> 2100], [200 -> 2200], ..., [38000 -> 40000].
+
+    Default threshold:
+      (4.0 - 2.9) / 1e5 = 1.1e-5 alpha drop per epoch
+      (equivalent to a 0.022 drop over a 2,000-epoch window).
+
+    Causal: uses only alpha(t - window_epochs) and alpha(t) in order (no future
+    checkpoints required; safe to run online during training).
+
+    Returns (firing_epoch, drop_at_firing, drop_rate_at_firing,
+             window_epochs, drop_rate_threshold).
+    The first three entries are None if no sliding window reaches
+    drop_rate_threshold (or if the input is empty). Non-finite values are skipped.
+    """
+    if len(checkpoints) != len(signal):
+        raise ValueError(
+            f"checkpoints length ({len(checkpoints)}) != signal length ({len(signal)})"
+        )
+    if window_epochs <= 0:
+        raise ValueError(f"window_epochs must be positive, got {window_epochs}")
+    if len(checkpoints) == 0:
+        return None, None, None, window_epochs, float(drop_rate_threshold)
+
+    epoch_to_value = {}
+    for epoch, value in zip(checkpoints, signal):
+        t = int(epoch)
+        s_t = float(value)
+        epoch_to_value[t] = s_t
+
+        if t < window_epochs or not np.isfinite(s_t):
+            continue
+
+        t_start = t - window_epochs
+        if t_start not in epoch_to_value:
+            continue
+
+        s_start = epoch_to_value[t_start]
+        if not np.isfinite(s_start):
+            continue
+
+        drop = s_start - s_t
+        drop_rate = drop / window_epochs
+        if drop_rate >= drop_rate_threshold:
+            return (
+                t,
+                float(drop),
+                float(drop_rate),
+                window_epochs,
+                float(drop_rate_threshold),
+            )
+
+    return None, None, None, window_epochs, float(drop_rate_threshold)
